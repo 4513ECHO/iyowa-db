@@ -1,0 +1,8 @@
+{
+  "lock": false,
+  "imports": {
+    "@duckdb/node-api": "npm:@duckdb/node-api@2.0.0-r.1",
+    "@fabon/vremel": "jsr:@fabon/vremel@^0.7.0",
+    "@std/yaml": "jsr:@std/yaml@^1.3.0"
+  }
+}
