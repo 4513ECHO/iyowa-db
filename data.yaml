@@ -90,7 +90,7 @@ song:
     released: 2019-11-17
     singer: []
   - title: "ゆるやかな化膿"
-    released: 2019-11-17
+    released: 2019-10-27
     singer:
       - "初音ミク"
       - "flower"
@@ -131,6 +131,7 @@ song:
   - title: "ポプリさん"
     released: 2020-03-13
     link:
+      youtube: I1kPD4gHMaw
       niconico: sm36503255
     singer:
       - "初音ミク"
@@ -157,6 +158,7 @@ song:
   - title: "黄金数"
     released: 2020-07-21
     link:
+      youtube: _YpcTBm15QU
       niconico: sm37222007
     singer:
       - "初音ミク"
@@ -164,6 +166,7 @@ song:
   - title: "さよならジャックポット"
     released: 2020-09-27
     link:
+      youtube: xym6yLUncNY
       niconico: sm37583954
     singer:
       - "初音ミク"
@@ -176,12 +179,14 @@ song:
   - title: "1000年生きてる"
     released: 2020-12-11
     link:
+      youtube: 3em-J9yYPAo
       niconico: sm37944844
     singer:
       - "初音ミク"
   - title: "オーバー！"
     released: 2021-02-14
     link:
+      youtube: _ZKSftirY3A
       niconico: sm38271953
     singer:
       - "初音ミク"
@@ -189,6 +194,7 @@ song:
   - title: "たぶん終わり"
     released: 2021-03-28
     link:
+      youtube: GiDo4s1x9Mw
       niconico: sm38500233
     singer:
       - "初音ミク"
@@ -196,6 +202,7 @@ song:
   - title: "ヘブンズバグ"
     released: 2021-04-24
     link:
+      youtube: v5BloiCJCys
       niconico: sm38628569
     singer:
       - "初音ミク"
@@ -208,6 +215,7 @@ song:
   - title: "あだぽしゃ"
     released: 2021-06-20
     link:
+      youtube: Wr-2xcQkke4
       niconico: sm38914370
     singer:
       - "初音ミク"
@@ -218,18 +226,21 @@ song:
   - title: "パインドロップ[vocaloid]"
     released: 2021-07-23
     link:
+      youtube: y1K8OBOU5kM
       niconico: sm39070100
     singer:
       - "初音ミク"
   - title: "われらはハレ"
     released: 2021-08-20
     link:
+      youtube: 4TfxYl94XQ4
       niconico: sm39185178
     singer:
       - "初音ミク"
   - title: "きゅうくらりん"
     released: 2021-08-29
     link:
+      youtube: 2b1IexhKPz4
       niconico: sm39257413
     singer:
       - "可不"
@@ -240,6 +251,7 @@ song:
   - title: "アプリコット"
     released: 2021-12-12
     link:
+      youtube: _uMDEIPgmFI
       niconico: sm39746081
     singer:
       - "初音ミク"
@@ -264,12 +276,14 @@ song:
   - title: "パジャミィ"
     released: 2022-03-27
     link:
+      youtube: aBZqxfnvaVA
       niconico: sm40236688
     singer:
       - "初音ミク"
   - title: "異星にいこうね"
     released: 2022-04-29
     link:
+      youtube: PubukElqUJw
       niconico: sm40389473
     singer:
       - "星界"
@@ -281,42 +295,49 @@ song:
   - title: "ぷらいまり"
     released: 2022-08-25
     link:
+      youtube: pIF_snWKz2g
       niconico: sm40977635
     singer:
       - "可不"
   - title: "熱異常"
     released: 2022-10-08
     link:
+      youtube: b2NTglk9tvI
       niconico: sm41193299
     singer:
       - "足立レイ"
   - title: "頬が乾くまで"
     released: 2022-10-06
     link:
+      youtube: 1LBbOldnZcA
       niconico: sm41284024
     singer:
       - "初音ミク"
   - title: "地球の裏"
     released: 2022-11-29
     link:
+      youtube: ruBxsq03FZo
       niconico: sm41439538
     singer:
       - "裏命"
   - title: "つづみぐさ"
     released: 2023-01-14
     link:
+      youtube: FpoZKD_nqbc
       niconico: sm41643553
     singer:
       - "初音ミク"
   - title: "大女優さん"
     released: 2023-03-03
     link:
+      youtube: wdNjJ3eh8EQ
       niconico: sm41875888
     singer:
       - "花隈千冬"
   - title: "一千光年"
     released: 2023-03-19
     link:
+      youtube: uB_jQ8H2Yeg
       niconico: sm41951611
     singer:
       - "初音ミク"
@@ -333,12 +354,14 @@ song:
   - title: "バベル"
     released: 2023-04-29
     link:
+      youtube: zSKwxQqrac0
       niconico: sm42147038
     singer:
       - "重音テト"
   - title: "ももいろの鍵"
     released: 2023-05-31
     link:
+      youtube: sAUdWpemfGw
       niconico: sm42292205
     singer:
       - "初音ミク"
@@ -350,24 +373,28 @@ song:
   - title: "ゆめみるうろこ"
     released: 2024-02-04
     link:
+      youtube: 7-2PUEl-7a4
       niconico: sm43354255
     singer:
       - "知声"
   - title: "たびのまえ、たびのあと"
     released: 2024-02-27
     link:
+      youtube: HbS1T4d1P70
       niconico: sm43449029
     singer:
       - "初音ミク"
   - title: "クリエイトがある"
     released: 2024-04-27
     link:
+      youtube: IBDa5nHgQ74
       niconico: sm43712842
     singer:
       - "初音ミク"
   - title: "黄金数 (2024 ver.)"
     released: 2024-08-25
     link:
+      youtube: jRXwkY_cpvQ
       niconico: sm44022607
     singer:
       - "初音ミク"
@@ -422,6 +449,11 @@ album:
     released: 2018-12-30
     track:
       3: "あなたのしたり顔が見たい"
+  - title: "夢遊絶頂感"
+    type: "full" # TODO: EP?
+    released: 2019-06-23
+    track:
+      1: "夢遊絶頂感"
   - title: "ひとつみつけたつみのあじ"
     type: "compilation"
     released: 2019-06-23
@@ -544,6 +576,36 @@ album:
     released: 2023-11-19
     track:
       1: "キャットファイト"
+  - title: "映画、陽だまり、卒業式"
+    type: "full"
+    released: 2024-06-26
+    link:
+      youtube: XE38JQstXJk
+    track:
+      1: "パジャミィ"
+      2: "ゆめみるうろこ"
+      3: "わたしは禁忌 (2024 ver.)"
+      4: "異星にいこうね"
+      5: "ぷらいまり"
+      6: "間に合え結婚式"
+      7: "頬が乾くまで"
+      8: "キャットファイト"
+      9: "ももいろの鍵"
+      10: "平熱"
+      11: "一千光年[album]"
+      12: "新学期"
+      13: "深夜怖い"
+      14: "バベル"
+      15: "黄金数 (2024 ver.)"
+      16: "地球の裏"
+      17: "つづみぐさ"
+      18: "クリエイトがある"
+      19: "花蟷螂"
+      20: "大女優さん"
+      21: "粗大ごみの日"
+      22: "熱異常"
+      23: "三十九糎"
+      24: "卒業式"
   - title: "ADdictive Game Center"
     type: "compilation"
     released: 2024-11-23
