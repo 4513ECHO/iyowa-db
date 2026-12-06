@@ -292,6 +292,12 @@ song:
     singer:
       - "初音ミク"
       - "flower"
+  - title: "AKUMA！"
+    released: 2022-07-28
+    link:
+      niconico: so40804461
+    singer:
+      - "SOLARIA"
   - title: "ぷらいまり"
     released: 2022-08-25
     link:
@@ -307,7 +313,7 @@ song:
     singer:
       - "足立レイ"
   - title: "頬が乾くまで"
-    released: 2022-10-06
+    released: 2022-10-26
     link:
       youtube: 1LBbOldnZcA
       niconico: sm41284024
@@ -320,6 +326,11 @@ song:
       niconico: sm41439538
     singer:
       - "裏命"
+  - title: "平熱"
+    released: 2022-12-18
+    singer:
+      - "初音ミク"
+      - "GUMI"
   - title: "つづみぐさ"
     released: 2023-01-14
     link:
@@ -365,11 +376,24 @@ song:
       niconico: sm42292205
     singer:
       - "初音ミク"
+  - title: "電脳学級会で会いましょう"
+    released: 2023-11-02
+    link:
+      niconico: so42899245
+    singer:
+      - "初音ミク"
+      - "鏡音リン"
+      - "MEIKO"
+      - "巡音ルカ"
   - title: "キャットファイト"
     released: 2023-11-19
     singer:
       - "夏色花梨"
       - "小春六花"
+  - title: "粗大ごみの日"
+    released: 2023-11-19
+    singer:
+      - "初音ミク"
   - title: "ゆめみるうろこ"
     released: 2024-02-04
     link:
@@ -391,14 +415,66 @@ song:
       niconico: sm43712842
     singer:
       - "初音ミク"
+  - title: "わたしは禁忌 (2024 ver.)"
+    released: 2024-06-26
+    link:
+      youtube: fJCjlfy7j14
+      niconico: sm45020455
+    singer:
+      - "初音ミク"
+      - "flower"
+  - title: "間に合え結婚式"
+    released: 2024-06-26
+    singer:
+      - "鏡音リン"
+  - title: "一千光年[album]"
+    released: 2024-06-26
+    singer:
+      - "初音ミク"
+      - "flower"
+      - "歌愛ユキ"
+      - "GUMI"
+      - "可不"
+      - "星界"
+      - "足立レイ"
+      - "裏命"
+      - "花隈千冬"
+      - "VY1"
+      - "SOLARIA"
+      - "重音テト"
+      - "鏡音リン"
+      - "MEIKO"
+      - "巡音ルカ"
+      - "夏色花梨"
+      - "小春六花"
+      - "知声"
+  - title: "新学期"
+    released: 2024-06-26
+    singer:
+      - "初音ミク"
+  - title: "深夜怖い"
+    released: 2024-06-26
+    singer:
+      - "初音ミク"
   - title: "黄金数 (2024 ver.)"
-    released: 2024-08-25
+    released: 2024-06-26
     link:
       youtube: jRXwkY_cpvQ
       niconico: sm44022607
     singer:
       - "初音ミク"
       - "flower"
+  - title: "花蟷螂"
+    released: 2024-06-26
+    singer:
+      - "巡音ルカ"
+  - title: "三十九糎"
+    released: 2024-06-26
+    singer:
+      - "VY1"
+  - title: "卒業式"
+    released: 2024-06-26
+    singer: []
   - title: "M・O・E"
     released: 2024-11-23
     singer:
@@ -436,6 +512,12 @@ singer:
   - name: "SOLARIA"
     is_vocaloid: true
   - name: "重音テト"
+    is_vocaloid: true
+  - name: "鏡音リン"
+    is_vocaloid: true
+  - name: "MEIKO"
+    is_vocaloid: true
+  - name: "巡音ルカ"
     is_vocaloid: true
   - name: "夏色花梨"
     is_vocaloid: true
@@ -571,11 +653,21 @@ album:
     released: 2022-07-03
     track:
       2: "マイクロウェイブ"
+  - title: "透き通るは心の窓か"
+    type: "compilation"
+    released: 2022-12-18
+    track:
+      1: "平熱"
   - title: "FinGErtip Amusement"
     type: "compilation"
     released: 2023-11-19
     track:
       1: "キャットファイト"
+  - title: "まわるほしよにうかぶゆめ"
+    type: "compilation"
+    released: 2023-11-19
+    track:
+      3: "粗大ごみの日"
   - title: "映画、陽だまり、卒業式"
     type: "full"
     released: 2024-06-26
@@ -611,7 +703,7 @@ album:
     released: 2024-11-23
     track:
       5: "M・O・E"
-  - title: "KARENT presents ふかしぎプラリネージュ feat. 初音ミク"
+  - title: "ふかしぎプラリネージュ feat. 初音ミク"
     type: "compilation"
     released: 2026-01-21
     track:
