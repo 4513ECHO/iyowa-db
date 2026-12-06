@@ -1,3 +1,4 @@
+work:
 song:
   - title: "終末のお天気"
     released: 2018-02-14
@@ -416,6 +417,7 @@ song:
     singer:
       - "初音ミク"
   - title: "わたしは禁忌 (2024 ver.)"
+    work: "わたしは禁忌"
     released: 2024-06-26
     link:
       youtube: fJCjlfy7j14
@@ -457,6 +459,7 @@ song:
     singer:
       - "初音ミク"
   - title: "黄金数 (2024 ver.)"
+    work: "黄金数"
     released: 2024-06-26
     link:
       youtube: jRXwkY_cpvQ

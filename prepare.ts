@@ -4,6 +4,7 @@ import { compareAsc } from "@fabon/vremel";
 
 interface Song {
   title: string;
+  work?: string;
   released: Temporal.PlainDate;
   link?: Record<string, string>;
   singer: string[];
@@ -58,18 +59,21 @@ stack.defer(() => connection.closeSync());
 
 await connection.run(await Deno.readTextFile("./schema.sql"));
 
+// TODO: Insert into work/work_creator/song_collaborator tables
+await connection.run("INSERT INTO person (name) VALUES (?);", ["いよわ"]);
+
 const singerIdMap = new Map<string, number>();
 for (const singer of data.singer) {
-  const result = await connection.runAndReadAll(
+  const singerId = await connection.runAndReadAll(
     "INSERT INTO singer (name, is_vocaloid) VALUES (?, ?) RETURNING id;",
     [singer.name, singer.is_vocaloid],
-  );
-  const singerId = result.getRows()[0][0] as number;
+  ).then((result) => result.getRows()[0][0] as number);
   singerIdMap.set(singer.name, singerId);
 }
 console.log(`Inserted ${singerIdMap.size} singers`);
 
 const songIdMap = new Map<string, number>();
+const workIdMap = new Map<string, number>();
 const songSingerAppender = await connection.createAppender("song_singer");
 for (
   const song of data.song
@@ -77,12 +81,27 @@ for (
 ) {
   // Remove tag only for distinction in YAML
   const title = song.title.replace(/\[\w+\]$/, "").trim();
-  const result = await connection.runAndReadAll(
-    "INSERT INTO song (title, released) VALUES (?, ?) RETURNING id;",
-    [title, dateValue(song.released)],
-  );
-  const songId = result.getRows()[0][0] as number;
+
+  let workId = workIdMap.get(song.work ?? title);
+  if (!workId) {
+    workId = await connection.runAndReadAll(
+      "INSERT INTO work (title) VALUES (?) RETURNING id;",
+      [song.work ?? title],
+    ).then((result) => result.getRows()[0][0] as number);
+    // Hacky insertion until remix is added
+    await connection.run(
+      "INSERT INTO work_creator (work_id, person_id) VALUES (?, ?);",
+      [workId!, 1],
+    );
+    workIdMap.set(song.work ?? title, workId!);
+  }
+
+  const songId = await connection.runAndReadAll(
+    "INSERT INTO song (work_id, title, released) VALUES (?, ?, ?) RETURNING id;",
+    [workId!, title, dateValue(song.released)],
+  ).then((result) => result.getRows()[0][0] as number);
   songIdMap.set(song.title, songId);
+
   for (const singer of song.singer) {
     songSingerAppender.appendInteger(songId);
     const singerId = singerIdMap.get(singer);
@@ -108,11 +127,10 @@ for (
   const album of data.album
     .toSorted((a, b) => compareAsc(a.released, b.released))
 ) {
-  const result = await connection.runAndReadAll(
+  const albumId = await connection.runAndReadAll(
     "INSERT INTO album (title, type, released) VALUES (?, ?, ?) RETURNING id;",
     [album.title, album.type, dateValue(album.released)],
-  );
-  const albumId = result.getRows()[0][0] as number;
+  ).then((result) => result.getRows()[0][0] as number);
   albumIdMap.set(album.title, albumId);
   for (const [trackNo, songTitle] of Object.entries(album.track ?? {})) {
     trackAppender.appendInteger(albumId);
