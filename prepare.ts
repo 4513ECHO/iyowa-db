@@ -7,11 +7,16 @@ import {
 } from "@duckdb/node-api";
 import { compareAsc } from "@fabon/vremel";
 
+interface Work {
+  title: string;
+  creator: string[];
+}
+
 interface Song {
   title: string;
   work?: string;
   released: Temporal.PlainDate;
-  link?: Record<string, string>;
+  link?: Record<string, string | string[]>;
   singer: string[];
 }
 
@@ -19,7 +24,7 @@ interface Album {
   title: string;
   type: "single" | "full" | "compilation";
   released: Temporal.PlainDate;
-  link?: Record<string, string>;
+  link?: Record<string, string | string[]>;
   streaming?: Record<string, string>;
   track: Record<number, string>;
 }
@@ -30,6 +35,7 @@ interface Singer {
 }
 
 type Data = {
+  work: Work[];
   song: Song[];
   album: Album[];
   singer: Singer[];
@@ -60,6 +66,26 @@ async function returningId(
   return result.getRows()[0][0] as number;
 }
 
+async function getOrInsertId(
+  connection: DuckDBConnection,
+  idMap: Map<string, number>,
+  table: string,
+  column: string,
+  key: string,
+  onInsert?: (id: number) => Promise<void>,
+): Promise<number> {
+  const id = idMap.get(key);
+  if (id) return id;
+  const newId = await returningId(
+    connection,
+    `INSERT INTO ${table} (${column}) VALUES (?) RETURNING id;`,
+    [key],
+  );
+  await onInsert?.(newId);
+  idMap.set(key, newId);
+  return newId;
+}
+
 async function createAppender(
   connection: DuckDBConnection,
   ...params: Parameters<DuckDBConnection["createAppender"]>
@@ -84,8 +110,36 @@ stack.defer(() => connection.closeSync());
 
 await connection.run(await Deno.readTextFile("./schema.sql"));
 
-// TODO: Insert into work/work_creator/song_collaborator tables
-await connection.run("INSERT INTO person (name) VALUES (?);", ["いよわ"]);
+const iyowaId = await returningId(
+  connection,
+  "INSERT INTO person (name) VALUES (?);",
+  ["いよわ"],
+);
+
+// TODO: Lazy inserting works so that original works have time-ordered ID based on when the remix was released.
+const workIdMap = new Map<string, number>();
+const personIdMap = new Map<string, number>();
+using workCreatorAppender = await createAppender(connection, "work_creator");
+for (const work of data.work) {
+  const workId = await returningId(
+    connection,
+    "INSERT INTO work (title) VALUES (?) RETURNING id;",
+    [work.title],
+  );
+  workIdMap.set(work.title, workId);
+  for (const creator of work.creator) {
+    const personId = await getOrInsertId(
+      connection,
+      personIdMap,
+      "person",
+      "name",
+      creator,
+    );
+    workCreatorAppender.appendInteger(workId);
+    workCreatorAppender.appendInteger(personId);
+    workCreatorAppender.endRow();
+  }
+}
 
 const singerIdMap = new Map<string, number>();
 for (const singer of data.singer) {
@@ -99,7 +153,6 @@ for (const singer of data.singer) {
 console.log(`Inserted ${singerIdMap.size} singers`);
 
 const songIdMap = new Map<string, number>();
-const workIdMap = new Map<string, number>();
 using songSingerAppender = await createAppender(connection, "song_singer");
 using songLinkAppender = await createAppender(connection, "song_link");
 for (
@@ -109,20 +162,19 @@ for (
   // Remove tag only for distinction in YAML
   const title = song.title.replace(/\[\w+\]$/, "").trim();
 
-  let workId = workIdMap.get(song.work ?? title);
-  if (!workId) {
-    workId = await returningId(
-      connection,
-      "INSERT INTO work (title) VALUES (?) RETURNING id;",
-      [song.work ?? title],
-    );
-    // Hacky insertion until remix is added
-    await connection.run(
-      "INSERT INTO work_creator (work_id, person_id) VALUES (?, ?);",
-      [workId!, 1],
-    );
-    workIdMap.set(song.work ?? title, workId!);
-  }
+  const workId = await getOrInsertId(
+    connection,
+    workIdMap,
+    "work",
+    "title",
+    song.work ?? title,
+    async (workId) => {
+      await connection.run(
+        "INSERT INTO work_creator (work_id, person_id) VALUES (?, ?);",
+        [workId, iyowaId],
+      );
+    },
+  );
 
   const songId = await returningId(
     connection,
@@ -140,11 +192,13 @@ for (
     songSingerAppender.appendInteger(singerId);
     songSingerAppender.endRow();
   }
-  for (const [platform, url] of Object.entries(song.link ?? {})) {
-    songLinkAppender.appendInteger(songId);
-    songLinkAppender.appendVarchar(platform);
-    songLinkAppender.appendVarchar(url);
-    songLinkAppender.endRow();
+  for (const [platform, urlOrUrls] of Object.entries(song.link ?? {})) {
+    for (const url of [urlOrUrls].flat()) {
+      songLinkAppender.appendInteger(songId);
+      songLinkAppender.appendVarchar(platform);
+      songLinkAppender.appendVarchar(url);
+      songLinkAppender.endRow();
+    }
   }
 }
 console.log(`Inserted ${songIdMap.size} songs`);
@@ -173,11 +227,13 @@ for (
     trackAppender.appendInteger(Number(trackNo));
     trackAppender.endRow();
   }
-  for (const [platform, url] of Object.entries(album.link ?? {})) {
-    albumLinkAppender.appendInteger(albumId);
-    albumLinkAppender.appendVarchar(platform);
-    albumLinkAppender.appendVarchar(url);
-    albumLinkAppender.endRow();
+  for (const [platform, urlOrUrls] of Object.entries(album.link ?? {})) {
+    for (const url of [urlOrUrls].flat()) {
+      albumLinkAppender.appendInteger(albumId);
+      albumLinkAppender.appendVarchar(platform);
+      albumLinkAppender.appendVarchar(url);
+      albumLinkAppender.endRow();
+    }
   }
   for (const [service, url] of Object.entries(album.streaming ?? {})) {
     streamingAppender.appendInteger(albumId);

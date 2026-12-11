@@ -1,4 +1,11 @@
 work:
+  - title: "アザレアに告ぐ"
+    creator:
+      - "manika"
+      - "BCNO"
+  - title: "小夜シークレット"
+    creator:
+      - "由末イリ"
 song:
   - title: "終末のお天気"
     released: 2018-02-14
@@ -60,6 +67,18 @@ song:
       - "初音ミク"
       - "flower"
   - title: "夢遊絶頂感"
+    released: 2019-06-23
+    singer:
+      - "初音ミク"
+      - "flower"
+  - title: "アザレアに告ぐ (arrange by いよわ)"
+    work: "アザレアに告ぐ"
+    released: 2019-06-23
+    singer:
+      - "初音ミク"
+      - "flower"
+  - title: "小夜シークレット (arrange by いよわ)"
+    work: "小夜シークレット"
     released: 2019-06-23
     singer:
       - "初音ミク"
@@ -320,6 +339,12 @@ song:
       niconico: sm41284024
     singer:
       - "初音ミク"
+  - title: "スペシャろうぜ"
+    released: 2022-11-18
+    link:
+      youtube: BMSqlpBVsDc
+    singer:
+      - "ぞん子"
   - title: "地球の裏"
     released: 2022-11-29
     link:
@@ -339,6 +364,12 @@ song:
       niconico: sm41643553
     singer:
       - "初音ミク"
+  - title: "スペシャろうぜ[vocaloid]"
+    released: 2023-02-03
+    link:
+      youtube: CMomYbZnzM8
+    singer:
+      - "星界"
   - title: "大女優さん"
     released: 2023-03-03
     link:
@@ -482,6 +513,15 @@ song:
     released: 2024-11-23
     singer:
       - "初音ミク"
+  - title: "散歩の邪魔"
+    released: 2025-11-21
+    link:
+      youtube: ctAMLdnQUfI
+      niconico:
+        - so45525780
+        - sm45705344
+    singer:
+      - "春日部つむぎ"
   - title: "SHIAWASE FOR YOU!"
     released: 2026-01-09
     link:
@@ -506,6 +546,8 @@ singer:
     is_vocaloid: true
   - name: "足立レイ"
     is_vocaloid: true
+  - name: "ぞん子"
+    is_vocaloid: false
   - name: "裏命"
     is_vocaloid: true
   - name: "花隈千冬"
@@ -528,6 +570,8 @@ singer:
     is_vocaloid: true
   - name: "知声"
     is_vocaloid: true
+  - name: "春日部つむぎ"
+    is_vocaloid: true
 album:
   - title: "'00→"
     type: "compilation"
@@ -536,9 +580,13 @@ album:
       3: "あなたのしたり顔が見たい"
   - title: "夢遊絶頂感"
     type: "full" # TODO: EP?
-    released: 2019-06-23
+    released: 2019-06-24
+    link:
+      booth: "1426874"
     track:
       1: "夢遊絶頂感"
+      2: "アザレアに告ぐ (arrange by いよわ)"
+      3: "小夜シークレット (arrange by いよわ)"
   - title: "ひとつみつけたつみのあじ"
     type: "compilation"
     released: 2019-06-23
@@ -547,6 +595,8 @@ album:
       niconico: sm35285209
     track:
       1: "夢遊絶頂感"
+      4: "アザレアに告ぐ (arrange by いよわ)"
+      6: "小夜シークレット (arrange by いよわ)"
   - title: "御免楚歌"
     type: "compilation"
     released: 2019-10-27
@@ -559,6 +609,7 @@ album:
     link:
       youtube: qqPVGIGkuV0
       niconico: sm35919776
+      booth: "1683475"
     streaming:
       linkcore: Cb8DvpYR
     track:
@@ -704,6 +755,8 @@ album:
   - title: "ADdictive Game Center"
     type: "compilation"
     released: 2024-11-23
+    link:
+      booth: "6156262"
     track:
       5: "M・O・E"
   - title: "ふかしぎプラリネージュ feat. 初音ミク"
