@@ -601,10 +601,6 @@ song:
     released: 2026-11-20
     singer:
       - "音街ウナ"
-  - title: "ペーパームーン"
-    released: 2026-11-28
-    singer:
-      - "MAYU"
   - title: "ピース"
     released: 2026-12-04
     singer:
@@ -657,8 +653,6 @@ singer:
   - name: "鏡音レン"
     is_vocaloid: true
   - name: "音街ウナ"
-    is_vocaloid: true
-  - name: "MAYU"
     is_vocaloid: true
 album:
   - title: "'00→"
