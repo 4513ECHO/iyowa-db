@@ -364,6 +364,10 @@ song:
       niconico: sm41643553
     singer:
       - "初音ミク"
+  - title: "真夜中はつ雪散歩"
+    released: 2023-01-25
+    singer:
+      - "初音ミク"
   - title: "スペシャろうぜ[vocaloid]"
     released: 2023-02-03
     link:
@@ -406,6 +410,10 @@ song:
     link:
       youtube: sAUdWpemfGw
       niconico: sm42292205
+    singer:
+      - "初音ミク"
+  - title: "アラクネ"
+    released: 2023-07-21
     singer:
       - "初音ミク"
   - title: "電脳学級会で会いましょう"
@@ -797,6 +805,26 @@ album:
     released: 2022-12-18
     track:
       1: "平熱"
+  - title: "幽天のファンタジア feat. 初音ミク"
+    type: "compilation"
+    released: 2023-01-25
+    track:
+      5: "真夜中はつ雪散歩"
+  - title: "音楽的同位体 星界 1st COMPILATION ALBUM メタファー"
+    type: "compilation"
+    released: 2023-04-29
+    track:
+      14: "異星にいこうね"
+  - title: "音楽的同位体 裏命 1st COMPILATION ALBUM パラノーマル"
+    type: "compilation"
+    released: 2023-06-07
+    track:
+      26: "地球の裏"
+  - title: "完全変態"
+    type: "compilation"
+    released: 2023-07-21
+    track:
+      5: "アラクネ"
   - title: "FinGErtip Amusement"
     type: "compilation"
     released: 2023-11-19
@@ -807,6 +835,24 @@ album:
     released: 2023-11-19
     track:
       3: "粗大ごみの日"
+  - title: "Magazine Lv.1"
+    type: "compilation"
+    released: 2023-11-19
+    link:
+      youtube: x-HOVW1cySY
+      niconico: sm43015557
+      booth: "5463935"
+    track:
+      5: "電脳学級会で会いましょう"
+  - title: "全部俺 創刊号"
+    type: "compilation"
+    released: 2024-04-27
+    link:
+      youtube: ga6e9I9JzNI
+      niconico: sm43681018
+      booth: "5701571"
+    track:
+      2: "クリエイトがある"
   - title: "映画、陽だまり、卒業式"
     type: "full"
     released: 2024-06-26
@@ -837,6 +883,11 @@ album:
       22: "熱異常"
       23: "三十九糎"
       24: "卒業式"
+  - title: "ポケモン feat. 初音ミク Project VOLTAGE 18 Types/Songs Collection"
+    type: "compilation"
+    released: 2024-11-13
+    track:
+      19: "たびのまえ、たびのあと"
   - title: "ADdictive Game Center"
     type: "compilation"
     released: 2024-11-23
@@ -844,6 +895,14 @@ album:
       booth: "6156262"
     track:
       5: "M・O・E"
+  - title: "知声の輪っか４"
+    type: "compilation"
+    released: 2025-02-24
+    link:
+      youtube: sUZrag5Vivo
+      booth: "6628458"
+    track:
+      2: "ゆめみるうろこ"
   - title: "全部俺2"
     type: "compilation"
     released: 2025-04-26
@@ -886,3 +945,11 @@ album:
       niconico: sm46196876
     track:
       15: "ふたりシアター"
+  - title: "FlyinG CinemA"
+    type: "compilation"
+    released: 2026-11-28
+    link:
+      youtube: X-Oa5wUMDPA
+      niconico: sm47045156
+      booth: "9124877"
+    track: {}
