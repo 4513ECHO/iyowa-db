@@ -808,6 +808,9 @@ album:
   - title: "幽天のファンタジア feat. 初音ミク"
     type: "compilation"
     released: 2023-01-25
+    link:
+      youtube: atPzW57SOvI
+      niconico: so41668108
     track:
       5: "真夜中はつ雪散歩"
   - title: "音楽的同位体 星界 1st COMPILATION ALBUM メタファー"
@@ -823,6 +826,9 @@ album:
   - title: "完全変態"
     type: "compilation"
     released: 2023-07-21
+    link:
+      youtube: pO98MbSwy4E
+      niconico: sm42501384
     track:
       5: "アラクネ"
   - title: "FinGErtip Amusement"
@@ -886,6 +892,9 @@ album:
   - title: "ポケモン feat. 初音ミク Project VOLTAGE 18 Types/Songs Collection"
     type: "compilation"
     released: 2024-11-13
+    link:
+      youtube: gQgVjcskuws
+      niconico: so44268242
     track:
       19: "たびのまえ、たびのあと"
   - title: "ADdictive Game Center"
@@ -923,6 +932,7 @@ album:
     type: "compilation"
     released: 2025-11-29
     link:
+      youtube: Iut9a9fp2wQ
       niconico: sm45667508
     track:
       3: "ミジ子の恋"
