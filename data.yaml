@@ -528,8 +528,6 @@ song:
       - "初音ミク"
   - title: "ツーピーカラー"
     released: 2025-04-26
-    link:
-      youtube: a__xfJjlYVY
     singer:
       - "鏡音リン"
   - title: "音声だけでお送りします"
@@ -562,7 +560,6 @@ song:
   - title: "ミジ子の恋"
     released: 2025-11-21
     link:
-      youtube: CXcBo03He2A
       niconico: so45525205
     singer:
       - "役ついな"
@@ -583,8 +580,6 @@ song:
       - "初音ミク"
   - title: "ふたりシアター"
     released: 2026-04-25
-    link:
-      youtube: g9vcqTFV5GQ
     singer:
       - "初音ミク"
       - "鏡音リン"
