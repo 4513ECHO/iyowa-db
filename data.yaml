@@ -513,6 +513,43 @@ song:
     released: 2024-11-23
     singer:
       - "初音ミク"
+  - title: "オーバー！！"
+    work: "オーバー！"
+    released: 2025-02-14
+    singer:
+      - "初音ミク"
+      - "歌愛ユキ"
+  - title: "わすれモノ"
+    released: 2025-04-01
+    link:
+      youtube: 530GPjbFTzg
+      niconico: sm44831775
+    singer:
+      - "初音ミク"
+  - title: "ツーピーカラー"
+    released: 2025-04-26
+    link:
+      youtube: a__xfJjlYVY
+    singer:
+      - "鏡音リン"
+  - title: "音声だけでお送りします"
+    released: 2025-04-26
+    singer:
+      - "重音テト"
+  - title: "音声だけでお送りしますex"
+    work: "音声だけでお送りします"
+    released: 2025-08-21
+    link:
+      niconico: sm45315642
+    singer:
+      - "初音ミク"
+  - title: "SLIP"
+    released: 2025-08-30
+    link:
+      youtube: B62fBqw2gDM
+      niconico: sm45353842
+    singer:
+      - "GUMI"
   - title: "散歩の邪魔"
     released: 2025-11-21
     link:
@@ -522,6 +559,21 @@ song:
         - sm45705344
     singer:
       - "春日部つむぎ"
+  - title: "ミジ子の恋"
+    released: 2025-11-21
+    link:
+      youtube: CXcBo03He2A
+      niconico: so45525205
+    singer:
+      - "役ついな"
+  - title: "あぽかりぷすくりえいしょん"
+    released: 2025-11-29
+    singer:
+      - "鏡音レン"
+      - "初音ミク"
+      - "花隈千冬"
+      - "小春六花"
+      - "夏色花梨"
   - title: "SHIAWASE FOR YOU!"
     released: 2026-01-09
     link:
@@ -529,6 +581,39 @@ song:
       niconico: so45806322
     singer:
       - "初音ミク"
+  - title: "ふたりシアター"
+    released: 2026-04-25
+    link:
+      youtube: g9vcqTFV5GQ
+    singer:
+      - "初音ミク"
+      - "鏡音リン"
+  - title: "なかなおり"
+    released: 2026-08-22
+    link:
+      youtube: vrnKlp_epOQ
+    singer:
+      - "初音ミク"
+  - title: "惑星直列"
+    released: 2026-10-09
+    link:
+      youtube: hL9W5TSUfwM
+      niconico: sm46904359
+    singer:
+      - "足立レイ"
+  - title: "ピース（TV size）"
+    work: "ピース"
+    released: 2026-11-20
+    singer:
+      - "音街ウナ"
+  - title: "ペーパームーン"
+    released: 2026-11-28
+    singer:
+      - "MAYU"
+  - title: "ピース"
+    released: 2026-12-04
+    singer:
+      - "音街ウナ"
 singer:
   - name: "初音ミク"
     is_vocaloid: true
@@ -571,6 +656,14 @@ singer:
   - name: "知声"
     is_vocaloid: true
   - name: "春日部つむぎ"
+    is_vocaloid: true
+  - name: "役ついな"
+    is_vocaloid: true
+  - name: "鏡音レン"
+    is_vocaloid: true
+  - name: "音街ウナ"
+    is_vocaloid: true
+  - name: "MAYU"
     is_vocaloid: true
 album:
   - title: "'00→"
