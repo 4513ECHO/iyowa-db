@@ -844,8 +844,45 @@ album:
       booth: "6156262"
     track:
       5: "M・O・E"
+  - title: "全部俺2"
+    type: "compilation"
+    released: 2025-04-26
+    link:
+      niconico: sm44892616
+    track:
+      7: "ツーピーカラー"
+  - title: "ウソのつづきかた"
+    type: "compilation"
+    released: 2025-04-26
+    link:
+      niconico: sm44913244
+    track:
+      34: "音声だけでお送りします"
+  - title: "Magazine Lv.2"
+    type: "compilation"
+    released: 2025-11-29
+    link:
+      niconico: sm45667508
+    track:
+      3: "ミジ子の恋"
+  - title: "DEcorAtion boX"
+    type: "compilation"
+    released: 2025-11-29
+    link:
+      youtube: g3oxZ_8n4-k
+      booth: "7650684"
+    track:
+      4: "あぽかりぷすくりえいしょん"
   - title: "ふかしぎプラリネージュ feat. 初音ミク"
     type: "compilation"
     released: 2026-01-21
     track:
       1: "SHIAWASE FOR YOU!"
+  - title: "全部俺 PART III"
+    type: "compilation"
+    released: 2026-04-25
+    link:
+      youtube: dv0TEBkP9Tk
+      niconico: sm46196876
+    track:
+      15: "ふたりシアター"
