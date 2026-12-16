@@ -203,6 +203,10 @@ song:
       niconico: sm37944844
     singer:
       - "初音ミク"
+  - title: "モノクロになる前に"
+    released: 2021-02-01
+    singer:
+      - "水槽"
   - title: "オーバー！"
     released: 2021-02-14
     link:
@@ -293,6 +297,17 @@ song:
     released: 2021-12-22
     singer:
       - "初音ミク"
+  - title: "オレンジスケール"
+    released: 2022-01-31
+    link:
+      youtube: D9H--94-gxE
+    singer:
+      - "長瀬有花"
+  - title: "私の革命"
+    released: 2022-03-26
+    link:
+      youtube: r9fi61WM514
+    singer: []
   - title: "パジャミィ"
     released: 2022-03-27
     link:
@@ -325,6 +340,18 @@ song:
       niconico: sm40977635
     singer:
       - "可不"
+  - title: "ふぇのめのん"
+    released: 2022-09-14
+    link:
+      youtube: Jy2_M_t1Yhk
+    singer: []
+  - title: "スーパーレア"
+    released: 2022-09-16
+    link:
+      youtube: Y7jTBqK7ok4
+      niconico: sm41084831
+    singer:
+      - "P丸様。"
   - title: "熱異常"
     released: 2022-10-08
     link:
@@ -332,6 +359,13 @@ song:
       niconico: sm41193299
     singer:
       - "足立レイ"
+  - title: "ハローマイトリート"
+    released: 2022-10-09
+    link:
+      youtube: Vl2N66fbBII
+      niconico: sm41204631
+    singer:
+      - "MKLNtic"
   - title: "頬が乾くまで"
     released: 2022-10-26
     link:
@@ -352,11 +386,21 @@ song:
       niconico: sm41439538
     singer:
       - "裏命"
+  - title: "マイワンダー"
+    released: 2022-12-16
+    link:
+      youtube: zX6Y7rEdFX4
+    singer:
+      - "三月のパンタシア"
   - title: "平熱"
     released: 2022-12-18
     singer:
       - "初音ミク"
       - "GUMI"
+  - title: "メロン・ソーダ・フロート"
+    released: 2022-12-21
+    singer:
+      - "サンドリオン"
   - title: "つづみぐさ"
     released: 2023-01-14
     link:
@@ -368,6 +412,16 @@ song:
     released: 2023-01-25
     singer:
       - "初音ミク"
+  - title: "ドロップレット meets いよわ"
+    released: 2023-01-25
+    link:
+      youtube: 3ruHTZHgtlA
+    singer:
+      - "渕上舞"
+  - title: "わだちの花"
+    released: 2023-01-25
+    singer:
+      - "鈴木みのり"
   - title: "スペシャろうぜ[vocaloid]"
     released: 2023-02-03
     link:
@@ -381,6 +435,12 @@ song:
       niconico: sm41875888
     singer:
       - "花隈千冬"
+  - title: "パラレルサーチライト"
+    released: 2023-03-07
+    link:
+      youtube: TObAPgWxeyo
+    singer:
+      - "名取さな"
   - title: "一千光年"
     released: 2023-03-19
     link:
@@ -405,6 +465,10 @@ song:
       niconico: sm42147038
     singer:
       - "重音テト"
+  - title: "残滓"
+    released: 2023-05-24
+    singer:
+      - "早見沙織"
   - title: "ももいろの鍵"
     released: 2023-05-31
     link:
@@ -412,10 +476,22 @@ song:
       niconico: sm42292205
     singer:
       - "初音ミク"
+  - title: "ほんの感想"
+    released: 2023-06-30
+    link:
+      youtube: GT6zMf3L3yk
+    singer:
+      - "長瀬有花"
   - title: "アラクネ"
     released: 2023-07-21
     singer:
       - "初音ミク"
+  - title: "ハイヒール"
+    released: 2023-09-19
+    link:
+      youtube: 9pB2uagckZI
+    singer:
+      - "Sou"
   - title: "電脳学級会で会いましょう"
     released: 2023-11-02
     link:
@@ -434,6 +510,12 @@ song:
     released: 2023-11-19
     singer:
       - "初音ミク"
+  - title: "驚異の魔法"
+    released: 2023-12-06
+    link:
+      youtube: IOIkhSNhpwA
+    singer:
+      - "長瀬有花"
   - title: "ゆめみるうろこ"
     released: 2024-02-04
     link:
@@ -517,6 +599,18 @@ song:
   - title: "卒業式"
     released: 2024-06-26
     singer: []
+  - title: "刹那の正体"
+    released: 2024-09-04
+    link:
+      youtube: 59veBFIKqMg
+    singer:
+      - "七次元生徒会！"
+  - title: "勝手に生きましょ"
+    released: 2024-08-30
+    link:
+      youtube: P8pDGQI9bQQ
+    singer:
+      - "しぐれうい"
   - title: "M・O・E"
     released: 2024-11-23
     singer:
@@ -527,6 +621,12 @@ song:
     singer:
       - "初音ミク"
       - "歌愛ユキ"
+  - title: "寝言は寝て言え"
+    released: 2025-02-19
+    link:
+      youtube: BwLYn8or3dw
+    singer:
+      - "月ノ美兎"
   - title: "わすれモノ"
     released: 2025-04-01
     link:
@@ -586,11 +686,25 @@ song:
       niconico: so45806322
     singer:
       - "初音ミク"
+  - title: "みちなるひろがる"
+    released: 2026-01-27
+    link:
+      youtube: qwfpgEhngVI
+      niconico: so45878437
+    singer:
+      - "倉本千奈"
+      - "篠澤広"
   - title: "ふたりシアター"
     released: 2026-04-25
     singer:
       - "初音ミク"
       - "鏡音リン"
+  - title: "ウソなんてひとつも"
+    released: 2026-07-22
+    link:
+      youtube: HlOzEzLXPYY
+    singer:
+      - "harmoe"
   - title: "なかなおり"
     released: 2026-08-22
     link:
@@ -665,6 +779,38 @@ singer:
     is_vocaloid: true
   - name: "音街ウナ"
     is_vocaloid: true
+  - name: "水槽"
+    is_vocaloid: false
+  - name: "長瀬有花"
+    is_vocaloid: false
+  - name: "P丸様。"
+    is_vocaloid: false
+  - name: "MKLNtic"
+    is_vocaloid: false
+  - name: "サンドリオン"
+    is_vocaloid: false
+  - name: "渕上舞"
+    is_vocaloid: false
+  - name: "鈴木みのり"
+    is_vocaloid: false
+  - name: "名取さな"
+    is_vocaloid: false
+  - name: "早見沙織"
+    is_vocaloid: false
+  - name: "Sou"
+    is_vocaloid: false
+  - name: "しぐれうい"
+    is_vocaloid: false
+  - name: "七次元生徒会！"
+    is_vocaloid: false
+  - name: "月ノ美兎"
+    is_vocaloid: false
+  - name: "倉本千奈"
+    is_vocaloid: false
+  - name: "篠澤広"
+    is_vocaloid: false
+  - name: "harmoe"
+    is_vocaloid: false
 album:
   - title: "'00→"
     type: "compilation"
