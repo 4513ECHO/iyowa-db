@@ -154,7 +154,6 @@ song:
       - "初音ミク"
       - "flower"
   - title: "紗痲"
-    work: "紗痲"
     released: 2018-12-19
     link:
       twitter: "1075357919342776321"
@@ -173,7 +172,6 @@ song:
       - "初音ミク"
       - "flower"
   - title: "caffeine"
-    work: "caffeine"
     released: 2019-04-27
     singer:
       - "flower"
@@ -335,7 +333,6 @@ song:
     singer:
       - "水槽"
   - title: "星をめざして"
-    work: "星をめざして"
     released: 2021-02-05
     link:
       twitter: "1357632479696277505"
@@ -367,7 +364,6 @@ song:
       - "初音ミク"
       - "歌愛ユキ"
   - title: "SOS"
-    work: "SOS"
     released: 2021-05-03
     link:
       twitter: "1389172889186971652"
@@ -387,7 +383,6 @@ song:
     singer:
       - "初音ミク"
   - title: "オクタゴン"
-    work: "オクタゴン"
     released: 2021-07-03
     singer:
       - "flower"
@@ -547,7 +542,6 @@ song:
     singer:
       - "P丸様。"
   - title: "ビッグブリッヂの死闘"
-    work: "ビッグブリッヂの死闘"
     released: 2022-09-28
     singer: []
   - title: "熱異常"
@@ -595,7 +589,6 @@ song:
     singer:
       - "裏命"
   - title: "マイワンダー"
-    work: "マイワンダー"
     released: 2022-12-16
     link:
       youtube: zX6Y7rEdFX4
@@ -978,7 +971,6 @@ song:
       - "初音ミク"
       - "鏡音リン"
   - title: "ウソなんてひとつも"
-    work: "ウソなんてひとつも"
     released: 2026-07-22
     link:
       youtube: HlOzEzLXPYY
