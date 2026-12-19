@@ -14,7 +14,7 @@
   /* Colors: lightness on a 0.01 grid, neutral chroma in 0.002 steps,
      one hue per family (neutral 286, accent 356, danger 25). */
   --color-bg: light-dark(oklch(0.97 0.002 286), oklch(0.17 0.002 286));
-  --color-surface: light-dark(oklch(1 0 0), oklch(0.22 0.004 286));
+  --color-surface: light-dark(oklch(1 0 286), oklch(0.22 0.004 286));
   --color-surface-hover: light-dark(oklch(0.94 0.004 286), oklch(0.27 0.006 286));
   --color-fg: light-dark(oklch(0.19 0.004 286), oklch(0.97 0.002 286));
   --color-fg-muted: light-dark(oklch(0.49 0.01 286), oklch(0.73 0.01 286));
@@ -22,7 +22,7 @@
   --color-accent: oklch(0.84 0.07 356);
   --color-accent-subtle: light-dark(oklch(0.95 0.02 356), oklch(0.29 0.02 356));
   --color-on-accent: oklch(0.19 0.004 286);
-  --color-surface-code: light-dark(oklch(1 0 0), oklch(0.19 0.002 286));
+  --color-surface-code: light-dark(oklch(1 0 286), oklch(0.19 0.002 286));
   --color-row-alt: light-dark(oklch(0.95 0.004 286), oklch(0.24 0.004 286));
   --color-danger: light-dark(oklch(0.5 0.18 25), oklch(0.83 0.07 25));
 }
@@ -45,7 +45,7 @@
     text-decoration-color: var(--color-accent);
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
-    border-radius: 3px;
+    border-radius: var(--radius-md);
   }
 
   button {
@@ -55,8 +55,33 @@
   }
 }
 
+/* Tailwind has ps/pe, pbs/pbe, ms/me and mbs/mbe but no pi/pb/mi/mb pair utilities. */
+@utility pi-* {
+  padding-inline: --value(--spacing-*);
+}
+
+@utility pb-* {
+  padding-block: --value(--spacing-*);
+}
+
+@utility mi-* {
+  margin-inline: --value(--spacing-*);
+}
+
+@utility mi-auto {
+  margin-inline: auto;
+}
+
+@utility mb-* {
+  margin-block: --value(--spacing-*);
+}
+
+@utility mb-auto {
+  margin-block: auto;
+}
+
 @utility btn {
-  @apply min-h-11 rounded-md border border-border bg-surface px-s0 py-s-2;
+  @apply min-block-11 rounded-md border border-border bg-surface pi-s0 pb-s-2;
 
   &:hover {
     @apply bg-surface-hover;
@@ -64,7 +89,7 @@
 }
 
 @utility btn-run {
-  @apply border-accent bg-accent px-s1 font-semibold text-on-accent;
+  @apply border-accent bg-accent pi-s1 font-semibold text-on-accent;
 
   &:hover {
     @apply bg-accent brightness-105;
@@ -72,7 +97,7 @@
 }
 
 @utility name-btn {
-  @apply min-h-11 rounded-md bg-transparent px-s-2 py-s-2 text-start font-mono;
+  @apply min-block-11 rounded-md bg-transparent pi-s-2 pb-s-2 text-start font-mono;
 
   &:hover {
     @apply bg-accent-subtle;
@@ -80,7 +105,7 @@
 }
 
 @utility peek {
-  @apply min-h-11 rounded-md border border-border bg-accent-subtle px-s0 py-s-2;
+  @apply min-block-11 rounded-md border border-border bg-accent-subtle pi-s0 pb-s-2;
 
   &:hover {
     @apply border-accent bg-surface-hover;
@@ -88,19 +113,28 @@
 }
 
 @utility tbl-head {
-  @apply flex min-h-11 w-full cursor-pointer items-center gap-s-2 px-s-2 py-s-3;
+  @apply flex min-block-11 inline-full cursor-pointer list-none items-center gap-s-2 pi-s-2 pb-s-3;
 
   &:hover {
     @apply bg-surface-hover;
   }
+
+  &::-webkit-details-marker {
+    display: none;
+  }
 }
 
 @utility tbl-toggle {
-  @apply flex min-h-11 w-11 flex-none items-center justify-center rounded-md bg-transparent text-xs text-fg-muted;
+  @apply flex min-block-11 inline-11 flex-none items-center justify-center rounded-md bg-transparent text-xs text-fg-muted;
+  transition: transform 0.15s;
+
+  details[open] & {
+    transform: rotate(90deg);
+  }
 }
 
 @utility editor {
-  @apply w-full resize-y rounded-md border border-border bg-surface-code p-s0 font-mono text-base leading-relaxed text-fg;
+  @apply inline-full resize-y rounded-md border border-border bg-surface-code p-s0 font-mono text-base leading-relaxed text-fg;
 
   &:focus {
     @apply outline-2 outline-offset-1 outline-accent;
@@ -108,13 +142,12 @@
 }
 
 @utility toast {
-  @apply fixed bottom-s1 start-1/2 -translate-x-1/2 bg-fg px-s0 py-s-2 text-center text-bg;
-  max-width: min(90vw, var(--container-toast));
+  @apply fixed inset-be-s1 inset-s-1/2 -translate-x-1/2 bg-fg pi-s0 pb-s-2 text-center text-bg;
+  max-inline-size: min(90vi, var(--container-toast));
 }
 
 @utility constraint {
-  @apply text-fg-muted;
-  font-size: 0.85em;
+  @apply text-sm text-fg-muted;
 }
 
 @utility error {

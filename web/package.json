@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "jsx-dom": "^8.1.6",
     "sql.js": "^1.17.0"
   },
   "devDependencies": {

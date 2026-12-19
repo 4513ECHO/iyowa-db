@@ -22,7 +22,9 @@
     "target": "ES2026",
     "types": ["node", "vite-plus/client"],
     "useUnknownInCatchVariables": true,
-    "verbatimModuleSyntax": true
+    "verbatimModuleSyntax": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "jsx-dom/min"
   },
   "include": ["src", "scripts", "vite.config.ts"]
 }
