@@ -6,6 +6,18 @@ type Cell = string | number | Uint8Array | null;
 
 const SAMPLES: { label: string; sql: string }[] = [
   {
+    label: "全曲一覧",
+    sql: `SELECT title, released, ss.singer
+FROM song
+LEFT JOIN (
+  SELECT song_id, group_concat(singer.name, '・') AS singer
+  FROM song_singer
+  LEFT JOIN singer ON singer.id = song_singer.singer_id
+  GROUP BY song_id
+) AS ss ON ss.song_id = song.id
+ORDER BY released, id;`,
+  },
+  {
     label: "歌手別曲数",
     sql: `SELECT s.name AS singer, COUNT(*) AS songs
 FROM song_singer ss
