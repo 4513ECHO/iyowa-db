@@ -1,4 +1,8 @@
 work:
+  - title: "ビッグブリッヂの死闘"
+    creator:
+      - "植松伸夫"
+      - "いよわ"
   - title: "マイワンダー"
     creator:
       - "みあ"
@@ -534,6 +538,10 @@ song:
       niconico: sm41084831
     singer:
       - "P丸様。"
+  - title: "ビッグブリッヂの死闘"
+    work: "ビッグブリッヂの死闘"
+    released: 2022-09-28
+    singer: []
   - title: "熱異常"
     released: 2022-10-08
     link:
@@ -1254,6 +1262,11 @@ album:
     released: 2022-07-03
     track:
       2: "マイクロウェイブ"
+  - title: "Electronica Tunes -FINAL FANTASY Series-"
+    type: "compilation"
+    released: 2022-09-28
+    track:
+      4: "ビッグブリッヂの死闘"
   - title: "見限って青春"
     type: "compilation"
     released: 2022-11-12
