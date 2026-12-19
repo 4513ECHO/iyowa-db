@@ -1,4 +1,8 @@
 work:
+  - title: "私論理"
+    creator:
+      - "カンザキイオリ"
+      - "安宅秀紀"
   - title: "ビッグブリッヂの死闘"
     creator:
       - "植松伸夫"
@@ -471,6 +475,11 @@ song:
     released: 2021-12-22
     singer:
       - "初音ミク"
+  - title: "私論理 (いよわ Remix)"
+    work: "私論理"
+    released: 2021-12-22
+    singer:
+      - "花譜"
   - title: "GROOVY MUSIC TAPE [いよわ Remix]"
     work: "GROOVY MUSIC TAPE"
     released: 2022-01-26
@@ -1106,6 +1115,8 @@ singer:
     is_vocaloid: false
   - name: "春野"
     is_vocaloid: false
+  - name: "花譜"
+    is_vocaloid: false
 album:
   - title: "'00→"
     type: "compilation"
@@ -1243,6 +1254,12 @@ album:
       13: "さよならジャックポット"
       14: "アイリスアウト"
       15: "1000年生きてる"
+  - title: "魔法γ"
+    type: "full"
+    is_guest: true
+    released: 2021-12-22
+    track:
+      3: "私論理 (いよわ Remix)"
   - title: "EXIT TUNES PRESENTS Vocalodelight feat. 初音ミク"
     type: "compilation"
     released: 2021-12-15
