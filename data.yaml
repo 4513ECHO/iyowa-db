@@ -1,4 +1,16 @@
 work:
+  - title: "ビッグブリッヂの死闘"
+    creator:
+      - "植松伸夫"
+      - "いよわ"
+  - title: "マイワンダー"
+    creator:
+      - "みあ"
+      - "いよわ"
+  - title: "ウソなんてひとつも"
+    creator:
+      - "yuigot"
+      - "いよわ"
   - title: "アザレアに告ぐ"
     creator:
       - "manika"
@@ -6,6 +18,98 @@ work:
   - title: "小夜シークレット"
     creator:
       - "由末イリ"
+  - title: "紗痲"
+    creator:
+      - "煮ル果実"
+  - title: "caffeine"
+    creator:
+      - "Shabo"
+  - title: "ダーリンダンス"
+    creator:
+      - "かいりきベア"
+  - title: "星をめざして"
+    creator:
+      - "下地悠"
+      - "三好啓太"
+  - title: "SOS"
+    creator:
+      - "下地悠"
+      - "睦月周平"
+  - title: "オクタゴン"
+    creator:
+      - "ちいたな"
+  - title: "マーシャル・マキシマイザー"
+    creator:
+      - "柊マグネタイト"
+  - title: "アルベロの思惑"
+    creator:
+      - "テラ"
+  - title: "ガタ"
+    creator:
+      - "メドミア"
+  - title: "星に願いを"
+    creator:
+      - "Delta"
+  - title: "ヴィラン"
+    creator:
+      - "てにをは"
+  - title: "GROOVY MUSIC TAPE"
+    creator:
+      - "工藤晴香"
+      - "平地孝次"
+  - title: "アニマル"
+    creator:
+      - "DECO*27"
+      - "Rockwell"
+  - title: "カポタスト"
+    creator:
+      - "BCNO"
+  - title: "僕だけが三月に取り残されている"
+    creator:
+      - "manika"
+  - title: "インザバックルーム"
+    creator:
+      - "syudou"
+  - title: "少女レイ"
+    creator:
+      - "みきとP"
+  - title: "エヴォーク"
+    creator:
+      - "manika"
+  - title: "おどりば"
+    creator:
+      - "由末イリ"
+  - title: "リレイアウター"
+    creator:
+      - "稲葉曇"
+  - title: "電気予報"
+    creator:
+      - "稲葉曇"
+  - title: "ネクラヒリア"
+    creator:
+      - "夏山よつぎ"
+  - title: "ハオ"
+    creator:
+      - "DECO*27"
+      - "Hayato Yamamoto"
+  - title: "echo"
+    creator:
+      - "higma"
+  - title: "深淵ちゃん"
+    creator:
+      - "由末イリ"
+  - title: "マトリョシカ"
+    creator:
+      - "ハチ"
+  - title: "少女A"
+    creator:
+      - "椎名もた"
+  - title: "鬼ごっこ"
+    creator:
+      - "春野"
+  - title: "日照雨、少女は閃影に消ゆ"
+    creator:
+      - "ぐちり"
 song:
   - title: "終末のお天気"
     released: 2018-02-14
@@ -46,6 +150,13 @@ song:
     singer:
       - "初音ミク"
       - "flower"
+  - title: "紗痲"
+    work: "紗痲"
+    released: 2018-12-19
+    link:
+      twitter: "1075357919342776321"
+    singer:
+      - "flower"
   - title: "あなたのしたり顔が見たい"
     released: 2018-12-30
     singer:
@@ -58,6 +169,12 @@ song:
     singer:
       - "初音ミク"
       - "flower"
+  - title: "caffeine"
+    work: "caffeine"
+    released: 2019-04-27
+    singer:
+      - "flower"
+      - "初音ミク"
   - title: "わたしは禁忌"
     released: 2019-05-24
     link:
@@ -203,10 +320,25 @@ song:
       niconico: sm37944844
     singer:
       - "初音ミク"
+  - title: "ダーリンダンス-いよわRemix"
+    work: "ダーリンダンス"
+    released: 2020-12-13
+    link:
+      niconico: sm37955808
+    singer:
+      - "初音ミク"
   - title: "モノクロになる前に"
     released: 2021-02-01
     singer:
       - "水槽"
+  - title: "星をめざして"
+    work: "星をめざして"
+    released: 2021-02-05
+    link:
+      twitter: "1357632479696277505"
+    singer:
+      - "初音ミク"
+      - "歌愛ユキ"
   - title: "オーバー！"
     released: 2021-02-14
     link:
@@ -231,6 +363,14 @@ song:
     singer:
       - "初音ミク"
       - "歌愛ユキ"
+  - title: "SOS"
+    work: "SOS"
+    released: 2021-05-03
+    link:
+      twitter: "1389172889186971652"
+    singer:
+      - "初音ミク"
+      - "VY1"
   - title: "キャラバン"
     released: 2021-05-17
     singer:
@@ -242,6 +382,12 @@ song:
       youtube: Wr-2xcQkke4
       niconico: sm38914370
     singer:
+      - "初音ミク"
+  - title: "オクタゴン"
+    work: "オクタゴン"
+    released: 2021-07-03
+    singer:
+      - "flower"
       - "初音ミク"
   - title: "パインドロップ"
     released: 2021-07-21
@@ -268,7 +414,30 @@ song:
       niconico: sm39257413
     singer:
       - "可不"
+  - title: "マーシャル・マキシマイザー - いよわRemix"
+    work: "マーシャル・マキシマイザー"
+    released: 2021-10-15
+    link:
+      niconico: sm39483872
+    singer:
+      - "GUMI"
+      - "初音ミク"
   - title: "ヒーローがいない街"
+    released: 2021-11-20
+    singer:
+      - "初音ミク"
+  - title: "星に願いを (いよわ Arrange)"
+    work: "星に願いを"
+    released: 2021-11-20
+    singer:
+      - "初音ミク"
+  - title: "ガタ (いよわ Arrange)"
+    work: "ガタ"
+    released: 2021-11-20
+    singer:
+      - "初音ミク"
+  - title: "アルベロの思惑 (いよわ Arrange)"
+    work: "アルベロの思惑"
     released: 2021-11-20
     singer:
       - "初音ミク"
@@ -277,6 +446,11 @@ song:
     link:
       youtube: _uMDEIPgmFI
       niconico: sm39746081
+    singer:
+      - "初音ミク"
+  - title: "ヴィラン (いよわ アレンジ)"
+    work: "ヴィラン"
+    released: 2021-12-15
     singer:
       - "初音ミク"
   - title: "捕食ひ捕食"
@@ -297,6 +471,11 @@ song:
     released: 2021-12-22
     singer:
       - "初音ミク"
+  - title: "GROOVY MUSIC TAPE [いよわ Remix]"
+    work: "GROOVY MUSIC TAPE"
+    released: 2022-01-26
+    singer:
+      - "工藤晴香"
   - title: "オレンジスケール"
     released: 2022-01-31
     link:
@@ -313,6 +492,13 @@ song:
     link:
       youtube: aBZqxfnvaVA
       niconico: sm40236688
+    singer:
+      - "初音ミク"
+  - title: "アニマル - いよわRemix"
+    work: "アニマル"
+    released: 2022-04-23
+    link:
+      niconico: sm40363853
     singer:
       - "初音ミク"
   - title: "異星にいこうね"
@@ -352,6 +538,10 @@ song:
       niconico: sm41084831
     singer:
       - "P丸様。"
+  - title: "ビッグブリッヂの死闘"
+    work: "ビッグブリッヂの死闘"
+    released: 2022-09-28
+    singer: []
   - title: "熱異常"
     released: 2022-10-08
     link:
@@ -373,6 +563,16 @@ song:
       niconico: sm41284024
     singer:
       - "初音ミク"
+  - title: "僕だけが三月に取り残されている (いよわ Remix)"
+    work: "僕だけが三月に取り残されている"
+    released: 2022-11-12
+    singer:
+      - "初音ミク"
+  - title: "カポタスト (いよわ Remix)"
+    work: "カポタスト"
+    released: 2022-11-12
+    singer:
+      - "初音ミク"
   - title: "スペシャろうぜ"
     released: 2022-11-18
     link:
@@ -387,6 +587,7 @@ song:
     singer:
       - "裏命"
   - title: "マイワンダー"
+    work: "マイワンダー"
     released: 2022-12-16
     link:
       youtube: zX6Y7rEdFX4
@@ -458,6 +659,13 @@ song:
       - "花隈千冬"
       - "VY1"
       - "SOLARIA"
+  - title: "インザバックルーム いよわRemix"
+    work: "インザバックルーム"
+    released: 2023-04-08
+    link:
+      twitter: "1644593498166013953"
+    singer:
+      - "初音ミク"
   - title: "バベル"
     released: 2023-04-29
     link:
@@ -486,6 +694,14 @@ song:
     released: 2023-07-21
     singer:
       - "初音ミク"
+  - title: "少女レイ - いよわRemix"
+    work: "少女レイ"
+    released: 2023-08-05
+    link:
+      niconico: sm42579264
+      twitter: "1687659698659504128"
+    singer:
+      - "初音ミク"
   - title: "ハイヒール"
     released: 2023-09-19
     link:
@@ -501,6 +717,16 @@ song:
       - "鏡音リン"
       - "MEIKO"
       - "巡音ルカ"
+  - title: "エヴォーク (いよわ Remix)"
+    work: "エヴォーク"
+    released: 2023-11-18
+    singer:
+      - "初音ミク"
+  - title: "おどりば (いよわ Remix)"
+    work: "おどりば"
+    released: 2023-11-18
+    singer:
+      - "初音ミク"
   - title: "キャットファイト"
     released: 2023-11-19
     singer:
@@ -523,6 +749,14 @@ song:
       niconico: sm43354255
     singer:
       - "知声"
+  - title: "リレイアウター - いよわRemix"
+    work: "リレイアウター"
+    released: 2024-02-23
+    link:
+      niconico: sm43440316
+      twitter: "1760998160611287382"
+    singer:
+      - "歌愛ユキ"
   - title: "たびのまえ、たびのあと"
     released: 2024-02-27
     link:
@@ -611,7 +845,29 @@ song:
       youtube: P8pDGQI9bQQ
     singer:
       - "しぐれうい"
+  - title: "電気予報 (bachibachi Remix) feat. 初音ミク"
+    work: "電気予報"
+    released: 2024-11-13
+    link:
+      youtube: PXCTvQTsOQ4
+    singer:
+      - "初音ミク"
   - title: "M・O・E"
+    released: 2024-11-23
+    singer:
+      - "初音ミク"
+  - title: "echo (feat. 初音ミク) [いよわ Remix]"
+    work: "echo"
+    released: 2024-12-17
+    singer:
+      - "初音ミク"
+  - title: "ハオ (いよわ Lovesick Remix)"
+    work: "ハオ"
+    released: 2024-11-27
+    singer:
+      - "初音ミク"
+  - title: "ネクラヒリア -いよわ Remix-"
+    work: "ネクラヒリア"
     released: 2024-11-23
     singer:
       - "初音ミク"
@@ -679,6 +935,11 @@ song:
       - "花隈千冬"
       - "小春六花"
       - "夏色花梨"
+  - title: "深淵ちゃん -いよわ Remix-"
+    work: "深淵ちゃん"
+    released: 2025-11-29
+    singer:
+      - "歌愛ユキ"
   - title: "SHIAWASE FOR YOU!"
     released: 2026-01-09
     link:
@@ -694,17 +955,35 @@ song:
     singer:
       - "倉本千奈"
       - "篠澤広"
+  - title: "マトリョシカ - いよわremix"
+    work: "マトリョシカ"
+    released: 2026-02-21
+    link:
+      niconico: sm45974457
+      twitter: "2024943343319613775"
+    singer:
+      - "初音ミク"
+      - "GUMI"
   - title: "ふたりシアター"
     released: 2026-04-25
     singer:
       - "初音ミク"
       - "鏡音リン"
   - title: "ウソなんてひとつも"
+    work: "ウソなんてひとつも"
     released: 2026-07-22
     link:
       youtube: HlOzEzLXPYY
     singer:
       - "harmoe"
+  - title: "少女A - いよわRemix"
+    work: "少女A"
+    released: 2026-08-20
+    link:
+      niconico: sm46694226
+      twitter: "2090378954217861413"
+    singer:
+      - "鏡音リン"
   - title: "なかなおり"
     released: 2026-08-22
     link:
@@ -712,6 +991,13 @@ song:
       niconico: sm46741921
     singer:
       - "初音ミク"
+  - title: "鬼ごっこ (いよわ Remix)"
+    work: "鬼ごっこ"
+    released: 2026-09-17
+    link:
+      youtube: Bf_3hGKwgB0
+    singer:
+      - "春野"
   - title: "惑星直列"
     released: 2026-10-09
     link:
@@ -726,6 +1012,11 @@ song:
       niconico: so46899289
     singer:
       - "音街ウナ"
+  - title: "日照雨、少女は閃影に消ゆ -いよわ Remix-"
+    work: "日照雨、少女は閃影に消ゆ"
+    released: 2026-11-28
+    singer:
+      - "初音ミク"
   - title: "ピース"
     released: 2026-12-04
     singer:
@@ -811,14 +1102,26 @@ singer:
     is_vocaloid: false
   - name: "harmoe"
     is_vocaloid: false
+  - name: "工藤晴香"
+    is_vocaloid: false
+  - name: "春野"
+    is_vocaloid: false
 album:
   - title: "'00→"
     type: "compilation"
     released: 2018-12-30
     track:
       3: "あなたのしたり顔が見たい"
+  - title: "深夜ちゃんの恋"
+    type: "full"
+    is_guest: true
+    released: 2019-04-27
+    link:
+      booth: "1342484"
+    track:
+      21: "caffeine"
   - title: "夢遊絶頂感"
-    type: "full" # TODO: EP?
+    type: "ep"
     released: 2019-06-24
     link:
       booth: "1426874"
@@ -906,6 +1209,7 @@ album:
     type: "compilation"
     released: 2021-07-03
     track:
+      5: "オクタゴン"
   - title: "DTMサーのコンピ"
     type: "compilation"
     released: 2021-11-20
@@ -913,6 +1217,9 @@ album:
       niconico: sm39618351
     track:
       4: "ヒーローがいない街"
+      8: "アルベロの思惑 (いよわ Arrange)"
+      12: "ガタ (いよわ Arrange)"
+      16: "星に願いを (いよわ Arrange)"
   - title: "わたしのヘリテージ"
     type: "full"
     released: 2021-12-22
@@ -941,11 +1248,43 @@ album:
     released: 2021-12-15
     track:
       7: "IMAWANOKIWA"
+      20: "ヴィラン (いよわ アレンジ)"
+  - title: "KDHRemix"
+    type: "ep"
+    is_guest: true
+    released: 2022-01-26
+    link:
+      youtube: n12nH6c3_GA
+    track:
+      2: "GROOVY MUSIC TAPE [いよわ Remix]"
   - title: "#596ab8"
     type: "compilation"
     released: 2022-07-03
     track:
       2: "マイクロウェイブ"
+  - title: "Electronica Tunes -FINAL FANTASY Series-"
+    type: "compilation"
+    released: 2022-09-28
+    track:
+      4: "ビッグブリッヂの死闘"
+  - title: "見限って青春"
+    type: "compilation"
+    released: 2022-11-12
+    link:
+      youtube: Ngmcj6tCL-g
+      booth: "4310279"
+    track:
+      2: "僕だけが三月に取り残されている (いよわ Remix)"
+  - title: "Kith and Kin"
+    type: "full"
+    is_guest: true
+    released: 2022-11-12
+    link:
+      youtube: S3MwWnvMwFI
+      niconico: sm41258628
+      booth: "4056774"
+    track:
+      22: "カポタスト (いよわ Remix)"
   - title: "透き通るは心の窓か"
     type: "compilation"
     released: 2022-12-18
@@ -987,6 +1326,8 @@ album:
     released: 2023-11-19
     track:
       3: "粗大ごみの日"
+      4: "エヴォーク (いよわ Remix)"
+      8: "おどりば (いよわ Remix)"
   - title: "Magazine Lv.1"
     type: "compilation"
     released: 2023-11-19
@@ -1043,6 +1384,11 @@ album:
       niconico: so44268242
     track:
       19: "たびのまえ、たびのあと"
+  - title: "Trade Remix"
+    type: "compilation"
+    released: 2024-11-13
+    track:
+      1: "電気予報 (bachibachi Remix) feat. 初音ミク"
   - title: "ADdictive Game Center"
     type: "compilation"
     released: 2024-11-23
@@ -1050,6 +1396,23 @@ album:
       booth: "6156262"
     track:
       5: "M・O・E"
+  - title: "Beyond the Display"
+    type: "full"
+    is_guest: true
+    released: 2024-12-20
+    track:
+      10: "echo (feat. 初音ミク) [いよわ Remix]"
+  - title: "ハオ (いよわ Lovesick Remix)"
+    type: "single"
+    is_guest: true
+    released: 2024-11-27
+    track:
+      1: "ハオ (いよわ Lovesick Remix)"
+  - title: "Re: FinGErtip Amusement"
+    type: "compilation"
+    released: 2024-11-23
+    track:
+      4: "ネクラヒリア -いよわ Remix-"
   - title: "知声の輪っか４"
     type: "compilation"
     released: 2025-02-24
@@ -1090,6 +1453,11 @@ album:
       booth: "7650684"
     track:
       4: "あぽかりぷすくりえいしょん"
+  - title: "Re: ADdictive Game Center"
+    type: "compilation"
+    released: 2025-11-29
+    track:
+      11: "深淵ちゃん -いよわ Remix-"
   - title: "ふかしぎプラリネージュ feat. 初音ミク"
     type: "compilation"
     released: 2026-01-21
@@ -1104,6 +1472,12 @@ album:
       booth: "8265596"
     track:
       15: "ふたりシアター"
+  - title: "鬼ごっこ - EP"
+    type: "ep"
+    is_guest: true
+    released: 2026-09-18
+    track:
+      5: "鬼ごっこ (いよわ Remix)"
   - title: "FlyinG CinemA"
     type: "compilation"
     released: 2026-11-28
@@ -1112,3 +1486,8 @@ album:
       niconico: sm47045156
       booth: "9124877"
     track: {}
+  - title: "Re: DEcorAtion boX"
+    type: "compilation"
+    released: 2026-11-28
+    track:
+      12: "日照雨、少女は閃影に消ゆ -いよわ Remix-"
