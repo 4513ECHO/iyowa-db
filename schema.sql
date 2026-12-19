@@ -1,4 +1,4 @@
-CREATE TYPE album_type AS ENUM ('full', 'single', 'compilation');
+CREATE TYPE album_type AS ENUM ('full', 'single', 'ep', 'compilation');
 CREATE TYPE platform AS ENUM ('youtube', 'niconico', 'twitter', 'booth', 'piapro');
 CREATE TYPE streaming_service AS ENUM ('linkcore', 'spotify', 'apple_music');
 
@@ -49,7 +49,9 @@ CREATE TABLE album (
   title    VARCHAR NOT NULL, -- NOT UNIQUE
   title_en VARCHAR,
   type     album_type NOT NULL,
-  released DATE NOT NULL
+  released DATE NOT NULL,
+  is_guest BOOLEAN NOT NULL DEFAULT false,
+  CHECK (NOT (type = 'compilation' AND is_guest))
 );
 
 CREATE TABLE track (
@@ -58,12 +60,6 @@ CREATE TABLE track (
   track_no INTEGER NOT NULL CHECK (track_no > 0),
   PRIMARY KEY (album_id, track_no),
   UNIQUE (album_id, song_id)
-);
-
-CREATE TABLE song_collaborator (
-  song_id   INTEGER NOT NULL REFERENCES song(id),
-  person_id INTEGER NOT NULL REFERENCES person(id),
-  PRIMARY KEY (song_id, person_id)
 );
 
 CREATE TABLE song_link (
