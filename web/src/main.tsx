@@ -285,270 +285,183 @@ function tablesView(onCopy: (text: string) => void, onPeek: (table: string) => v
 
 /* ---- アプリ ---- */
 
-function App(): JSX.Element {
-  let lastResult: QueryResult | null = null;
-  let history: string[] = [];
-  let toastTimer: number | undefined;
+function el<T extends HTMLElement>(id: string): T {
+  const found = document.getElementById(id);
+  if (!found) throw new Error(`#${id} not found`);
+  return found as T;
+}
 
-  const toastNode = (<div class="toast" role="status" hidden />) as unknown as HTMLDivElement;
-  const toast = (message: string): void => {
-    toastNode.textContent = message;
-    toastNode.hidden = false;
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => {
-      toastNode.hidden = true;
-    }, 2000);
-  };
+let lastResult: QueryResult | null = null;
+let history: string[] = [];
+let toastTimer: number | undefined;
 
-  const copyText = async (text: string): Promise<void> => {
-    try {
-      await navigator.clipboard.writeText(text);
-      toast(`${text} をコピーしました`);
-    } catch {
-      toast("コピーできませんでした");
+function toast(message: string): void {
+  const node = el<HTMLDivElement>("toast");
+  node.textContent = message;
+  node.hidden = false;
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    node.hidden = true;
+  }, 2000);
+}
+
+async function copyText(text: string): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(`${text} をコピーしました`);
+  } catch {
+    toast("コピーできませんでした");
+  }
+}
+
+function renderHistory(): void {
+  const container = el<HTMLDivElement>("history");
+  if (history.length === 0) {
+    container.replaceChildren(<p class="text-sm text-fg-muted">まだありません。</p>);
+    return;
+  }
+  container.replaceChildren(
+    ...history.map((query) => (
+      <button
+        type="button"
+        class="btn text-start font-mono text-sm"
+        onClick={() => {
+          el<HTMLTextAreaElement>("editor").value = query;
+        }}
+      >
+        {query.split("\n")[0] ?? ""}
+      </button>
+    )),
+  );
+}
+
+function run(query: string): void {
+  const status = el<HTMLParagraphElement>("status");
+  const container = el<HTMLDivElement>("results");
+  try {
+    const results = runQuery(query);
+    lastResult = results.at(-1) ?? null;
+    el<HTMLButtonElement>("download").disabled = !lastResult;
+    container.replaceChildren(resultsView(results));
+    if (results.length === 0) {
+      status.textContent = "結果はありません（0行）。";
+    } else {
+      const totalRows = results.reduce((sum, r) => sum + r.values.length, 0);
+      status.textContent = `${totalRows} 行`;
     }
-  };
-
-  const editor = (
-    <textarea
-      class="editor"
-      rows={7}
-      spellCheck={false}
-      aria-label="SQL"
-      onKeyDown={(event: {
-        ctrlKey: boolean;
-        metaKey: boolean;
-        key: string;
-        preventDefault: () => void;
-      }) => {
-        if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
-          event.preventDefault();
-          run(editor.value);
-        }
-      }}
-    />
-  ) as unknown as HTMLTextAreaElement;
-  editor.value = SAMPLES[0]?.sql ?? "";
-
-  const statusNode = (
-    <p class="mbs-s-1 text-sm" role="status" />
-  ) as unknown as HTMLParagraphElement;
-  const resultsNode = (<div class="mbs-s-2 overflow-x-auto" />) as unknown as HTMLDivElement;
-  const downloadButton = (
-    <button type="button" class="btn" disabled onClick={() => downloadCsv()}>
-      CSVダウンロード
-    </button>
-  ) as unknown as HTMLButtonElement;
-  const historyNode = (<div class="mbs-s-1 flex flex-col gap-s-2" />) as unknown as HTMLDivElement;
-
-  const renderHistory = (): void => {
-    if (history.length === 0) {
-      historyNode.replaceChildren(<p class="text-sm text-fg-muted">まだありません。</p>);
-      return;
+    if (history[0] !== query) {
+      history = [query, ...history].slice(0, 20);
+      renderHistory();
     }
-    historyNode.replaceChildren(
-      ...history.map((query) => (
-        <button
-          type="button"
-          class="btn text-start font-mono text-sm"
-          onClick={() => {
-            editor.value = query;
-          }}
-        >
-          {query.split("\n")[0] ?? ""}
-        </button>
-      )),
+  } catch (error) {
+    lastResult = null;
+    el<HTMLButtonElement>("download").disabled = true;
+    container.replaceChildren();
+    status.replaceChildren(
+      <span class="error">{error instanceof Error ? error.message : String(error)}</span>,
     );
-  };
+  }
+}
 
-  const run = (query: string): void => {
-    try {
-      const results = runQuery(query);
-      lastResult = results.at(-1) ?? null;
-      downloadButton.disabled = !lastResult;
-      resultsNode.replaceChildren(resultsView(results));
-      if (results.length === 0) {
-        statusNode.textContent = "結果はありません（0行）。";
-      } else {
-        const totalRows = results.reduce((sum, r) => sum + r.values.length, 0);
-        statusNode.textContent = `${totalRows} 行`;
-      }
-      if (history[0] !== query) {
-        history = [query, ...history].slice(0, 20);
-        renderHistory();
-      }
-    } catch (error) {
-      lastResult = null;
-      downloadButton.disabled = true;
-      resultsNode.replaceChildren();
-      statusNode.replaceChildren(
-        <span class="error">{error instanceof Error ? error.message : String(error)}</span>,
-      );
-    }
+function downloadCsv(): void {
+  if (!lastResult) return;
+  const quote = (value: Cell): string => {
+    if (value === null) return "";
+    const text = value instanceof Uint8Array ? (formatCell(value)?.text ?? "") : String(value);
+    return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
   };
+  const lines = [
+    lastResult.columns.map((c) => quote(c)).join(","),
+    ...lastResult.values.map((row) => row.map(quote).join(",")),
+  ];
+  const blob = new Blob([lines.join("\n") + "\n"], {
+    type: "text/csv;charset=utf-8",
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "iyowa-db-result.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
-  const downloadCsv = (): void => {
-    if (!lastResult) return;
-    const quote = (value: Cell): string => {
-      if (value === null) return "";
-      const text = value instanceof Uint8Array ? (formatCell(value)?.text ?? "") : String(value);
-      return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-    };
-    const lines = [
-      lastResult.columns.map((c) => quote(c)).join(","),
-      ...lastResult.values.map((row) => row.map(quote).join(",")),
-    ];
-    const blob = new Blob([lines.join("\n") + "\n"], {
-      type: "text/csv;charset=utf-8",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "iyowa-db-result.csv";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
+function renderStats(): void {
   const stats: [string, string][] = [
     ["曲", "song"],
     ["アルバム", "album"],
     ["歌手", "singer"],
   ];
-
-  const page = (
-    <>
-      <main class="mi-auto max-inline-page pi-s0 pb-s2 sm:pi-s1">
-        <header class="mbe-s2">
-          <h1 class="text-2xl font-bold">iyowa-db SQL</h1>
-          <p class="mbs-s-3 text-sm text-fg-muted">
-            いよわの曲・アルバム・歌手のデータをSQLで検索できます。
-          </p>
-          <ul class="mbs-s0 flex flex-wrap gap-x-s1 gap-y-s-3 text-sm">
-            {stats.map(([label, table]) => (
-              <li>
-                {label} <strong>{data.tables[table]?.rows.length ?? 0}</strong>
-              </li>
-            ))}
-          </ul>
-        </header>
-
-        <section aria-labelledby="editor-heading">
-          <h2 id="editor-heading" class="sr-only">
-            SQLエディタ
-          </h2>
-          {editor}
-          <div class="mbs-s-1 flex flex-wrap items-center gap-s-2">
-            <button type="button" class="btn btn-run" onClick={() => run(editor.value)}>
-              実行
-            </button>
-            {downloadButton}
-            <button
-              type="button"
-              class="btn"
-              onClick={() => {
-                buildDb();
-                toast("DBをリセットしました");
-                run(editor.value);
-              }}
-            >
-              DBリセット
-            </button>
-            <span class="text-xs text-fg-muted">Ctrl / Cmd + Enter で実行</span>
-          </div>
-          {statusNode}
-          {resultsNode}
-        </section>
-
-        <section aria-labelledby="samples-heading" class="mbs-s2">
-          <h2 id="samples-heading" class="text-lg font-bold">
-            サンプルクエリ
-          </h2>
-          <div class="mbs-s-1 flex flex-col gap-s-2">
-            {SAMPLES.map((sample) => (
-              <button
-                type="button"
-                class="btn text-start"
-                onClick={() => {
-                  editor.value = sample.sql;
-                  run(sample.sql);
-                }}
-              >
-                {sample.label}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="tables-heading" class="mbs-s2">
-          <h2 id="tables-heading" class="text-lg font-bold">
-            テーブル
-          </h2>
-          <p class="mbs-s-3 text-sm text-fg-muted">
-            行をタップでカラム表示、テーブル名・カラム名をタップでコピーできます。
-          </p>
-          <div class="mbs-s-1">
-            {tablesView(
-              (text) => void copyText(text),
-              (table) => {
-                const query = `SELECT * FROM ${table} LIMIT 100;`;
-                editor.value = query;
-                run(query);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              },
-            )}
-          </div>
-        </section>
-
-        <section aria-labelledby="history-heading" class="mbs-s2">
-          <div class="flex items-center gap-s-1">
-            <h2 id="history-heading" class="text-lg font-bold">
-              履歴
-            </h2>
-            <button
-              type="button"
-              class="btn"
-              onClick={() => {
-                history = [];
-                renderHistory();
-              }}
-            >
-              クリア
-            </button>
-          </div>
-          {historyNode}
-        </section>
-
-        <footer class="mbs-s3 border-bs border-border pbs-s0 text-xs text-fg-muted">
-          <p>
-            エンジンは sql.js（SQLite）です。DuckDB とは方言が異なります （ENUM は CHECK 制約、DATE
-            は文字列、BOOLEAN は 1 / 0）。
-            <code class="font-mono">to_url(platform, link)</code>
-            はリンク先URLと表示テキストのJSONを返し、結果ではリンクとして表示されます。
-          </p>
-        </footer>
-      </main>
-      {toastNode}
-    </>
-  ) as JSX.Element;
-
-  renderHistory();
-  statusNode.textContent = "読み込み中…";
-  void (async () => {
-    try {
-      await initDb();
-      run(editor.value);
-    } catch (error) {
-      statusNode.replaceChildren(
-        <span class="error">
-          初期化に失敗しました: {error instanceof Error ? error.message : String(error)}
-        </span>,
-      );
-    }
-  })();
-
-  return page;
+  el<HTMLUListElement>("stats").replaceChildren(
+    ...stats.map(([label, table]) => (
+      <li>
+        {label} <strong>{data.tables[table]?.rows.length ?? 0}</strong>
+      </li>
+    )),
+  );
 }
 
-const root = document.getElementById("app");
-if (!root) throw new Error("#app not found");
-root.replaceChildren(<App />);
+function renderSamples(): void {
+  el<HTMLDivElement>("samples").replaceChildren(
+    ...SAMPLES.map((sample) => (
+      <button
+        type="button"
+        class="btn text-start"
+        onClick={() => {
+          el<HTMLTextAreaElement>("editor").value = sample.sql;
+          run(sample.sql);
+        }}
+      >
+        {sample.label}
+      </button>
+    )),
+  );
+}
+
+async function main(): Promise<void> {
+  const editor = el<HTMLTextAreaElement>("editor");
+  editor.value = SAMPLES[0]?.sql ?? "";
+  renderStats();
+  renderSamples();
+  el<HTMLDivElement>("tables").replaceChildren(
+    tablesView(
+      (text) => void copyText(text),
+      (table) => {
+        const query = `SELECT * FROM ${table} LIMIT 100;`;
+        editor.value = query;
+        run(query);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      },
+    ),
+  );
+  renderHistory();
+
+  el<HTMLButtonElement>("run").addEventListener("click", () => run(editor.value));
+  editor.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+      event.preventDefault();
+      run(editor.value);
+    }
+  });
+  el<HTMLButtonElement>("download").addEventListener("click", downloadCsv);
+  el<HTMLButtonElement>("reset").addEventListener("click", () => {
+    buildDb();
+    toast("DBをリセットしました");
+    run(editor.value);
+  });
+  el<HTMLButtonElement>("history-clear").addEventListener("click", () => {
+    history = [];
+    renderHistory();
+  });
+
+  el<HTMLParagraphElement>("status").textContent = "読み込み中…";
+  await initDb();
+  run(editor.value);
+}
+
+void main().catch((error: unknown) => {
+  el<HTMLParagraphElement>("status").replaceChildren(
+    <span class="error">
+      初期化に失敗しました: {error instanceof Error ? error.message : String(error)}
+    </span>,
+  );
+});
