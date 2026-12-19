@@ -165,36 +165,36 @@ function renderResults(results: QueryResult[]): void {
     html += `<table class="w-full border-collapse text-sm"><thead><tr>${result.columns
       .map(
         (c) =>
-          `<th class="whitespace-nowrap border-b-2 border-ink px-3 py-2 text-left font-semibold">${esc(c)}</th>`,
+          `<th class="whitespace-nowrap border-b-2 border-fg px-s-1 py-s-2 text-start font-semibold">${esc(c)}</th>`,
       )
       .join("")}</tr></thead><tbody>`;
     for (const row of shown) {
       html +=
-        '<tr class="even:bg-zebra hover:bg-accent-soft">' +
+        '<tr class="even:bg-row-alt hover:bg-accent-subtle">' +
         row
           .map((raw) => {
             const cell = formatCell(raw);
             if (cell === null) {
-              return '<td class="px-3 py-2 align-top wrap-anywhere"><span class="text-muted italic">NULL</span></td>';
+              return '<td class="px-s-1 py-s-2 align-top whitespace-nowrap"><span class="text-fg-muted italic">NULL</span></td>';
             }
             const link = jsonLink(raw);
             if (link) {
-              return `<td class="px-3 py-2 align-top wrap-anywhere"><a href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.text)}</a></td>`;
+              return `<td class="px-s-1 py-s-2 align-top whitespace-nowrap"><a href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.text)}</a></td>`;
             }
             const href = urlHref(raw);
             if (href) {
-              return `<td class="px-3 py-2 align-top wrap-anywhere"><a href="${esc(href)}" target="_blank" rel="noopener">${esc(cell.text)}</a></td>`;
+              return `<td class="px-s-1 py-s-2 align-top whitespace-nowrap"><a href="${esc(href)}" target="_blank" rel="noopener">${esc(cell.text)}</a></td>`;
             }
             if (cell.num)
-              return `<td class="px-3 py-2 text-right align-top tabular-nums wrap-anywhere">${esc(cell.text)}</td>`;
-            return `<td class="px-3 py-2 align-top wrap-anywhere">${esc(cell.text)}</td>`;
+              return `<td class="px-s-1 py-s-2 text-end align-top tabular-nums whitespace-nowrap">${esc(cell.text)}</td>`;
+            return `<td class="px-s-1 py-s-2 align-top whitespace-nowrap">${esc(cell.text)}</td>`;
           })
           .join("") +
         "</tr>";
     }
     html += "</tbody></table>";
     if (result.values.length > MAX_SHOWN_ROWS) {
-      html += `<p class="mt-2 text-sm text-muted">${result.values.length} 行中 ${MAX_SHOWN_ROWS} 行を表示しています。</p>`;
+      html += `<p class="mbs-s-2 text-sm text-fg-muted">${result.values.length} 行中 ${MAX_SHOWN_ROWS} 行を表示しています。</p>`;
     }
   }
   container.innerHTML = html;
@@ -208,13 +208,13 @@ const history: string[] = [];
 function renderHistory(): void {
   const container = el<HTMLDivElement>("history");
   if (history.length === 0) {
-    container.innerHTML = `<p class="text-sm text-muted">まだありません。</p>`;
+    container.innerHTML = `<p class="text-sm text-fg-muted">まだありません。</p>`;
     return;
   }
   container.innerHTML = history
     .map(
       (sql, i) =>
-        `<button type="button" class="btn text-left font-mono text-sm" data-history="${i}">${esc(sql.split("\n")[0] ?? "")}</button>`,
+        `<button type="button" class="btn text-start font-mono text-sm" data-history="${i}">${esc(sql.split("\n")[0] ?? "")}</button>`,
     )
     .join("");
   container.querySelectorAll<HTMLButtonElement>("[data-history]").forEach((button) => {
@@ -326,26 +326,26 @@ function renderTables(): void {
       const count = data.tables[info.name]?.rows.length ?? 0;
       const columns = info.columns
         .map(
-          (col) => `<li class="flex flex-wrap items-baseline gap-x-3">
+          (col) => `<li class="flex flex-wrap items-baseline gap-x-s-1">
             <button type="button" class="name-btn" data-copy="${esc(col.name)}">${esc(col.name)}</button>
-            <span class="font-mono text-sm text-muted">${esc(col.type)}</span>
+            <span class="font-mono text-sm text-fg-muted">${esc(col.type)}</span>
             ${col.constraints.map((c) => `<span class="constraint font-mono">${esc(c)}</span>`).join("")}
           </li>`,
         )
         .join("");
       const tableConstraints = info.tableConstraints
-        .map((c) => `<li class="constraint py-1 font-mono">${esc(c)}</li>`)
+        .map((c) => `<li class="constraint py-s-3 font-mono">${esc(c)}</li>`)
         .join("");
-      return `<div class="border-b border-line">
+      return `<div class="border-b border-border">
         <div class="tbl-head" data-toggle="${esc(info.name)}" role="button" tabindex="0" aria-expanded="false">
           <span class="tbl-toggle" aria-hidden="true">▶</span>
           <button type="button" class="name-btn font-semibold" data-copy="${esc(info.name)}">${esc(info.name)}</button>
-          <span class="ml-auto text-sm text-muted">${count} 行</span>
+          <span class="ms-auto text-sm text-fg-muted">${count} 行</span>
         </div>
-        <div class="pb-4 pl-14 pr-2" data-detail="${esc(info.name)}" hidden>
+        <div class="pbe-s0 ps-s3 pe-s-2" data-detail="${esc(info.name)}" hidden>
           <ul>${columns}</ul>
-          ${tableConstraints ? `<ul class="mt-1">${tableConstraints}</ul>` : ""}
-          <button type="button" class="peek mt-3 font-mono" data-peek="${esc(info.name)}" aria-label="Run SELECT * FROM ${esc(info.name)}">Run SELECT *</button>
+          ${tableConstraints ? `<ul class="mbs-s-3">${tableConstraints}</ul>` : ""}
+          <button type="button" class="peek mbs-s-1 font-mono" data-peek="${esc(info.name)}" aria-label="Run SELECT * FROM ${esc(info.name)}">Run SELECT *</button>
         </div>
       </div>`;
     })
@@ -407,7 +407,7 @@ function renderSamples(): void {
   const container = el<HTMLDivElement>("samples");
   container.innerHTML = SAMPLES.map(
     (sample, i) =>
-      `<button type="button" class="btn text-left" data-sample="${i}">${esc(sample.label)}</button>`,
+      `<button type="button" class="btn text-start" data-sample="${i}">${esc(sample.label)}</button>`,
   ).join("");
   container.querySelectorAll<HTMLButtonElement>("[data-sample]").forEach((button) => {
     button.addEventListener("click", () => {
