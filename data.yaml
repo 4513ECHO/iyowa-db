@@ -837,7 +837,7 @@ song:
       youtube: P8pDGQI9bQQ
     singer:
       - "しぐれうい"
-  - title: "電気予報（bachibachi Remix）feat. 初音ミク"
+  - title: "電気予報 (bachibachi Remix) feat. 初音ミク"
     work: "電気予報"
     released: 2024-11-13
     link:
@@ -1375,7 +1375,7 @@ album:
     type: "compilation"
     released: 2024-11-13
     track:
-      1: "電気予報（bachibachi Remix）feat. 初音ミク"
+      1: "電気予報 (bachibachi Remix) feat. 初音ミク"
   - title: "ADdictive Game Center"
     type: "compilation"
     released: 2024-11-23
