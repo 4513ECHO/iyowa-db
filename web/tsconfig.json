@@ -20,7 +20,7 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "ES2026",
-    "types": ["node"],
+    "types": ["node", "vite-plus/client"],
     "useUnknownInCatchVariables": true,
     "verbatimModuleSyntax": true
   },

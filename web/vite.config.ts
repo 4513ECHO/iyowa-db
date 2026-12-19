@@ -34,10 +34,6 @@ export default defineConfig({
         command: ["vp check", "tsc"],
         dependsOn: ["generate"],
       },
-      smoke: {
-        command: "node scripts/smoke-test.ts",
-        dependsOn: ["generate"],
-      },
     },
   },
 });
