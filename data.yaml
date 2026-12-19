@@ -1,4 +1,12 @@
 work:
+  - title: "マイワンダー"
+    creator:
+      - "みあ"
+      - "いよわ"
+  - title: "ウソなんてひとつも"
+    creator:
+      - "yuigot"
+      - "いよわ"
   - title: "アザレアに告ぐ"
     creator:
       - "manika"
@@ -571,6 +579,7 @@ song:
     singer:
       - "裏命"
   - title: "マイワンダー"
+    work: "マイワンダー"
     released: 2022-12-16
     link:
       youtube: zX6Y7rEdFX4
@@ -953,6 +962,7 @@ song:
       - "初音ミク"
       - "鏡音リン"
   - title: "ウソなんてひとつも"
+    work: "ウソなんてひとつも"
     released: 2026-07-22
     link:
       youtube: HlOzEzLXPYY
@@ -1096,6 +1106,7 @@ album:
       3: "あなたのしたり顔が見たい"
   - title: "深夜ちゃんの恋"
     type: "full"
+    is_guest: true
     released: 2019-04-27
     link:
       booth: "1342484"
@@ -1231,7 +1242,8 @@ album:
       7: "IMAWANOKIWA"
       20: "ヴィラン (いよわ アレンジ)"
   - title: "KDHRemix"
-    type: "full"
+    type: "ep"
+    is_guest: true
     released: 2022-01-26
     link:
       youtube: n12nH6c3_GA
@@ -1252,6 +1264,7 @@ album:
       2: "僕だけが三月に取り残されている (いよわ Remix)"
   - title: "Kith and Kin"
     type: "full"
+    is_guest: true
     released: 2022-11-12
     link:
       youtube: S3MwWnvMwFI
@@ -1372,11 +1385,13 @@ album:
       5: "M・O・E"
   - title: "Beyond the Display"
     type: "full"
+    is_guest: true
     released: 2024-12-20
     track:
       10: "echo (feat. 初音ミク) [いよわ Remix]"
   - title: "ハオ（いよわ Lovesick Remix）"
     type: "single"
+    is_guest: true
     released: 2024-11-27
     track:
       1: "ハオ（いよわ Lovesick Remix）"
@@ -1445,7 +1460,8 @@ album:
     track:
       15: "ふたりシアター"
   - title: "鬼ごっこ - EP"
-    type: "full"
+    type: "ep"
+    is_guest: true
     released: 2026-09-18
     track:
       5: "鬼ごっこ (いよわ Remix)"
