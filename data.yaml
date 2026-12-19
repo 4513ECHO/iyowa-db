@@ -853,7 +853,7 @@ song:
     released: 2024-12-17
     singer:
       - "初音ミク"
-  - title: "ハオ（いよわ Lovesick Remix）"
+  - title: "ハオ (いよわ Lovesick Remix)"
     work: "ハオ"
     released: 2024-11-27
     singer:
@@ -1389,12 +1389,12 @@ album:
     released: 2024-12-20
     track:
       10: "echo (feat. 初音ミク) [いよわ Remix]"
-  - title: "ハオ（いよわ Lovesick Remix）"
+  - title: "ハオ (いよわ Lovesick Remix)"
     type: "single"
     is_guest: true
     released: 2024-11-27
     track:
-      1: "ハオ（いよわ Lovesick Remix）"
+      1: "ハオ (いよわ Lovesick Remix)"
   - title: "Re: FinGErtip Amusement"
     type: "compilation"
     released: 2024-11-23
