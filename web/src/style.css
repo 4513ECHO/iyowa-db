@@ -11,18 +11,20 @@
   --spacing-s3: calc(1rem * pow(1.5, 3));
   --container-toast: calc(1rem * pow(1.5, 8));
   --container-page: calc(1rem * pow(1.5, 10));
-  --color-bg: light-dark(oklch(0.973 0.001 286.4), oklch(0.173 0.002 286.2));
-  --color-surface: light-dark(oklch(1 0 0), oklch(0.219 0.004 286.1));
-  --color-surface-hover: light-dark(oklch(0.944 0.003 286.3), oklch(0.27 0.005 286));
-  --color-fg: light-dark(oklch(0.192 0.004 286), oklch(0.967 0.001 286.4));
-  --color-fg-muted: light-dark(oklch(0.488 0.011 286), oklch(0.73 0.009 286.2));
-  --color-border: light-dark(oklch(0.883 0.005 286.3), oklch(0.327 0.007 286));
-  --color-accent: light-dark(oklch(0.844 0.071 356.2), oklch(0.838 0.065 356.3));
-  --color-accent-subtle: light-dark(oklch(0.95 0.022 351.9), oklch(0.286 0.022 349.2));
-  --color-on-accent: oklch(0.192 0.004 286);
-  --color-surface-code: light-dark(oklch(1 0 0), oklch(0.192 0.002 286.2));
-  --color-row-alt: light-dark(oklch(0.953 0.003 286.3), oklch(0.236 0.004 286.1));
-  --color-danger: light-dark(oklch(0.501 0.178 28.7), oklch(0.834 0.068 22));
+  /* Colors: lightness on a 0.01 grid, neutral chroma in 0.002 steps,
+     one hue per family (neutral 286, accent 356, danger 25). */
+  --color-bg: light-dark(oklch(0.97 0.002 286), oklch(0.17 0.002 286));
+  --color-surface: light-dark(oklch(1 0 0), oklch(0.22 0.004 286));
+  --color-surface-hover: light-dark(oklch(0.94 0.004 286), oklch(0.27 0.006 286));
+  --color-fg: light-dark(oklch(0.19 0.004 286), oklch(0.97 0.002 286));
+  --color-fg-muted: light-dark(oklch(0.49 0.01 286), oklch(0.73 0.01 286));
+  --color-border: light-dark(oklch(0.88 0.006 286), oklch(0.33 0.006 286));
+  --color-accent: oklch(0.84 0.07 356);
+  --color-accent-subtle: light-dark(oklch(0.95 0.02 356), oklch(0.29 0.02 356));
+  --color-on-accent: oklch(0.19 0.004 286);
+  --color-surface-code: light-dark(oklch(1 0 0), oklch(0.19 0.002 286));
+  --color-row-alt: light-dark(oklch(0.95 0.004 286), oklch(0.24 0.004 286));
+  --color-danger: light-dark(oklch(0.5 0.18 25), oklch(0.83 0.07 25));
 }
 
 @layer base {
@@ -106,7 +108,7 @@
 }
 
 @utility toast {
-  @apply fixed bottom-6 start-1/2 -translate-x-1/2 bg-fg px-s0 py-s-2 text-center text-bg;
+  @apply fixed bottom-s1 start-1/2 -translate-x-1/2 bg-fg px-s0 py-s-2 text-center text-bg;
   max-width: min(90vw, var(--container-toast));
 }
 
