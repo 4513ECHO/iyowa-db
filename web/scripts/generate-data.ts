@@ -59,8 +59,8 @@ type Row = (string | number | null)[];
 const here = dirname(fileURLToPath(import.meta.url));
 const webRoot = join(here, "..");
 const repoRoot = join(webRoot, "..");
-const dataPath = process.env.IYOWA_DATA_YAML ?? join(repoRoot, "data.yaml");
-const schemaPath = process.env.IYOWA_SCHEMA_SQL ?? join(repoRoot, "schema.sql");
+const dataPath = process.env["IYOWA_DATA_YAML"] ?? join(repoRoot, "data.yaml");
+const schemaPath = process.env["IYOWA_SCHEMA_SQL"] ?? join(repoRoot, "schema.sql");
 const outPath = join(webRoot, "src", "generated", "data.json");
 
 function toDateString(value: string | Date): string {
@@ -72,7 +72,8 @@ function toDateString(value: string | Date): string {
 function toSqliteDdl(schema: string): string {
   const enums = new Map<string, string>();
   for (const match of schema.matchAll(/CREATE TYPE (\w+) AS ENUM \(([^)]*)\);/g)) {
-    enums.set(match[1], match[2]);
+    const [, name, values] = match;
+    if (name !== undefined && values !== undefined) enums.set(name, values);
   }
 
   const lines: string[] = [];
@@ -87,6 +88,10 @@ function toSqliteDdl(schema: string): string {
     const column = line.match(/^(\s*)(\w+)\s+(\w+)(.*)$/);
     if (column) {
       const [, indent, name, type, rest] = column;
+      if (indent === undefined || name === undefined || type === undefined || rest === undefined) {
+        lines.push(line);
+        continue;
+      }
       const enumValues = enums.get(type);
       if (enumValues !== undefined) {
         const suffix = rest.replace(/,?\s*(--.*)?$/, "");
@@ -114,20 +119,40 @@ function toSqliteDdl(schema: string): string {
 function tableColumns(schema: string): Map<string, string[]> {
   const tables = new Map<string, string[]>();
   for (const match of schema.matchAll(/CREATE TABLE (\w+) \(([\s\S]*?)\n\);/g)) {
+    const [, tableName, body] = match;
+    if (tableName === undefined || body === undefined) continue;
     const columns: string[] = [];
-    for (const line of match[2].split("\n")) {
-      const column = line.match(/^\s{2}(\w+)\s+\w+/);
-      if (column && !/^(PRIMARY|UNIQUE|CHECK|FOREIGN|CONSTRAINT)$/.test(column[1])) {
-        columns.push(column[1]);
+    for (const line of body.split("\n")) {
+      const columnName = line.match(/^\s{2}(\w+)\s+\w+/)?.[1];
+      if (
+        columnName !== undefined &&
+        !/^(PRIMARY|UNIQUE|CHECK|FOREIGN|CONSTRAINT)$/.test(columnName)
+      ) {
+        columns.push(columnName);
       }
     }
-    tables.set(match[1], columns);
+    tables.set(tableName, columns);
   }
   return tables;
 }
 
-function buildTables(data: Data): Record<string, Row[]> {
-  const tables: Record<string, Row[]> = {
+interface Tables {
+  work: Row[];
+  person: Row[];
+  work_creator: Row[];
+  song: Row[];
+  singer: Row[];
+  song_singer: Row[];
+  album: Row[];
+  track: Row[];
+  song_collaborator: Row[];
+  song_link: Row[];
+  album_link: Row[];
+  album_streaming: Row[];
+}
+
+function buildTables(data: Data): Tables {
+  const tables: Tables = {
     work: [],
     person: [],
     work_creator: [],
@@ -237,8 +262,9 @@ const columns = tableColumns(schemaText);
 const rows = buildTables(data);
 
 const tables: Record<string, { columns: string[]; rows: Row[] }> = {};
+const rowsByName = new Map<string, Row[]>(Object.entries(rows));
 for (const [name, cols] of columns) {
-  const tableRows = rows[name];
+  const tableRows = rowsByName.get(name);
   if (tableRows === undefined) throw new Error(`Unknown table in schema: ${name}`);
   for (const row of tableRows) {
     if (row.length !== cols.length) {
@@ -253,6 +279,6 @@ for (const [name, cols] of columns) {
 await mkdir(dirname(outPath), { recursive: true });
 await writeFile(outPath, JSON.stringify({ ddl, tables }) + "\n");
 console.log(
-  `Generated ${outPath}: ${tables.song.rows.length} songs, ` +
-    `${tables.album.rows.length} albums, ${tables.singer.rows.length} singers`,
+  `Generated ${outPath}: ${rows.song.length} songs, ` +
+    `${rows.album.length} albums, ${rows.singer.length} singers`,
 );

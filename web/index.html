@@ -13,7 +13,7 @@
     <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <header class="mb-8">
         <h1 class="text-2xl font-bold">iyowa-db SQL</h1>
-        <p class="mt-1 text-sm" style="color: var(--muted)">
+        <p class="mt-1 text-sm text-muted">
           いよわの曲・アルバム・歌手のデータをSQLで検索できます。
         </p>
         <ul id="stats" class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm"></ul>
@@ -32,10 +32,10 @@
           <button id="run" class="btn btn-run" type="button">実行</button>
           <button id="download" class="btn" type="button" disabled>CSVダウンロード</button>
           <button id="reset" class="btn" type="button">DBリセット</button>
-          <span class="text-xs" style="color: var(--muted)"> Ctrl / Cmd + Enter で実行 </span>
+          <span class="text-xs text-muted"> Ctrl / Cmd + Enter で実行 </span>
         </div>
         <p id="status" class="mt-3 text-sm" role="status"></p>
-        <div id="results" class="results-wrap mt-2"></div>
+        <div id="results" class="mt-2 overflow-x-auto"></div>
       </section>
 
       <section aria-labelledby="samples-heading" class="mt-10">
@@ -45,7 +45,7 @@
 
       <section aria-labelledby="tables-heading" class="mt-10">
         <h2 id="tables-heading" class="text-lg font-bold">テーブル</h2>
-        <p class="mt-1 text-sm" style="color: var(--muted)">
+        <p class="mt-1 text-sm text-muted">
           行をタップでカラム表示、テーブル名・カラム名をタップでコピーできます。
         </p>
         <div id="tables" class="mt-3"></div>
@@ -59,14 +59,11 @@
         <div id="history" class="mt-3 flex flex-col gap-2"></div>
       </section>
 
-      <footer
-        class="mt-12 border-t pt-4 text-xs"
-        style="border-color: var(--line); color: var(--muted)"
-      >
+      <footer class="mt-12 border-t border-line pt-4 text-xs text-muted">
         <p>
           エンジンは sql.js（SQLite）です。DuckDB とは方言が異なります
           （ENUM は CHECK 制約、DATE は文字列、BOOLEAN は 1 / 0）。
-          <code class="mono">to_url(platform, link)</code>
+          <code class="font-mono">to_url(platform, link)</code>
           はリンク先URLと表示テキストのJSONを返し、結果ではリンクとして表示されます。
         </p>
       </footer>

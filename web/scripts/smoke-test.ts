@@ -34,8 +34,13 @@ for (const [table, { columns, rows }] of Object.entries(data.tables)) {
   }
 }
 
-const count = (table: string): number =>
-  Number(db.exec(`SELECT COUNT(*) FROM ${table}`)[0].values[0][0]);
+function firstRow(sql: string): (string | number | Uint8Array | null)[] {
+  const row = db.exec(sql)[0]?.values[0];
+  if (row === undefined) throw new Error(`No result row for: ${sql}`);
+  return row;
+}
+
+const count = (table: string): number => Number(firstRow(`SELECT COUNT(*) FROM ${table}`)[0]);
 
 console.log(`songs=${count("song")} albums=${count("album")} singers=${count("singer")}`);
 
@@ -47,15 +52,15 @@ const cases: [string, string, string][] = [
   ["piapro", "xyz", "https://piapro.jp/t/xyz"],
 ];
 for (const [platform, id, expectedUrl] of cases) {
-  const value = db.exec(`SELECT to_url('${platform}', '${id}')`)[0].values[0][0];
+  const value = firstRow(`SELECT to_url('${platform}', '${id}')`)[0];
   const parsed = JSON.parse(String(value)) as { url: string; text: string };
   if (parsed.url !== expectedUrl || parsed.text !== id) {
     throw new Error(`to_url(${platform}) mismatch: ${String(value)}`);
   }
 }
-const unknown = db.exec(
+const unknown = firstRow(
   "SELECT to_url('unknown', 'x'), to_url('youtube', NULL), to_url('youtube', '')",
-)[0].values[0];
+);
 if (unknown.some((v) => v !== null)) {
   throw new Error(`to_url NULL handling mismatch: ${JSON.stringify(unknown)}`);
 }

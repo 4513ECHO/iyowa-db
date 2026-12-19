@@ -1,5 +1,4 @@
 import "virtual:uno.css";
-import "./style.css";
 import { buildDb, data, initDb, runQuery, type QueryResult } from "./db.ts";
 
 type Cell = string | number | Uint8Array | null;
@@ -117,16 +116,17 @@ function jsonLink(value: unknown): { href: string; text: string } | null {
     return null;
   }
   const record = parsed as Record<string, unknown>;
-  const href = urlHref(record.url);
+  const href = urlHref(record["url"]);
   if (!href) return null;
+  const textValue = record["text"];
   let text = href;
-  if (typeof record.text === "string" && record.text !== "") {
-    text = record.text;
+  if (typeof textValue === "string" && textValue !== "") {
+    text = textValue;
   } else if (
-    (typeof record.text === "number" || typeof record.text === "boolean") &&
-    String(record.text) !== ""
+    (typeof textValue === "number" || typeof textValue === "boolean") &&
+    String(textValue) !== ""
   ) {
-    text = String(record.text);
+    text = String(textValue);
   }
   return { href, text };
 }
@@ -162,35 +162,39 @@ function renderResults(results: QueryResult[]): void {
   for (const result of results) {
     totalRows += result.values.length;
     const shown = result.values.slice(0, MAX_SHOWN_ROWS);
-    html += `<table class="results"><thead><tr>${result.columns
-      .map((c) => `<th>${esc(c)}</th>`)
+    html += `<table class="w-full border-collapse text-[0.92rem]"><thead><tr>${result.columns
+      .map(
+        (c) =>
+          `<th class="whitespace-nowrap border-b-2 border-ink px-3 py-2 text-left font-semibold">${esc(c)}</th>`,
+      )
       .join("")}</tr></thead><tbody>`;
     for (const row of shown) {
       html +=
-        "<tr>" +
+        '<tr class="even:bg-zebra hover:bg-accent-soft">' +
         row
           .map((raw) => {
             const cell = formatCell(raw);
             if (cell === null) {
-              return '<td><span class="null">NULL</span></td>';
+              return '<td class="px-3 py-[0.45rem] align-top [overflow-wrap:anywhere]"><span class="text-muted italic">NULL</span></td>';
             }
             const link = jsonLink(raw);
             if (link) {
-              return `<td><a href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.text)}</a></td>`;
+              return `<td class="px-3 py-[0.45rem] align-top [overflow-wrap:anywhere]"><a href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.text)}</a></td>`;
             }
             const href = urlHref(raw);
             if (href) {
-              return `<td><a href="${esc(href)}" target="_blank" rel="noopener">${esc(cell.text)}</a></td>`;
+              return `<td class="px-3 py-[0.45rem] align-top [overflow-wrap:anywhere]"><a href="${esc(href)}" target="_blank" rel="noopener">${esc(cell.text)}</a></td>`;
             }
-            if (cell.num) return `<td class="num">${esc(cell.text)}</td>`;
-            return `<td>${esc(cell.text)}</td>`;
+            if (cell.num)
+              return `<td class="px-3 py-[0.45rem] text-right align-top tabular-nums [overflow-wrap:anywhere]">${esc(cell.text)}</td>`;
+            return `<td class="px-3 py-[0.45rem] align-top [overflow-wrap:anywhere]">${esc(cell.text)}</td>`;
           })
           .join("") +
         "</tr>";
     }
     html += "</tbody></table>";
     if (result.values.length > MAX_SHOWN_ROWS) {
-      html += `<p class="mt-2 text-sm" style="color: var(--muted)">${result.values.length} 行中 ${MAX_SHOWN_ROWS} 行を表示しています。</p>`;
+      html += `<p class="mt-2 text-sm text-muted">${result.values.length} 行中 ${MAX_SHOWN_ROWS} 行を表示しています。</p>`;
     }
   }
   container.innerHTML = html;
@@ -204,18 +208,18 @@ const history: string[] = [];
 function renderHistory(): void {
   const container = el<HTMLDivElement>("history");
   if (history.length === 0) {
-    container.innerHTML = `<p class="text-sm" style="color: var(--muted)">まだありません。</p>`;
+    container.innerHTML = `<p class="text-sm text-muted">まだありません。</p>`;
     return;
   }
   container.innerHTML = history
     .map(
       (sql, i) =>
-        `<button type="button" class="btn sample-btn mono text-sm" data-history="${i}">${esc(sql.split("\n")[0])}</button>`,
+        `<button type="button" class="btn text-left font-mono text-sm" data-history="${i}">${esc(sql.split("\n")[0] ?? "")}</button>`,
     )
     .join("");
   container.querySelectorAll<HTMLButtonElement>("[data-history]").forEach((button) => {
     button.addEventListener("click", () => {
-      const sql = history[Number(button.dataset.history)];
+      const sql = history[Number(button.dataset["history"])];
       if (sql) el<HTMLTextAreaElement>("editor").value = sql;
     });
   });
@@ -281,9 +285,11 @@ interface TableInfo {
 function parseSchema(ddl: string): TableInfo[] {
   const tables: TableInfo[] = [];
   for (const match of ddl.matchAll(/CREATE TABLE (\w+) \(([\s\S]*?)\n\);/g)) {
+    const [, tableName, body] = match;
+    if (tableName === undefined || body === undefined) continue;
     const columns: ColumnInfo[] = [];
     const tableConstraints: string[] = [];
-    for (const rawLine of match[2].split("\n")) {
+    for (const rawLine of body.split("\n")) {
       const line = rawLine.trim().replace(/,$/, "");
       if (!line) continue;
       if (/^(PRIMARY KEY|UNIQUE|CHECK|FOREIGN KEY)\b/.test(line)) {
@@ -293,19 +299,21 @@ function parseSchema(ddl: string): TableInfo[] {
       const column = line.match(/^(\w+)\s+(\w+)(.*)$/);
       if (!column) continue;
       const [, name, type, rest] = column;
+      if (name === undefined || type === undefined || rest === undefined) continue;
       const constraints: string[] = [];
       if (/\bPRIMARY KEY\b/.test(rest)) constraints.push("PRIMARY KEY");
       const ref = rest.match(/\bREFERENCES\s+(\w+)\((\w+)\)/);
-      if (ref) constraints.push(`FOREIGN KEY → ${ref[1]}(${ref[2]})`);
+      if (ref?.[1] !== undefined && ref[2] !== undefined)
+        constraints.push(`FOREIGN KEY → ${ref[1]}(${ref[2]})`);
       if (/\bNOT NULL\b/.test(rest)) constraints.push("NOT NULL");
       if (/\bUNIQUE\b/.test(rest)) constraints.push("UNIQUE");
       const check = rest.match(/\bCHECK\s*(\([\s\S]*\))\s*(--.*)?$/);
-      if (check) constraints.push(`CHECK ${check[1]}`);
+      if (check?.[1] !== undefined) constraints.push(`CHECK ${check[1]}`);
       const def = rest.match(/\bDEFAULT\s+(\S+)/);
-      if (def) constraints.push(`DEFAULT ${def[1]}`);
+      if (def?.[1] !== undefined) constraints.push(`DEFAULT ${def[1]}`);
       columns.push({ name, type, constraints });
     }
-    tables.push({ name: match[1], columns, tableConstraints });
+    tables.push({ name: tableName, columns, tableConstraints });
   }
   return tables;
 }
@@ -320,24 +328,24 @@ function renderTables(): void {
         .map(
           (col) => `<li class="flex flex-wrap items-baseline gap-x-3">
             <button type="button" class="name-btn" data-copy="${esc(col.name)}">${esc(col.name)}</button>
-            <span class="mono text-sm" style="color: var(--muted)">${esc(col.type)}</span>
-            ${col.constraints.map((c) => `<span class="constraint mono">${esc(c)}</span>`).join("")}
+            <span class="font-mono text-sm text-muted">${esc(col.type)}</span>
+            ${col.constraints.map((c) => `<span class="constraint font-mono">${esc(c)}</span>`).join("")}
           </li>`,
         )
         .join("");
       const tableConstraints = info.tableConstraints
-        .map((c) => `<li class="constraint mono py-1">${esc(c)}</li>`)
+        .map((c) => `<li class="constraint py-1 font-mono">${esc(c)}</li>`)
         .join("");
-      return `<div class="tbl-row">
+      return `<div class="border-b border-line">
         <div class="tbl-head" data-toggle="${esc(info.name)}" role="button" tabindex="0" aria-expanded="false">
           <span class="tbl-toggle" aria-hidden="true">▶</span>
           <button type="button" class="name-btn font-semibold" data-copy="${esc(info.name)}">${esc(info.name)}</button>
-          <span class="ml-auto text-sm" style="color: var(--muted)">${count} 行</span>
+          <span class="ml-auto text-sm text-muted">${count} 行</span>
         </div>
         <div class="pb-4 pl-14 pr-2" data-detail="${esc(info.name)}" hidden>
           <ul>${columns}</ul>
           ${tableConstraints ? `<ul class="mt-1">${tableConstraints}</ul>` : ""}
-          <button type="button" class="peek mono mt-3" data-peek="${esc(info.name)}" aria-label="Run SELECT * FROM ${esc(info.name)}">Run SELECT *</button>
+          <button type="button" class="peek mt-3 font-mono" data-peek="${esc(info.name)}" aria-label="Run SELECT * FROM ${esc(info.name)}">Run SELECT *</button>
         </div>
       </div>`;
     })
@@ -346,13 +354,13 @@ function renderTables(): void {
   container.querySelectorAll<HTMLElement>("[data-copy]").forEach((node) => {
     node.addEventListener("click", (event) => {
       event.stopPropagation();
-      void copyText(node.dataset.copy ?? "");
+      void copyText(node.dataset["copy"] ?? "");
     });
   });
 
   container.querySelectorAll<HTMLElement>("[data-toggle]").forEach((head) => {
     const toggle = (): void => {
-      const name = head.dataset.toggle ?? "";
+      const name = head.dataset["toggle"] ?? "";
       const detail = container.querySelector<HTMLElement>(`[data-detail="${CSS.escape(name)}"]`);
       if (!detail) return;
       detail.hidden = !detail.hidden;
@@ -371,7 +379,7 @@ function renderTables(): void {
 
   container.querySelectorAll<HTMLButtonElement>("[data-peek]").forEach((button) => {
     button.addEventListener("click", () => {
-      const sql = `SELECT * FROM ${button.dataset.peek} LIMIT 100;`;
+      const sql = `SELECT * FROM ${button.dataset["peek"]} LIMIT 100;`;
       el<HTMLTextAreaElement>("editor").value = sql;
       run(sql);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -399,11 +407,11 @@ function renderSamples(): void {
   const container = el<HTMLDivElement>("samples");
   container.innerHTML = SAMPLES.map(
     (sample, i) =>
-      `<button type="button" class="btn sample-btn" data-sample="${i}">${esc(sample.label)}</button>`,
+      `<button type="button" class="btn text-left" data-sample="${i}">${esc(sample.label)}</button>`,
   ).join("");
   container.querySelectorAll<HTMLButtonElement>("[data-sample]").forEach((button) => {
     button.addEventListener("click", () => {
-      const sample = SAMPLES[Number(button.dataset.sample)];
+      const sample = SAMPLES[Number(button.dataset["sample"])];
       if (!sample) return;
       el<HTMLTextAreaElement>("editor").value = sample.sql;
       run(sample.sql);
@@ -413,7 +421,8 @@ function renderSamples(): void {
 
 async function main(): Promise<void> {
   const editor = el<HTMLTextAreaElement>("editor");
-  editor.value = SAMPLES[0].sql;
+  const firstSample = SAMPLES[0];
+  if (firstSample) editor.value = firstSample.sql;
   renderStats();
   renderSamples();
   renderTables();

@@ -31,10 +31,7 @@ export default defineConfig({
         cache: false,
       },
       check: {
-        command: "vp check",
-      },
-      typecheck: {
-        command: "tsc --noEmit",
+        command: ["vp check", "tsc"],
         dependsOn: ["generate"],
       },
       smoke: {
