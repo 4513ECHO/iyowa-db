@@ -22,7 +22,8 @@ interface Song {
 
 interface Album {
   title: string;
-  type: "single" | "full" | "compilation";
+  type: "single" | "ep" | "full" | "compilation";
+  is_guest?: boolean;
   released: Temporal.PlainDate;
   link?: Record<string, string | string[]>;
   streaming?: Record<string, string>;
@@ -110,15 +111,16 @@ stack.defer(() => connection.closeSync());
 
 await connection.run(await Deno.readTextFile("./schema.sql"));
 
+const personIdMap = new Map<string, number>();
 const iyowaId = await returningId(
   connection,
-  "INSERT INTO person (name) VALUES (?);",
+  "INSERT INTO person (name) VALUES (?) RETURNING id;",
   ["いよわ"],
 );
+personIdMap.set("いよわ", iyowaId);
 
 // TODO: Lazy inserting works so that original works have time-ordered ID based on when the remix was released.
 const workIdMap = new Map<string, number>();
-const personIdMap = new Map<string, number>();
 using workCreatorAppender = await createAppender(connection, "work_creator");
 for (const work of data.work) {
   const workId = await returningId(
@@ -213,8 +215,13 @@ for (
 ) {
   const albumId = await returningId(
     connection,
-    "INSERT INTO album (title, type, released) VALUES (?, ?, ?) RETURNING id;",
-    [album.title, album.type, dateValue(album.released)],
+    "INSERT INTO album (title, type, released, is_guest) VALUES (?, ?, ?, ?) RETURNING id;",
+    [
+      album.title,
+      album.type,
+      dateValue(album.released),
+      album.is_guest ?? false,
+    ],
   );
   albumIdMap.set(album.title, albumId);
   for (const [trackNo, songTitle] of Object.entries(album.track ?? {})) {
