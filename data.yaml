@@ -1113,7 +1113,7 @@ album:
     track:
       21: "caffeine"
   - title: "夢遊絶頂感"
-    type: "full" # TODO: EP?
+    type: "ep"
     released: 2019-06-24
     link:
       booth: "1426874"
