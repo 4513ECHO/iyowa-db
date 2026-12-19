@@ -1,4 +1,4 @@
-import "virtual:uno.css";
+import "./style.css";
 import { buildDb, data, initDb, runQuery, type QueryResult } from "./db.ts";
 
 type Cell = string | number | Uint8Array | null;
@@ -162,7 +162,7 @@ function renderResults(results: QueryResult[]): void {
   for (const result of results) {
     totalRows += result.values.length;
     const shown = result.values.slice(0, MAX_SHOWN_ROWS);
-    html += `<table class="w-full border-collapse text-[0.92rem]"><thead><tr>${result.columns
+    html += `<table class="w-full border-collapse text-sm"><thead><tr>${result.columns
       .map(
         (c) =>
           `<th class="whitespace-nowrap border-b-2 border-ink px-3 py-2 text-left font-semibold">${esc(c)}</th>`,
@@ -175,19 +175,19 @@ function renderResults(results: QueryResult[]): void {
           .map((raw) => {
             const cell = formatCell(raw);
             if (cell === null) {
-              return '<td class="px-3 py-[0.45rem] align-top [overflow-wrap:anywhere]"><span class="text-muted italic">NULL</span></td>';
+              return '<td class="px-3 py-2 align-top wrap-anywhere"><span class="text-muted italic">NULL</span></td>';
             }
             const link = jsonLink(raw);
             if (link) {
-              return `<td class="px-3 py-[0.45rem] align-top [overflow-wrap:anywhere]"><a href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.text)}</a></td>`;
+              return `<td class="px-3 py-2 align-top wrap-anywhere"><a href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.text)}</a></td>`;
             }
             const href = urlHref(raw);
             if (href) {
-              return `<td class="px-3 py-[0.45rem] align-top [overflow-wrap:anywhere]"><a href="${esc(href)}" target="_blank" rel="noopener">${esc(cell.text)}</a></td>`;
+              return `<td class="px-3 py-2 align-top wrap-anywhere"><a href="${esc(href)}" target="_blank" rel="noopener">${esc(cell.text)}</a></td>`;
             }
             if (cell.num)
-              return `<td class="px-3 py-[0.45rem] text-right align-top tabular-nums [overflow-wrap:anywhere]">${esc(cell.text)}</td>`;
-            return `<td class="px-3 py-[0.45rem] align-top [overflow-wrap:anywhere]">${esc(cell.text)}</td>`;
+              return `<td class="px-3 py-2 text-right align-top tabular-nums wrap-anywhere">${esc(cell.text)}</td>`;
+            return `<td class="px-3 py-2 align-top wrap-anywhere">${esc(cell.text)}</td>`;
           })
           .join("") +
         "</tr>";
