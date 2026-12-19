@@ -9,9 +9,7 @@
  * - singer: [] のインスト曲もそのまま登録する
  *
  * prepare.ts との意図的な差異:
- * - person の いよわ を personIdMap に最初から入れる。prepare.ts は
- *   creator に いよわ を含む work で一意制約違反になる既知の問題があり、
- *   ここでは意図した行が入るようにしている。
+ * - person の いよわ を personIdMap に最初から入れる（prepare.ts と同じ結果）。
  * - title_en / song_collaborator は prepare.ts 同様に読み込まない
  *   （title_en は NULL、song_collaborator は空）。
  */
@@ -37,6 +35,7 @@ interface AlbumEntry {
   title: string;
   type: string;
   released: string | Date;
+  is_guest?: boolean;
   link?: Record<string, string | number | (string | number)[]>;
   streaming?: Record<string, string | number>;
   track?: Record<string, string>;
@@ -233,7 +232,14 @@ function buildTables(data: Data): Tables {
   );
   for (const album of albums) {
     const albumId = tables.album.length + 1;
-    tables.album.push([albumId, album.title, null, album.type, toDateString(album.released)]);
+    tables.album.push([
+      albumId,
+      album.title,
+      null,
+      album.type,
+      toDateString(album.released),
+      album.is_guest ? 1 : 0,
+    ]);
     for (const [trackNo, songTitle] of Object.entries(album.track ?? {})) {
       const songId = songIdMap.get(songTitle);
       if (songId === undefined) throw new Error(`Song not found: ${songTitle}`);
