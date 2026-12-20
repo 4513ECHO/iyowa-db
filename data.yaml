@@ -663,8 +663,7 @@ song:
       - "花隈千冬"
       - "VY1"
       - "SOLARIA"
-  - title: "インザバックルーム いよわRemix"
-    work: "インザバックルーム"
+  - title: "インザバックルーム"
     released: 2023-04-08
     link:
       twitter: "1644593498166013953"
@@ -1261,7 +1260,7 @@ album:
       7: "IMAWANOKIWA"
       20: "ヴィラン (いよわ アレンジ)"
   - title: "KDHRemix"
-    type: "ep"
+    type: "full"
     is_guest: true
     released: 2022-01-26
     link:
@@ -1483,7 +1482,7 @@ album:
       booth: "8265596"
     track:
       15: "ふたりシアター"
-  - title: "鬼ごっこ - EP"
+  - title: "鬼ごっこ"
     type: "ep"
     is_guest: true
     released: 2026-09-18
