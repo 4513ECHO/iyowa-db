@@ -69,104 +69,106 @@
   margin-inline: --value(--spacing-*);
 }
 
-@utility mi-auto {
-  margin-inline: auto;
-}
-
 @utility mb-* {
   margin-block: --value(--spacing-*);
 }
 
-@utility mb-auto {
-  margin-block: auto;
-}
-
-@utility btn {
-  @apply min-block-11 rounded-md border border-border bg-surface pi-s0 pb-s-2;
-
-  &:hover {
-    @apply bg-surface-hover;
-  }
-}
-
-@utility btn-run {
-  @apply border-accent bg-accent pi-s1 font-semibold text-on-accent;
-
-  &:hover {
-    @apply bg-accent brightness-105;
-  }
-}
-
-@utility name-btn {
-  @apply min-block-11 rounded-md bg-transparent pi-s-2 pb-s-2 text-start font-mono;
-
-  &:hover {
-    @apply bg-accent-subtle;
-  }
-}
-
-@utility peek {
-  @apply min-block-11 rounded-md border border-border bg-accent-subtle pi-s0 pb-s-2;
-
-  &:hover {
-    @apply border-accent bg-surface-hover;
-  }
-}
-
-@utility tbl-head {
-  @apply flex min-block-11 inline-full cursor-pointer list-none items-center gap-s-2 pi-s-2 pb-s-3;
-
-  &:hover {
-    @apply bg-surface-hover;
+@layer components {
+  .mi-auto {
+    margin-inline: auto;
   }
 
-  &::-webkit-details-marker {
-    display: none;
+  .mb-auto {
+    margin-block: auto;
   }
-}
 
-@utility tbl-toggle {
-  @apply flex min-block-11 inline-11 flex-none items-center justify-center rounded-md bg-transparent text-xs text-fg-muted;
-  transition: transform 0.15s;
+  .btn {
+    @apply min-block-11 rounded-md border border-border bg-surface pi-s0 pb-s-2;
 
-  details[open] & {
-    transform: rotate(90deg);
+    &:hover {
+      @apply bg-surface-hover;
+    }
   }
-}
 
-@utility editor {
-  @apply inline-full resize-y rounded-md border border-border bg-surface-code p-s0 font-mono text-base leading-relaxed text-fg;
+  .btn-run {
+    @apply border-accent bg-accent pi-s1 font-semibold text-on-accent;
 
-  &:focus {
-    @apply outline-2 outline-offset-1 outline-accent;
+    &:hover {
+      @apply bg-accent brightness-105;
+    }
   }
-}
 
-@utility toast {
-  @apply fixed inset-be-s1 inset-s-1/2 -translate-x-1/2 bg-fg pi-s0 pb-s-2 text-center text-bg;
-  max-inline-size: min(90vi, var(--container-toast));
-}
+  .name-btn {
+    @apply min-block-11 rounded-md bg-transparent pi-s-2 pb-s-2 text-start font-mono;
 
-@utility constraint {
-  @apply text-sm text-fg-muted;
-}
+    &:hover {
+      @apply bg-accent-subtle;
+    }
+  }
 
-@utility error {
-  @apply whitespace-pre-wrap text-danger;
-  overflow-wrap: anywhere;
-}
+  .peek {
+    @apply min-block-11 rounded-md border border-border bg-accent-subtle pi-s0 pb-s-2;
 
-@utility sidebar {
-  @apply flex flex-wrap gap-s2;
-}
+    &:hover {
+      @apply border-accent bg-surface-hover;
+    }
+  }
 
-@utility sidebar-main {
-  flex-basis: 0;
-  flex-grow: calc(infinity);
-  min-inline-size: 50%;
-}
+  .tbl-head {
+    @apply flex min-block-11 inline-full cursor-pointer list-none items-center gap-s-2 pi-s-2 pb-s-3;
 
-@utility sidebar-side {
-  flex-basis: var(--container-sidebar);
-  flex-grow: 1;
+    &:hover {
+      @apply bg-surface-hover;
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  .tbl-toggle {
+    @apply flex min-block-11 inline-11 flex-none items-center justify-center rounded-md bg-transparent text-xs text-fg-muted;
+    transition: transform 0.15s;
+
+    details[open] & {
+      transform: rotate(90deg);
+    }
+  }
+
+  .editor {
+    @apply inline-full resize-y rounded-md border border-border bg-surface-code p-s0 font-mono text-base leading-relaxed text-fg;
+
+    &:focus {
+      @apply outline-2 outline-offset-1 outline-accent;
+    }
+  }
+
+  .toast {
+    @apply fixed inset-be-s1 inset-s-1/2 -translate-x-1/2 bg-fg pi-s0 pb-s-2 text-center text-bg;
+    max-inline-size: min(90vi, var(--container-toast));
+  }
+
+  .constraint {
+    @apply text-sm text-fg-muted;
+  }
+
+  .error {
+    @apply whitespace-pre-wrap text-danger;
+    overflow-wrap: anywhere;
+  }
+
+  .sidebar {
+    @apply flex flex-wrap gap-s2;
+  }
+
+  .sidebar-main {
+    flex-basis: 0;
+    flex-grow: calc(infinity);
+    min-inline-size: 50%;
+  }
+
+  .sidebar-side {
+    flex-basis: var(--container-sidebar);
+    flex-grow: 1;
+  }
 }
