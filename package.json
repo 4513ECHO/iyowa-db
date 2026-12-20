@@ -7,12 +7,12 @@
   },
   "devDependencies": {
     "@duckdb/node-api": "2.0.0-r.1",
-    "@types/node": "^26.6.12",
-    "typescript": "^7.1.2",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vremel": "^0.7.0",
-    "yaml": "^2.9.1"
+    "yaml": "catalog:"
   },
   "engines": {
     "node": ">=26"

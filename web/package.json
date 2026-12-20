@@ -10,10 +10,13 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.3",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "catalog:",
     "@types/sql.js": "^1.16.1",
     "tailwindcss": "^4.3.5",
+    "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:",
-    "wrangler": "^4.176.0"
+    "wrangler": "^4.176.0",
+    "yaml": "catalog:"
   }
 }

@@ -1,12 +1,10 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
-    "lib": ["es2026", "esnext.temporal", "dom", "dom.iterable"],
+    "lib": ["es2026", "esnext.temporal", "dom"],
     "types": ["node", "vite-plus/client"],
     "module": "esnext",
     "moduleResolution": "bundler",
-
-    "resolveJsonModule": true,
     "jsx": "react-jsx",
     "jsxImportSource": "jsx-dom/min"
   },

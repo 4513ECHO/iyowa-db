@@ -183,12 +183,21 @@ settings:
 
 catalogs:
   default:
+    '@types/node':
+      specifier: ^26.6.12
+      version: 26.6.12
+    typescript:
+      specifier: ^7.1.2
+      version: 7.1.2
     vite:
       specifier: npm:@voidzero-dev/vite-plus-core@8.4.4001
       version: 8.4.4001
     vite-plus:
       specifier: 1.11.1
       version: 1.11.1
+    yaml:
+      specifier: ^2.9.1
+      version: 2.9.1
 
 overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.4001
@@ -201,10 +210,10 @@ importers:
         specifier: 2.0.0-r.1
         version: 2.0.0-r.1
       '@types/node':
-        specifier: ^26.6.12
+        specifier: 'catalog:'
         version: 26.6.12
       typescript:
-        specifier: ^7.1.2
+        specifier: 'catalog:'
         version: 7.1.2
       vite:
         specifier: 'catalog:'
@@ -216,7 +225,7 @@ importers:
         specifier: ^0.7.0
         version: 0.7.0
       yaml:
-        specifier: ^2.9.1
+        specifier: 'catalog:'
         version: 2.9.1
 
   web:
@@ -237,12 +246,18 @@ importers:
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
       '@types/sql.js':
         specifier: ^1.16.1
         version: 1.16.1
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1)'
@@ -252,6 +267,9 @@ importers:
       wrangler:
         specifier: ^4.176.0
         version: 4.176.0(@types/node@26.6.12)(vitest@5.1.2)
+      yaml:
+        specifier: 'catalog:'
+        version: 2.9.1
 
 packages:
 
@@ -2777,7 +2795,7 @@ snapshots:
 
   '@types/node-fetch@2.6.13':
     dependencies:
-      '@types/node': 18.19.130
+      '@types/node': 26.6.12
       form-data: 4.0.7
 
   '@types/node@18.19.130':
