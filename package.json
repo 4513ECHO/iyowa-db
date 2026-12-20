@@ -2,6 +2,9 @@
   "name": "iyowa-db",
   "private": true,
   "type": "module",
+  "scripts": {
+    "prepare": "vp config"
+  },
   "devDependencies": {
     "@duckdb/node-api": "2.0.0-r.1",
     "@types/node": "^26.6.12",

@@ -2,7 +2,7 @@ TBD
 
 Requirements:
 
-- [Vite+](https://www.viteplus.dev/)
+- [Vite+](https://viteplus.dev/)
 - [DuckDB](https://duckdb.org/)
 
 ## Sources

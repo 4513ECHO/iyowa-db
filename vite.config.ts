@@ -1,19 +1,16 @@
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  staged: {
+    "*": "vp check --fix",
+  },
   fmt: {},
   lint: {
-    options: {
-      typeAware: true,
-      typeCheck: true,
-    },
+    options: { typeAware: true, typeCheck: true },
   },
   run: {
     tasks: {
-      prepare: {
-        command: "node prepare.ts",
-        cache: false,
-      },
+      "prepare-db": "node prepare.ts",
       check: ["vp check", "tsc"],
     },
   },
