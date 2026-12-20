@@ -1735,3 +1735,229 @@ album:
       linkcore: 1mts14qu
     track:
       13: "刹那の正体"
+  - title: "ポプリさん"
+    type: "single"
+    released: 2020-06-08
+    streaming:
+      linkcore: YM2pr80B
+    track:
+      1: "ポプリさん"
+  - title: "くろうばあないと"
+    type: "single"
+    released: 2020-06-09
+    streaming:
+      linkcore: gY8N0cGY
+    track:
+      1: "くろうばあないと"
+  - title: "黄金数"
+    type: "single"
+    released: 2020-07-22
+    streaming:
+      linkcore: 6XmPRzFb
+    track:
+      1: "黄金数"
+  - title: "さよならジャックポット"
+    type: "single"
+    released: 2020-09-23
+    streaming:
+      linkcore: y2UQRhFQ
+    track:
+      1: "さよならジャックポット"
+  - title: "1000年生きてる"
+    type: "single"
+    released: 2020-12-16
+    streaming:
+      linkcore: sZVprF4U
+    track:
+      1: "1000年生きてる"
+  - title: "オーバー！"
+    type: "single"
+    released: 2021-02-16
+    streaming:
+      linkcore: 62SfEF8H
+    track:
+      1: "オーバー！"
+  - title: "たぶん終わり"
+    type: "single"
+    released: 2021-04-01
+    streaming:
+      linkcore: 9Mh4tDVA
+    track:
+      1: "たぶん終わり"
+  - title: "あだぽしゃ"
+    type: "single"
+    released: 2021-06-25
+    streaming:
+      linkcore: EDxPBU4M
+    track:
+      1: "あだぽしゃ"
+  - title: "きゅうくらりん"
+    type: "single"
+    released: 2021-09-05
+    streaming:
+      linkcore: 1CnuFfrb
+    track:
+      1: "きゅうくらりん"
+  - title: "パジャミィ"
+    type: "single"
+    released: 2022-04-14
+    streaming:
+      linkcore: Y4b0nrG4
+    track:
+      1: "パジャミィ"
+  - title: "AKUMA！"
+    type: "single"
+    released: 2022-10-22
+    streaming:
+      linkcore: dqCMhtTs
+    track:
+      1: "AKUMA！"
+  - title: "ぷらいまり"
+    type: "single"
+    released: 2022-10-22
+    streaming:
+      linkcore: ey8HYs54
+    track:
+      1: "ぷらいまり"
+  - title: "熱異常"
+    type: "single"
+    released: 2022-10-22
+    streaming:
+      linkcore: HsmXNfFg
+    track:
+      1: "熱異常"
+  - title: "異星にいこうね"
+    type: "single"
+    released: 2023-01-13
+    streaming:
+      linkcore: GXz0QntT
+    track:
+      1: "異星にいこうね"
+  - title: "頬が乾くまで"
+    type: "single"
+    released: 2023-01-13
+    streaming:
+      linkcore: SxM30zMg
+    track:
+      1: "頬が乾くまで"
+  - title: "地球の裏"
+    type: "single"
+    released: 2023-01-13
+    streaming:
+      linkcore: YpSxM9YR
+    track:
+      1: "地球の裏"
+  - title: "つづみぐさ"
+    type: "single"
+    released: 2023-04-06
+    streaming:
+      linkcore: 3HDuXCcs
+    track:
+      1: "つづみぐさ"
+  - title: "大女優さん"
+    type: "single"
+    released: 2023-04-06
+    streaming:
+      linkcore: ZeDXGr55
+    track:
+      1: "大女優さん"
+  - title: "一千光年"
+    type: "single"
+    released: 2023-04-07
+    streaming:
+      linkcore: zrSUD9af
+    track:
+      1: "一千光年"
+  - title: "バベル"
+    type: "single"
+    released: 2024-02-25
+    streaming:
+      linkcore: pyHvX98V
+    track:
+      1: "バベル"
+  - title: "ももいろの鍵"
+    type: "single"
+    released: 2024-02-26
+    streaming:
+      linkcore: 1TeCyaDq
+    track:
+      1: "ももいろの鍵"
+  - title: "ゆめみるうろこ"
+    type: "single"
+    released: 2024-02-27
+    streaming:
+      linkcore: 5qsbYUXM
+    track:
+      1: "ゆめみるうろこ"
+  - title: "オーバー！！"
+    type: "single"
+    released: 2025-02-14
+    streaming:
+      linkcore: hTryt6ZD
+    track:
+      1: "オーバー！！"
+  - title: "わすれモノ"
+    type: "single"
+    released: 2025-11-25
+    streaming:
+      linkcore: 0YhTxS5d
+    track:
+      1: "わすれモノ"
+  - title: "SLIP"
+    type: "single"
+    released: 2025-11-26
+    streaming:
+      linkcore: cQQHFEES
+    track:
+      1: "SLIP"
+  - title: "ミジ子の恋"
+    type: "single"
+    released: 2025-11-27
+    streaming:
+      linkcore: rDhbp1AD
+    track:
+      1: "ミジ子の恋"
+  - title: "散歩の邪魔"
+    type: "single"
+    released: 2025-11-28
+    streaming:
+      linkcore: mc4eYMXN
+    track:
+      1: "散歩の邪魔"
+  - title: "なかなおり"
+    type: "single"
+    released: 2026-10-17
+    streaming:
+      linkcore: VZFrPXde
+    track:
+      1: "なかなおり"
+  - title: "惑星直列"
+    type: "single"
+    released: 2026-10-18
+    streaming:
+      linkcore: 9tMrCPCx
+    track:
+      1: "惑星直列"
+  - title: "ピース"
+    type: "single"
+    released: 2026-12-04
+    streaming:
+      linkcore: U48BB07x
+    track:
+      1: "ピース"
+  - title: "echo (いよわ Remix)"
+    type: "ep"
+    is_guest: true
+    released: 2024-12-17
+    streaming:
+      linkcore: zCgSunhD
+    track:
+      1: "echo (feat. 初音ミク) [いよわ Remix]"
+  - title: "echo (原口沙輔 Remix)"
+    type: "ep"
+    is_guest: true
+    released: 2024-12-19
+    streaming:
+      linkcore: 708CF8qc
+    track:
+      4: "echo (feat. 初音ミク) [いよわ Remix]"
