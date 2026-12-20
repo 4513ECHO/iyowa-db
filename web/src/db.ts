@@ -1,19 +1,30 @@
 import initSqlJs, { type Database } from "sql.js";
 import wasmUrl from "sql.js/dist/sql-wasm.wasm?url";
-import generated from "./generated/data.json";
+import generatedData from "./generated/data.json" with { type: "json" };
+import generatedMetadata from "./generated/table_metadata.json" with { type: "json" };
 import { asAnchor } from "./as-anchor.ts";
 
-export interface TableData {
-  columns: string[];
-  rows: (string | number | null)[][];
+export interface ColumnMetadata {
+  name: string;
+  type: string;
+  constraints: string[];
 }
 
-export interface GeneratedData {
+export interface TableMetadata {
+  columns: ColumnMetadata[];
+  tableConstraints: string[];
+}
+
+export interface GeneratedTableMetadata {
   ddl: string;
-  tables: Record<string, TableData>;
+  tables: Record<string, TableMetadata>;
 }
 
-export const data = generated as unknown as GeneratedData;
+/** テーブル名 → 行データ */
+export type GeneratedData = Record<string, (string | number | null)[][]>;
+
+export const tableMetadata = generatedMetadata as unknown as GeneratedTableMetadata;
+export const data = generatedData as unknown as GeneratedData;
 
 let SQL: Awaited<ReturnType<typeof initSqlJs>> | null = null;
 let db: Database | null = null;
@@ -37,9 +48,11 @@ export function buildDb(): Database {
   }
   db = new SQL.Database();
   db.create_function("as_anchor", asAnchor);
-  db.run(data.ddl);
-  for (const [table, { columns, rows }] of Object.entries(data.tables)) {
+  db.run(tableMetadata.ddl);
+  for (const [table, rows] of Object.entries(data)) {
     if (rows.length === 0) continue;
+    const columns = tableMetadata.tables[table]?.columns.map((column) => column.name);
+    if (columns === undefined) throw new Error(`Unknown table in data: ${table}`);
     const placeholders = columns.map(() => "?").join(", ");
     const stmt = db.prepare(
       `INSERT INTO ${table} (${columns.join(", ")}) VALUES (${placeholders})`,

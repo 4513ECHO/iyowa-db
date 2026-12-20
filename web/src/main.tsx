@@ -1,6 +1,6 @@
 import "./style.css";
 import type { JSX } from "jsx-dom/min";
-import { buildDb, data, initDb, runQuery, type QueryResult } from "./db.ts";
+import { buildDb, data, initDb, runQuery, tableMetadata, type QueryResult } from "./db.ts";
 import { currentLang, t, type MessageKey } from "./i18n.ts";
 
 type Cell = string | number | Uint8Array | null;
@@ -236,54 +236,6 @@ function resultsView(results: QueryResult[]): JSX.Element {
 
 /* ---- テーブル詳細 ---- */
 
-interface ColumnInfo {
-  name: string;
-  type: string;
-  constraints: string[];
-}
-
-interface TableInfo {
-  name: string;
-  columns: ColumnInfo[];
-  tableConstraints: string[];
-}
-
-function parseSchema(ddl: string): TableInfo[] {
-  const tables: TableInfo[] = [];
-  for (const match of ddl.matchAll(/CREATE TABLE (\w+) \(([\s\S]*?)\n\);/g)) {
-    const [, tableName, body] = match;
-    if (tableName === undefined || body === undefined) continue;
-    const columns: ColumnInfo[] = [];
-    const tableConstraints: string[] = [];
-    for (const rawLine of body.split("\n")) {
-      const line = rawLine.trim().replace(/,$/, "");
-      if (!line) continue;
-      if (/^(PRIMARY KEY|UNIQUE|CHECK|FOREIGN KEY)\b/.test(line)) {
-        tableConstraints.push(line);
-        continue;
-      }
-      const column = line.match(/^(\w+)\s+(\w+)(.*)$/);
-      if (!column) continue;
-      const [, name, type, rest] = column;
-      if (name === undefined || type === undefined || rest === undefined) continue;
-      const constraints: string[] = [];
-      if (/\bPRIMARY KEY\b/.test(rest)) constraints.push("PRIMARY KEY");
-      const ref = rest.match(/\bREFERENCES\s+(\w+)\((\w+)\)/);
-      if (ref?.[1] !== undefined && ref[2] !== undefined)
-        constraints.push(`FOREIGN KEY → ${ref[1]}(${ref[2]})`);
-      if (/\bNOT NULL\b/.test(rest)) constraints.push("NOT NULL");
-      if (/\bUNIQUE\b/.test(rest)) constraints.push("UNIQUE");
-      const check = rest.match(/\bCHECK\s*(\([\s\S]*\))\s*(--.*)?$/);
-      if (check?.[1] !== undefined) constraints.push(`CHECK ${check[1]}`);
-      const def = rest.match(/\bDEFAULT\s+(\S+)/);
-      if (def?.[1] !== undefined) constraints.push(`DEFAULT ${def[1]}`);
-      columns.push({ name, type, constraints });
-    }
-    tables.push({ name: tableName, columns, tableConstraints });
-  }
-  return tables;
-}
-
 function tablesView(onCopy: (text: string) => void, onPeek: (table: string) => void): JSX.Element {
   const copy =
     (text: string) => (event: { preventDefault: () => void; stopPropagation: () => void }) => {
@@ -293,17 +245,17 @@ function tablesView(onCopy: (text: string) => void, onPeek: (table: string) => v
     };
   return (
     <>
-      {parseSchema(data.ddl).map((info) => (
+      {Object.entries(tableMetadata.tables).map(([name, info]) => (
         <details class="border-be border-border">
           <summary class="tbl-head">
             <span class="tbl-toggle" aria-hidden="true">
               ▶
             </span>
-            <button type="button" class="name-btn font-semibold" onClick={copy(info.name)}>
-              {info.name}
+            <button type="button" class="name-btn font-semibold" onClick={copy(name)}>
+              {name}
             </button>
             <span class="ms-auto text-sm text-fg-muted">
-              {t("rowCount", { count: data.tables[info.name]?.rows.length ?? 0 })}
+              {t("rowCount", { count: data[name]?.length ?? 0 })}
             </span>
           </summary>
           <div class="pbe-s0 ps-s3 pe-s-2">
@@ -330,8 +282,8 @@ function tablesView(onCopy: (text: string) => void, onPeek: (table: string) => v
             <button
               type="button"
               class="peek mbs-s-1 font-mono"
-              aria-label={`Run SELECT * FROM ${info.name}`}
-              onClick={() => onPeek(info.name)}
+              aria-label={`Run SELECT * FROM ${name}`}
+              onClick={() => onPeek(name)}
             >
               Run SELECT *
             </button>
@@ -453,7 +405,7 @@ function renderStats(): void {
   el<HTMLUListElement>("stats").replaceChildren(
     ...stats.map(([label, table]) => (
       <li>
-        {t(label)} <strong>{data.tables[table]?.rows.length ?? 0}</strong>
+        {t(label)} <strong>{data[table]?.length ?? 0}</strong>
       </li>
     )),
   );

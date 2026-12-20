@@ -1,5 +1,8 @@
 /**
  * data.yaml + schema.sql から、Web サイト用の JSON を生成する。
+ * - src/generated/table_metadata.json: SQLite 用 DDL と、テーブルごとの
+ *   列（名前・型・制約）とテーブル制約
+ * - src/generated/data.json: テーブルごとの行データ
  *
  * ローディング規約はリポジトリ直下の prepare.ts に合わせている:
  * - 曲・アルバムは released 昇順（安定ソート）で ID を振る
@@ -60,7 +63,9 @@ const webRoot = join(here, "..");
 const repoRoot = join(webRoot, "..");
 const dataPath = process.env["IYOWA_DATA_YAML"] ?? join(repoRoot, "data.yaml");
 const schemaPath = process.env["IYOWA_SCHEMA_SQL"] ?? join(repoRoot, "schema.sql");
-const outPath = join(webRoot, "src", "generated", "data.json");
+const generatedDir = join(webRoot, "src", "generated");
+const dataOutPath = join(generatedDir, "data.json");
+const metadataOutPath = join(generatedDir, "table_metadata.json");
 
 function toDateString(value: string | Date): string {
   if (value instanceof Date) return value.toISOString().slice(0, 10);
@@ -114,23 +119,58 @@ function toSqliteDdl(schema: string): string {
   );
 }
 
-/** schema.sql の CREATE TABLE から列名の順序を取り出す。 */
-function tableColumns(schema: string): Map<string, string[]> {
-  const tables = new Map<string, string[]>();
-  for (const match of schema.matchAll(/CREATE TABLE (\w+) \(([\s\S]*?)\n\);/g)) {
+interface ColumnMetadata {
+  name: string;
+  type: string;
+  constraints: string[];
+}
+
+interface TableMetadata {
+  columns: ColumnMetadata[];
+  tableConstraints: string[];
+}
+
+/**
+ * SQLite 用 DDL の CREATE TABLE から、列（名前・型・制約）と
+ * テーブル制約を取り出す。ページ側のテーブル詳細表示はこの構造化
+ * データをそのまま使う。
+ */
+function extractTableMetadata(ddl: string): Map<string, TableMetadata> {
+  const tables = new Map<string, TableMetadata>();
+  for (const match of ddl.matchAll(/CREATE TABLE (\w+) \(([\s\S]*?)\n\);/g)) {
     const [, tableName, body] = match;
     if (tableName === undefined || body === undefined) continue;
-    const columns: string[] = [];
-    for (const line of body.split("\n")) {
-      const columnName = line.match(/^\s{2}(\w+)\s+\w+/)?.[1];
-      if (
-        columnName !== undefined &&
-        !/^(PRIMARY|UNIQUE|CHECK|FOREIGN|CONSTRAINT)$/.test(columnName)
-      ) {
-        columns.push(columnName);
+    const columns: ColumnMetadata[] = [];
+    const tableConstraints: string[] = [];
+    for (const rawLine of body.split("\n")) {
+      // `-- NOT UNIQUE` のようなコメント内の語を制約と誤認しない
+      const line = rawLine
+        .replace(/\s--.*$/, "")
+        .trim()
+        .replace(/,$/, "");
+      if (!line) continue;
+      if (/^(PRIMARY KEY|UNIQUE|CHECK|FOREIGN KEY)\b/.test(line)) {
+        tableConstraints.push(line);
+        continue;
       }
+      const column = line.match(/^(\w+)\s+(\w+)(.*)$/);
+      if (!column) continue;
+      const [, name, type, rest] = column;
+      if (name === undefined || type === undefined || rest === undefined) continue;
+      const constraints: string[] = [];
+      if (/\bPRIMARY KEY\b/.test(rest)) constraints.push("PRIMARY KEY");
+      const ref = rest.match(/\bREFERENCES\s+(\w+)\((\w+)\)/);
+      if (ref?.[1] !== undefined && ref[2] !== undefined)
+        constraints.push(`FOREIGN KEY → ${ref[1]}(${ref[2]})`);
+      if (/\bNOT NULL\b/.test(rest)) constraints.push("NOT NULL");
+      if (/\bUNIQUE\b/.test(rest)) constraints.push("UNIQUE");
+      const check = rest.match(/\bCHECK\s*(\([\s\S]*\))\s*(--.*)?$/);
+      if (check?.[1] !== undefined) constraints.push(`CHECK ${check[1]}`);
+      const def = rest.match(/\bDEFAULT\s+(\S+)/);
+      if (def?.[1] !== undefined) constraints.push(`DEFAULT ${def[1]}`);
+      columns.push({ name, type, constraints });
     }
-    tables.set(tableName, columns);
+    tables.set(tableName, { columns, tableConstraints });
   }
   return tables;
 }
@@ -264,27 +304,32 @@ const [dataText, schemaText] = await Promise.all([
 ]);
 const data = parse(dataText) as Data;
 const ddl = toSqliteDdl(schemaText);
-const columns = tableColumns(schemaText);
+const tableMetadata = extractTableMetadata(ddl);
 const rows = buildTables(data);
 
-const tables: Record<string, { columns: string[]; rows: Row[] }> = {};
+const metadataTables: Record<string, TableMetadata> = {};
+const dataTables: Record<string, Row[]> = {};
 const rowsByName = new Map<string, Row[]>(Object.entries(rows));
-for (const [name, cols] of columns) {
+for (const [name, metadata] of tableMetadata) {
   const tableRows = rowsByName.get(name);
   if (tableRows === undefined) throw new Error(`Unknown table in schema: ${name}`);
   for (const row of tableRows) {
-    if (row.length !== cols.length) {
+    if (row.length !== metadata.columns.length) {
       throw new Error(
-        `Column count mismatch for ${name}: schema has ${cols.length}, row has ${row.length}`,
+        `Column count mismatch for ${name}: schema has ${metadata.columns.length}, row has ${row.length}`,
       );
     }
   }
-  tables[name] = { columns: cols, rows: tableRows };
+  metadataTables[name] = metadata;
+  dataTables[name] = tableRows;
 }
 
-await mkdir(dirname(outPath), { recursive: true });
-await writeFile(outPath, JSON.stringify({ ddl, tables }) + "\n");
+await mkdir(generatedDir, { recursive: true });
+await Promise.all([
+  writeFile(metadataOutPath, JSON.stringify({ ddl, tables: metadataTables }) + "\n"),
+  writeFile(dataOutPath, JSON.stringify(dataTables) + "\n"),
+]);
 console.log(
-  `Generated ${outPath}: ${rows.song.length} songs, ` +
+  `Generated ${metadataOutPath} and ${dataOutPath}: ${rows.song.length} songs, ` +
     `${rows.album.length} albums, ${rows.singer.length} singers`,
 );
