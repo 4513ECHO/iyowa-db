@@ -2,7 +2,7 @@ TBD
 
 Requirements:
 
-- [Deno](https://deno.com/)
+- [Vite+](https://viteplus.dev/)
 - [DuckDB](https://duckdb.org/)
 
 ## Sources

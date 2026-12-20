@@ -1,11 +1,12 @@
-import { parse } from "@std/yaml";
+import { readFile, rm } from "node:fs/promises";
+import { compareAsc } from "vremel";
+import { parse } from "yaml";
 import {
   dateValue,
   type DuckDBAppender,
   type DuckDBConnection,
   DuckDBInstance,
 } from "@duckdb/node-api";
-import { compareAsc } from "@fabon/vremel";
 
 interface Work {
   title: string;
@@ -42,29 +43,23 @@ type Data = {
   singer: Singer[];
 };
 
-function normalizeDate<T extends Record<PropertyKey, unknown>>(obj: T): void {
-  for (const [key, value] of Object.entries(obj)) {
-    if (value instanceof Date) {
-      (obj as Record<PropertyKey, unknown>)[key] = value.toTemporalInstant()
-        .toZonedDateTimeISO("UTC").toPlainDate();
-    } else if (typeof value === "object" && value !== null) {
-      normalizeDate(value as Record<PropertyKey, unknown>);
-    } else if (Array.isArray(value)) {
-      value.forEach((item) => {
-        if (typeof item === "object" && item !== null) {
-          normalizeDate(item);
-        }
-      });
-    }
-  }
-}
+type WithStringReleased<T extends { released: Temporal.PlainDate }> = Omit<T, "released"> & {
+  released: string;
+};
+
+type RawData = Omit<Data, "song" | "album"> & {
+  song: WithStringReleased<Song>[];
+  album: WithStringReleased<Album>[];
+};
 
 async function returningId(
   connection: DuckDBConnection,
   ...params: Parameters<DuckDBConnection["runAndReadAll"]>
 ): Promise<number> {
   const result = await connection.runAndReadAll(...params);
-  return result.getRows()[0][0] as number;
+  const id = result.getRows()[0]?.[0];
+  if (typeof id !== "number") throw new Error("No id returned");
+  return id;
 }
 
 async function getOrInsertId(
@@ -99,9 +94,19 @@ async function createAppender(
   });
 }
 
-await Deno.remove("./iyowa.duckdb").catch(() => {});
-const data = parse(await Deno.readTextFile("./data.yaml")) as Data;
-normalizeDate(data);
+await rm("./iyowa.duckdb", { force: true });
+const rawData = parse(await readFile("./data.yaml", "utf8")) as RawData;
+const data: Data = {
+  ...rawData,
+  song: rawData.song.map((song) => ({
+    ...song,
+    released: Temporal.PlainDate.from(song.released),
+  })),
+  album: rawData.album.map((album) => ({
+    ...album,
+    released: Temporal.PlainDate.from(album.released),
+  })),
+};
 
 using stack = new DisposableStack();
 const instance = await DuckDBInstance.create("iyowa.duckdb");
@@ -109,7 +114,7 @@ stack.defer(() => instance.closeSync());
 const connection = await instance.connect();
 stack.defer(() => connection.closeSync());
 
-await connection.run(await Deno.readTextFile("./schema.sql"));
+await connection.run(await readFile("./schema.sql", "utf8"));
 
 const personIdMap = new Map<string, number>();
 const iyowaId = await returningId(
@@ -130,13 +135,7 @@ for (const work of data.work) {
   );
   workIdMap.set(work.title, workId);
   for (const creator of work.creator) {
-    const personId = await getOrInsertId(
-      connection,
-      personIdMap,
-      "person",
-      "name",
-      creator,
-    );
+    const personId = await getOrInsertId(connection, personIdMap, "person", "name", creator);
     workCreatorAppender.appendInteger(workId);
     workCreatorAppender.appendInteger(personId);
     workCreatorAppender.endRow();
@@ -157,10 +156,7 @@ console.log(`Inserted ${singerIdMap.size} singers`);
 const songIdMap = new Map<string, number>();
 using songSingerAppender = await createAppender(connection, "song_singer");
 using songLinkAppender = await createAppender(connection, "song_link");
-for (
-  const song of data.song
-    .toSorted((a, b) => compareAsc(a.released, b.released))
-) {
+for (const song of data.song.toSorted((a, b) => compareAsc(a.released, b.released))) {
   // Remove tag only for distinction in YAML
   const title = song.title.replace(/\[\w+\]$/, "").trim();
 
@@ -171,10 +167,10 @@ for (
     "title",
     song.work ?? title,
     async (workId) => {
-      await connection.run(
-        "INSERT INTO work_creator (work_id, person_id) VALUES (?, ?);",
-        [workId, iyowaId],
-      );
+      await connection.run("INSERT INTO work_creator (work_id, person_id) VALUES (?, ?);", [
+        workId,
+        iyowaId,
+      ]);
     },
   );
 
@@ -209,19 +205,11 @@ const albumIdMap = new Map<string, number>();
 using trackAppender = await createAppender(connection, "track");
 using albumLinkAppender = await createAppender(connection, "album_link");
 using streamingAppender = await createAppender(connection, "album_streaming");
-for (
-  const album of data.album
-    .toSorted((a, b) => compareAsc(a.released, b.released))
-) {
+for (const album of data.album.toSorted((a, b) => compareAsc(a.released, b.released))) {
   const albumId = await returningId(
     connection,
     "INSERT INTO album (title, type, released, is_guest) VALUES (?, ?, ?, ?) RETURNING id;",
-    [
-      album.title,
-      album.type,
-      dateValue(album.released),
-      album.is_guest ?? false,
-    ],
+    [album.title, album.type, dateValue(album.released), album.is_guest ?? false],
   );
   albumIdMap.set(album.title, albumId);
   for (const [trackNo, songTitle] of Object.entries(album.track ?? {})) {
