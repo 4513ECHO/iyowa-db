@@ -1149,6 +1149,8 @@ album:
     released: 2019-04-27
     link:
       booth: "1342484"
+    streaming:
+      linkcore: hecPC215
     track:
       21: "caffeine"
   - title: "夢遊絶頂感"
@@ -1320,6 +1322,8 @@ album:
       youtube: S3MwWnvMwFI
       niconico: sm41258628
       booth: "4056774"
+    streaming:
+      linkcore: XQ5Eduvv
     track:
       22: "カポタスト (いよわ Remix)"
   - title: "透き通るは心の窓か"
@@ -1388,6 +1392,8 @@ album:
     released: 2024-06-26
     link:
       youtube: XE38JQstXJk
+    streaming:
+      linkcore: TUn58q53
     track:
       1: "パジャミィ"
       2: "ゆめみるうろこ"
@@ -1437,6 +1443,8 @@ album:
     type: "full"
     is_guest: true
     released: 2024-12-20
+    streaming:
+      linkcore: SfZ7GSu0
     track:
       10: "echo (feat. 初音ミク) [いよわ Remix]"
   - title: "ハオ (いよわ Lovesick Remix)"
@@ -1513,6 +1521,8 @@ album:
     type: "ep"
     is_guest: true
     released: 2026-09-18
+    streaming:
+      linkcore: 7HFtRap6
     track:
       5: "鬼ごっこ (いよわ Remix)"
   - title: "FlyinG CinemA"
@@ -1544,6 +1554,8 @@ album:
     type: "full"
     is_guest: true
     released: 2022-02-17
+    streaming:
+      linkcore: XDf7BanV
     track:
       7: "オレンジスケール"
   - title: "ラブホリック"
@@ -1569,6 +1581,8 @@ album:
   - title: "SOUND OF BES2"
     type: "compilation"
     released: 2022-12-21
+    streaming:
+      linkcore: N8PgRU8C
     track:
       2: "メロン・ソーダ・フロート"
   - title: "MAI CREATE"
@@ -1607,12 +1621,16 @@ album:
     released: 2023-09-27
     link:
       youtube: z7mtK2vg-kQ
+    streaming:
+      linkcore: NB178FdV
     track:
       6: "ほんの感想"
   - title: "Guidebook"
     type: "full"
     is_guest: true
     released: 2023-12-06
+    streaming:
+      linkcore: t3bSrETQ
     track:
       4: "Cloudsurf"
   - title: "センス・オブ・ワンダー"
@@ -1693,5 +1711,7 @@ album:
     type: "full"
     is_guest: true
     released: 2026-11-11
+    streaming:
+      linkcore: 1mts14qu
     track:
       13: "刹那の正体"
