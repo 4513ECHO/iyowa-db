@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
+import type { Plugin } from "vite";
 import { defineConfig } from "vite-plus";
 import { LANGS, messages, type Lang } from "./src/i18n.ts";
 
@@ -24,32 +25,18 @@ function renderHtml(template: string, lang: Lang): string {
   return html;
 }
 
-function i18nHtml() {
+function i18nHtml(): Plugin {
   return {
     name: "i18n-html",
-    applyToEnvironment: (environment: { name: string }) => environment.name === "client",
-    enforce: "post" as const,
+    applyToEnvironment: (environment) => environment.name === "client",
+    enforce: "post",
     /* In dev there are no ja/en files on disk (they are generated at
        build time), and the Cloudflare plugin routes asset requests by
        the assets config, so serve the template for /ja/ and /en/
        ourselves, ahead of that routing. */
     configureServer: {
-      order: "pre" as const,
-      handler(server: {
-        middlewares: {
-          use: (
-            fn: (
-              req: { url?: string },
-              res: {
-                setHeader: (name: string, value: string) => void;
-                end: (body: string) => void;
-              },
-              next: () => void,
-            ) => void,
-          ) => void;
-        };
-        transformIndexHtml: (url: string, html: string, originalUrl: string) => Promise<string>;
-      }): void {
+      order: "pre",
+      handler(server) {
         server.middlewares.use((req, res, next) => {
           const url = req.url ?? "";
           if (!/^\/(?:ja|en)\/(?:index\.html)?(?:\?|$)/.test(url)) {
@@ -64,20 +51,14 @@ function i18nHtml() {
         });
       },
     },
-    transformIndexHtml(html: string, ctx: { server?: unknown; originalUrl?: string }): string {
+    transformIndexHtml(html, ctx) {
       if (!ctx.server) return html;
       const lang: Lang = /^\/en(?:\/|$|\?)/.test(ctx.originalUrl ?? "") ? "en" : "ja";
       return renderHtml(html, lang);
     },
-    generateBundle(
-      this: {
-        emitFile: (file: { type: "asset"; fileName: string; source: string }) => void;
-      },
-      _options: unknown,
-      bundle: Record<string, { type: string; source?: string | Uint8Array }>,
-    ): void {
+    generateBundle(_options, bundle) {
       const index = bundle["index.html"];
-      if (!index || typeof index.source !== "string") {
+      if (!index || index.type !== "asset" || typeof index.source !== "string") {
         throw new Error("index.html not found in bundle");
       }
       const template = index.source;
