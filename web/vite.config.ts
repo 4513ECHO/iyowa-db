@@ -1,8 +1,7 @@
 import { readFileSync } from "node:fs";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
-import type { Plugin } from "vite";
-import { defineConfig } from "vite-plus";
+import { defineConfig, type Plugin } from "vite-plus";
 import { LANGS, messages, type Lang } from "./src/i18n.ts";
 
 /* index.html is a single template with {{key}} placeholders. The build
