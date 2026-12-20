@@ -1243,6 +1243,8 @@ album:
   - title: "二面性 / 濁"
     type: "compilation"
     released: 2021-07-03
+    streaming:
+      linkcore: B7vs2ss7
     track:
       5: "オクタゴン"
   - title: "DTMサーのコンピ"
@@ -1595,8 +1597,6 @@ album:
   - title: "SOUND OF BES2"
     type: "compilation"
     released: 2022-12-21
-    streaming:
-      linkcore: N8PgRU8C
     track:
       2: "メロン・ソーダ・フロート"
   - title: "MAI CREATE"
