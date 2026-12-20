@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="ja">
+<html lang="{{lang}}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>iyowa-db SQL</title>
-    <meta
-      name="description"
-      content="いよわの曲・アルバム・歌手のデータベースをブラウザでSQL検索できます。"
-    />
+    <meta name="description" content="{{description}}" />
   </head>
   <body>
     <main class="mi-auto max-inline-page pi-s0 pb-s2 sm:pi-s1">
       <header class="mbe-s2">
-        <h1 class="text-2xl font-bold">iyowa-db SQL</h1>
-        <p class="mbs-s-3 text-sm text-fg-muted">
-          いよわの曲・アルバム・歌手のデータをSQLで検索できます。
-        </p>
+        <div class="flex items-baseline justify-between gap-s1">
+          <h1 class="text-2xl font-bold">iyowa-db SQL</h1>
+          <a href="{{otherLangPath}}" hreflang="{{otherLang}}" aria-label="{{switchLabel}}"
+            >{{otherLangLabel}}</a
+          >
+        </div>
+        <p class="mbs-s-3 text-sm text-fg-muted">{{intro}}</p>
         <ul id="stats" class="mbs-s0 flex flex-wrap gap-x-s1 gap-y-s-3 text-sm">
-          <li class="text-fg-muted">読み込み中…</li>
+          <li class="text-fg-muted">{{loading}}</li>
         </ul>
       </header>
 
       <div class="sidebar">
         <section aria-labelledby="editor-heading" class="sidebar-main">
-          <h2 id="editor-heading" class="sr-only">SQLエディタ</h2>
+          <h2 id="editor-heading" class="sr-only">{{editorHeading}}</h2>
           <textarea id="editor" class="editor" rows="7" spellcheck="false" aria-label="SQL">
 SELECT title, released, ss.singer
 FROM song
@@ -35,10 +35,10 @@ LEFT JOIN (
 ) AS ss ON ss.song_id = song.id
 ORDER BY released, id;</textarea>
           <div class="mbs-s-1 flex flex-wrap items-center gap-s-2">
-            <button id="run" class="btn btn-run" type="button">実行</button>
-            <button id="download" class="btn" type="button" disabled>CSVダウンロード</button>
-            <button id="reset" class="btn" type="button">DBリセット</button>
-            <span class="text-xs text-fg-muted">Ctrl / Cmd + Enter で実行</span>
+            <button id="run" class="btn btn-run" type="button">{{run}}</button>
+            <button id="download" class="btn" type="button" disabled>{{download}}</button>
+            <button id="reset" class="btn" type="button">{{reset}}</button>
+            <span class="text-xs text-fg-muted">{{shortcut}}</span>
           </div>
           <p id="status" class="mbs-s-1 text-sm" role="status"></p>
           <div id="results" class="mbs-s-2 overflow-x-auto"></div>
@@ -46,22 +46,20 @@ ORDER BY released, id;</textarea>
 
         <div class="sidebar-side">
           <section aria-labelledby="samples-heading">
-            <h2 id="samples-heading" class="text-lg font-bold">サンプルクエリ</h2>
+            <h2 id="samples-heading" class="text-lg font-bold">{{samplesHeading}}</h2>
             <div id="samples" class="mbs-s-1 flex flex-col gap-s-2"></div>
           </section>
 
           <section aria-labelledby="tables-heading" class="mbs-s2">
-            <h2 id="tables-heading" class="text-lg font-bold">テーブル</h2>
-            <p class="mbs-s-3 text-sm text-fg-muted">
-              行をタップでカラム表示、テーブル名・カラム名をタップでコピーできます。
-            </p>
+            <h2 id="tables-heading" class="text-lg font-bold">{{tablesHeading}}</h2>
+            <p class="mbs-s-3 text-sm text-fg-muted">{{tablesHint}}</p>
             <div id="tables" class="mbs-s-1"></div>
           </section>
 
           <section aria-labelledby="history-heading" class="mbs-s2">
             <div class="flex items-center gap-s-1">
-              <h2 id="history-heading" class="text-lg font-bold">履歴</h2>
-              <button id="history-clear" class="btn" type="button">クリア</button>
+              <h2 id="history-heading" class="text-lg font-bold">{{historyHeading}}</h2>
+              <button id="history-clear" class="btn" type="button">{{clear}}</button>
             </div>
             <div id="history" class="mbs-s-1 flex flex-col gap-s-2"></div>
           </section>
@@ -69,12 +67,7 @@ ORDER BY released, id;</textarea>
       </div>
 
       <footer class="mbs-s3 border-bs border-border pbs-s0 text-xs text-fg-muted">
-        <p>
-          エンジンは sql.js（SQLite）です。DuckDB とは方言が異なります
-          （ENUM は CHECK 制約、DATE は文字列、BOOLEAN は 1 / 0）。
-          <code class="font-mono">to_url(platform, link)</code>
-          はリンク先URLと表示テキストのJSONを返し、結果ではリンクとして表示されます。
-        </p>
+        <p>{{footerBefore}}<code class="font-mono">to_url(platform, link)</code>{{footerAfter}}</p>
       </footer>
     </main>
     <div id="toast" class="toast" role="status" hidden></div>

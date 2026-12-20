@@ -1,8 +1,60 @@
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite-plus";
+import { LANGS, messages, type Lang } from "./src/i18n.ts";
+
+/* index.html is a single template with {{key}} placeholders. The build
+   emits ja/index.html and en/index.html from it; the dev server renders
+   the language named by the URL path (/en/ for English, Japanese
+   otherwise, including /). */
+function renderHtml(template: string, lang: Lang): string {
+  const other: Lang = lang === "ja" ? "en" : "ja";
+  const values: Record<string, string> = {
+    ...messages[lang],
+    lang,
+    otherLang: other,
+    otherLangPath: `../${other}/`,
+    otherLangLabel: other.toUpperCase(),
+  };
+  const html = template.replace(/\{\{(\w+)\}\}/g, (match, key: string) => values[key] ?? match);
+  if (html.includes("{{")) throw new Error(`Unresolved placeholder in ${lang} HTML`);
+  return html;
+}
+
+function i18nHtml() {
+  return {
+    name: "i18n-html",
+    enforce: "post" as const,
+    transformIndexHtml(html: string, ctx: { server?: unknown; originalUrl?: string }): string {
+      if (!ctx.server) return html;
+      const lang: Lang = /^\/en(?:\/|$|\?)/.test(ctx.originalUrl ?? "") ? "en" : "ja";
+      return renderHtml(html, lang);
+    },
+    generateBundle(
+      this: {
+        emitFile: (file: { type: "asset"; fileName: string; source: string }) => void;
+      },
+      _options: unknown,
+      bundle: Record<string, { type: string; source?: string | Uint8Array }>,
+    ): void {
+      const index = bundle["index.html"];
+      if (!index || typeof index.source !== "string") {
+        throw new Error("index.html not found in bundle");
+      }
+      const template = index.source;
+      delete bundle["index.html"];
+      for (const lang of LANGS) {
+        this.emitFile({
+          type: "asset",
+          fileName: `${lang}/index.html`,
+          source: renderHtml(template, lang),
+        });
+      }
+    },
+  };
+}
 
 export default defineConfig({
-  plugins: [tailwindcss()],
+  plugins: [tailwindcss(), i18nHtml()],
   lint: {
     options: {
       typeAware: true,

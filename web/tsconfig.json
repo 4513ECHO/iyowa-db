@@ -26,5 +26,5 @@
     "jsx": "react-jsx",
     "jsxImportSource": "jsx-dom/min"
   },
-  "include": ["src", "scripts", "vite.config.ts"]
+  "include": ["src", "scripts", "worker", "vite.config.ts"]
 }

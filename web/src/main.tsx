@@ -1,12 +1,13 @@
 import "./style.css";
 import type { JSX } from "jsx-dom/min";
 import { buildDb, data, initDb, runQuery, type QueryResult } from "./db.ts";
+import { t, type MessageKey } from "./i18n.ts";
 
 type Cell = string | number | Uint8Array | null;
 
-const SAMPLES: { label: string; sql: string }[] = [
+const SAMPLES: { label: MessageKey; sql: string }[] = [
   {
-    label: "全曲一覧",
+    label: "sampleAllSongs",
     sql: `SELECT title, released, ss.singer
 FROM song
 LEFT JOIN (
@@ -18,7 +19,7 @@ LEFT JOIN (
 ORDER BY released, id;`,
   },
   {
-    label: "歌手別曲数",
+    label: "sampleSongsBySinger",
     sql: `SELECT s.name AS singer, COUNT(*) AS songs
 FROM song_singer ss
 JOIN singer s ON s.id = ss.singer_id
@@ -26,14 +27,14 @@ GROUP BY s.name
 ORDER BY songs DESC, singer;`,
   },
   {
-    label: "最新の曲",
+    label: "sampleLatestSongs",
     sql: `SELECT title, released
 FROM song
 ORDER BY released DESC, id DESC
 LIMIT 20;`,
   },
   {
-    label: "曲リンク（to_url）",
+    label: "sampleSongLinks",
     sql: `SELECT s.title, l.platform, to_url(l.platform, l.url) AS link
 FROM song s
 JOIN song_link l ON l.song_id = s.id
@@ -41,7 +42,7 @@ ORDER BY s.released, s.id
 LIMIT 50;`,
   },
   {
-    label: "アルバム収録曲",
+    label: "sampleAlbumTracks",
     sql: `SELECT a.title AS album, t.track_no, s.title AS song
 FROM album a
 JOIN track t ON t.album_id = a.id
@@ -50,14 +51,14 @@ ORDER BY a.released, t.track_no
 LIMIT 50;`,
   },
   {
-    label: "年別曲数",
+    label: "sampleSongsByYear",
     sql: `SELECT substr(released, 1, 4) AS year, COUNT(*) AS songs
 FROM song
 GROUP BY year
 ORDER BY year;`,
   },
   {
-    label: "インスト曲",
+    label: "sampleInstrumentals",
     sql: `SELECT title, released
 FROM song
 WHERE id NOT IN (SELECT song_id FROM song_singer)
@@ -178,7 +179,7 @@ function resultsView(results: QueryResult[]): JSX.Element {
           </table>
           {result.values.length > MAX_SHOWN_ROWS && (
             <p class="mbs-s-2 text-sm text-fg-muted">
-              {result.values.length} 行中 {MAX_SHOWN_ROWS} 行を表示しています。
+              {t("showingRows", { total: result.values.length, shown: MAX_SHOWN_ROWS })}
             </p>
           )}
         </div>
@@ -256,7 +257,7 @@ function tablesView(onCopy: (text: string) => void, onPeek: (table: string) => v
               {info.name}
             </button>
             <span class="ms-auto text-sm text-fg-muted">
-              {data.tables[info.name]?.rows.length ?? 0} 行
+              {t("rowCount", { count: data.tables[info.name]?.rows.length ?? 0 })}
             </span>
           </summary>
           <div class="pbe-s0 ps-s3 pe-s-2">
@@ -320,16 +321,16 @@ function toast(message: string): void {
 async function copyText(text: string): Promise<void> {
   try {
     await navigator.clipboard.writeText(text);
-    toast(`${text} をコピーしました`);
+    toast(t("copied", { text }));
   } catch {
-    toast("コピーできませんでした");
+    toast(t("copyFailed"));
   }
 }
 
 function renderHistory(): void {
   const container = el<HTMLDivElement>("history");
   if (history.length === 0) {
-    container.replaceChildren(<p class="text-sm text-fg-muted">まだありません。</p>);
+    container.replaceChildren(<p class="text-sm text-fg-muted">{t("historyEmpty")}</p>);
     return;
   }
   container.replaceChildren(
@@ -356,10 +357,10 @@ function run(query: string): void {
     el<HTMLButtonElement>("download").disabled = !lastResult;
     container.replaceChildren(resultsView(results));
     if (results.length === 0) {
-      status.textContent = "結果はありません（0行）。";
+      status.textContent = t("noResults");
     } else {
       const totalRows = results.reduce((sum, r) => sum + r.values.length, 0);
-      status.textContent = `${totalRows} 行`;
+      status.textContent = t("rowCount", { count: totalRows });
     }
     if (history[0] !== query) {
       history = [query, ...history].slice(0, 20);
@@ -398,15 +399,15 @@ function downloadCsv(): void {
 }
 
 function renderStats(): void {
-  const stats: [string, string][] = [
-    ["曲", "song"],
-    ["アルバム", "album"],
-    ["歌手", "singer"],
+  const stats: [MessageKey, string][] = [
+    ["statsSongs", "song"],
+    ["statsAlbums", "album"],
+    ["statsSingers", "singer"],
   ];
   el<HTMLUListElement>("stats").replaceChildren(
     ...stats.map(([label, table]) => (
       <li>
-        {label} <strong>{data.tables[table]?.rows.length ?? 0}</strong>
+        {t(label)} <strong>{data.tables[table]?.rows.length ?? 0}</strong>
       </li>
     )),
   );
@@ -423,7 +424,7 @@ function renderSamples(): void {
           run(sample.sql);
         }}
       >
-        {sample.label}
+        {t(sample.label)}
       </button>
     )),
   );
@@ -457,7 +458,7 @@ async function main(): Promise<void> {
   el<HTMLButtonElement>("download").addEventListener("click", downloadCsv);
   el<HTMLButtonElement>("reset").addEventListener("click", () => {
     buildDb();
-    toast("DBをリセットしました");
+    toast(t("dbReset"));
     run(editor.value);
   });
   el<HTMLButtonElement>("history-clear").addEventListener("click", () => {
@@ -465,7 +466,7 @@ async function main(): Promise<void> {
     renderHistory();
   });
 
-  el<HTMLParagraphElement>("status").textContent = "読み込み中…";
+  el<HTMLParagraphElement>("status").textContent = t("loading");
   await initDb();
   run(editor.value);
 }
@@ -473,7 +474,7 @@ async function main(): Promise<void> {
 void main().catch((error: unknown) => {
   el<HTMLParagraphElement>("status").replaceChildren(
     <span class="error">
-      初期化に失敗しました: {error instanceof Error ? error.message : String(error)}
+      {t("initFailed", { message: error instanceof Error ? error.message : String(error) })}
     </span>,
   );
 });
