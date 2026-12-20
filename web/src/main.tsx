@@ -52,7 +52,7 @@ LIMIT 20;`,
   },
   {
     label: "sampleSongLinks",
-    sql: `SELECT s.title, l.platform, to_url(l.platform, l.url) AS link
+    sql: `SELECT s.title, l.platform, as_anchor(l.platform, l.url) AS link
 FROM song s
 JOIN song_link l ON l.song_id = s.id
 ORDER BY s.released, s.id
@@ -93,7 +93,7 @@ function urlHref(value: unknown): string | null {
   return /^https?:\/\/\S+$/i.test(url) ? url : null;
 }
 
-/* {"url":完全なURL,"text":表示文字列} のJSONセルをリンクにする（to_url 用） */
+/* {"href":完全なURL,"text":表示文字列} のJSONセルをリンクにする（as_anchor 用） */
 function jsonLink(value: unknown): { href: string; text: string } | null {
   if (typeof value !== "string") return null;
   const s = value.trim();
@@ -108,7 +108,7 @@ function jsonLink(value: unknown): { href: string; text: string } | null {
     return null;
   }
   const record = parsed as Record<string, unknown>;
-  const href = urlHref(record["url"]);
+  const href = urlHref(record["href"]);
   if (!href) return null;
   const textValue = record["text"];
   let text = href;

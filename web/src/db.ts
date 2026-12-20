@@ -1,7 +1,7 @@
 import initSqlJs, { type Database } from "sql.js";
 import wasmUrl from "sql.js/dist/sql-wasm.wasm?url";
 import generated from "./generated/data.json";
-import { toUrl } from "./to-url.ts";
+import { asAnchor } from "./as-anchor.ts";
 
 export interface TableData {
   columns: string[];
@@ -36,7 +36,7 @@ export function buildDb(): Database {
     db = null;
   }
   db = new SQL.Database();
-  db.create_function("to_url", toUrl);
+  db.create_function("as_anchor", asAnchor);
   db.run(data.ddl);
   for (const [table, { columns, rows }] of Object.entries(data.tables)) {
     if (rows.length === 0) continue;

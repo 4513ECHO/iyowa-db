@@ -67,7 +67,9 @@ ORDER BY released, id;</textarea>
       </div>
 
       <footer class="mbs-s3 border-bs border-border pbs-s0 text-xs text-fg-muted">
-        <p>{{footerBefore}}<code class="font-mono">to_url(platform, link)</code>{{footerAfter}}</p>
+        <p>
+          {{footerBefore}}<code class="font-mono">as_anchor(platform, link)</code>{{footerAfter}}
+        </p>
       </footer>
     </main>
     <div id="toast" class="toast" role="status" hidden></div>
