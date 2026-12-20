@@ -1230,6 +1230,8 @@ album:
   - title: "Rainbow"
     type: "compilation"
     released: 2020-09-28
+    streaming:
+      linkcore: q4UgZBUd
     track:
       7: "ピアノフィッシュ"
   - title: "密月"
@@ -1299,6 +1301,8 @@ album:
   - title: "#596ab8"
     type: "compilation"
     released: 2022-07-03
+    streaming:
+      linkcore: tD9MN924
     track:
       2: "マイクロウェイブ"
   - title: "Electronica Tunes -FINAL FANTASY Series-"
@@ -1365,6 +1369,8 @@ album:
   - title: "まわるほしよにうかぶゆめ"
     type: "compilation"
     released: 2023-11-19
+    streaming:
+      linkcore: G2vNr7Rp
     track:
       3: "粗大ごみの日"
       4: "エヴォーク (いよわ Remix)"
@@ -1385,6 +1391,8 @@ album:
       youtube: ga6e9I9JzNI
       niconico: sm43681018
       booth: "5701571"
+    streaming:
+      linkcore: zQBHDccn
     track:
       2: "クリエイトがある"
   - title: "映画、陽だまり、卒業式"
@@ -1472,6 +1480,8 @@ album:
     link:
       niconico: sm44892616
       booth: "6868827"
+    streaming:
+      linkcore: hQfVVrag
     track:
       7: "ツーピーカラー"
   - title: "ウソのつづきかた"
@@ -1515,6 +1525,8 @@ album:
       youtube: dv0TEBkP9Tk
       niconico: sm46196876
       booth: "8265596"
+    streaming:
+      linkcore: rcAUQPvA
     track:
       15: "ふたりシアター"
   - title: "鬼ごっこ"
@@ -1576,6 +1588,8 @@ album:
     type: "single"
     is_guest: true
     released: 2022-11-30
+    streaming:
+      linkcore: NfssR7hG
     track:
       2: "ハローマイトリート"
   - title: "SOUND OF BES2"
@@ -1648,6 +1662,8 @@ album:
   - title: "うわがき"
     type: "single"
     released: 2024-09-13
+    streaming:
+      linkcore: rxYVsPzs
     track:
       1: "うわがき"
   - title: "fiction"
@@ -1662,6 +1678,8 @@ album:
     type: "single"
     is_guest: true
     released: 2024-09-11
+    streaming:
+      linkcore: rbxH8E6P
     track:
       1: "刹那の正体"
   - title: "MWLÁND"
