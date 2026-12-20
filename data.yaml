@@ -1,4 +1,12 @@
 work:
+  - title: "Cloudsurf"
+    creator:
+      - "yuigot"
+      - "いよわ"
+  - title: "ファイアঌフライ"
+    creator:
+      - "煮ル果実"
+      - "いよわ"
   - title: "私論理"
     creator:
       - "カンザキイオリ"
@@ -745,6 +753,10 @@ song:
       youtube: IOIkhSNhpwA
     singer:
       - "長瀬有花"
+  - title: "Cloudsurf"
+    released: 2023-12-06
+    singer:
+      - "初音ミク"
   - title: "ゆめみるうろこ"
     released: 2024-02-04
     link:
@@ -836,6 +848,21 @@ song:
   - title: "卒業式"
     released: 2024-06-26
     singer: []
+  - title: "ファイアঌフライ"
+    released: 2024-08-21
+    link:
+      youtube: c8cjlEivOuA
+      niconico: sm44377485
+    singer:
+      - "flower"
+  - title: "うわがき"
+    released: 2024-08-25
+    link:
+      youtube: T3Son6CzPUk
+      niconico: sm44022619
+    singer:
+      - "初音ミク"
+      - "花隈千冬"
   - title: "刹那の正体"
     released: 2024-09-04
     link:
@@ -1501,3 +1528,170 @@ album:
     released: 2026-11-28
     track:
       12: "日照雨、少女は閃影に消ゆ -いよわ Remix-"
+  - title: "首都雑踏"
+    type: "full"
+    is_guest: true
+    released: 2021-02-01
+    track:
+      10: "モノクロになる前に"
+  - title: "101 / 夜光"
+    type: "single"
+    is_guest: true
+    released: 2021-07-21
+    track:
+      3: "パインドロップ"
+  - title: "a look front"
+    type: "full"
+    is_guest: true
+    released: 2022-02-17
+    track:
+      7: "オレンジスケール"
+  - title: "ラブホリック"
+    type: "full"
+    is_guest: true
+    released: 2022-09-28
+    link:
+      youtube: VE0HDT6cVzQ
+    track:
+      10: "スーパーレア"
+  - title: "スペシャろうぜ"
+    type: "single"
+    is_guest: true
+    released: 2022-11-18
+    track:
+      1: "スペシャろうぜ"
+  - title: "はっぴーらいふ"
+    type: "single"
+    is_guest: true
+    released: 2022-11-30
+    track:
+      2: "ハローマイトリート"
+  - title: "SOUND OF BES2"
+    type: "compilation"
+    released: 2022-12-21
+    track:
+      2: "メロン・ソーダ・フロート"
+  - title: "MAI CREATE"
+    type: "ep"
+    is_guest: true
+    released: 2023-01-25
+    track:
+      4: "ドロップレット meets いよわ"
+  - title: "fruitful spring"
+    type: "full"
+    is_guest: true
+    released: 2023-01-25
+    track:
+      4: "わだちの花"
+  - title: "名取さなミュージックコレクション Vol.3"
+    type: "ep"
+    is_guest: true
+    released: 2023-03-07
+    track:
+      1: "パラレルサーチライト"
+  - title: "白と花束"
+    type: "full"
+    is_guest: true
+    released: 2023-05-24
+    track:
+      3: "残滓"
+  - title: "ゴールデンレイ -解体新章-"
+    type: "ep"
+    is_guest: true
+    released: 2023-08-23
+    track:
+      4: "マイワンダー"
+  - title: "Launchvox"
+    type: "ep"
+    is_guest: true
+    released: 2023-09-27
+    link:
+      youtube: z7mtK2vg-kQ
+    track:
+      6: "ほんの感想"
+  - title: "Guidebook"
+    type: "full"
+    is_guest: true
+    released: 2023-12-06
+    track:
+      4: "Cloudsurf"
+  - title: "センス・オブ・ワンダー"
+    type: "full"
+    is_guest: true
+    released: 2024-07-17
+    track:
+      9: "ハイヒール"
+  - title: "ファイアঌフライ"
+    type: "single"
+    is_guest: true
+    released: 2024-08-21
+    track:
+      1: "ファイアঌフライ"
+  - title: "うわがき"
+    type: "single"
+    released: 2024-09-13
+    track:
+      1: "うわがき"
+  - title: "fiction"
+    type: "full"
+    is_guest: true
+    released: 2024-09-11
+    link:
+      youtube: AivBguiqM8M
+    track:
+      9: "勝手に生きましょ"
+  - title: "刹那の正体"
+    type: "single"
+    is_guest: true
+    released: 2024-09-11
+    track:
+      1: "刹那の正体"
+  - title: "MWLÁND"
+    type: "full"
+    is_guest: true
+    released: 2024-11-06
+    link:
+      youtube: p6C2b-ULRGU
+    track:
+      9: "ファイアঌフライ"
+  - title: "CHUNITHM LUMINOUS ORIGINAL SOUND TRACK"
+    type: "compilation"
+    released: 2024-12-12
+    streaming:
+      linkcore: DZ9BRruQ
+    track:
+      6: "驚異の魔法"
+  - title: "310PHz"
+    type: "ep"
+    is_guest: true
+    released: 2025-02-19
+    link:
+      youtube: MfK5GDg25kQ
+    track:
+      6: "寝言は寝て言え"
+  - title: "みちなるひろがる"
+    type: "single"
+    is_guest: true
+    released: 2026-01-28
+    track:
+      1: "みちなるひろがる"
+  - title: "twice upon a time"
+    type: "full"
+    is_guest: true
+    released: 2026-07-22
+    link:
+      youtube: d4TzLZZaeac
+    track:
+      2: "ウソなんてひとつも"
+  - title: "初星学園 Duet Song Collection「みちなるひろがる」"
+    type: "single"
+    is_guest: true
+    released: 2026-10-14
+    track:
+      1: "みちなるひろがる"
+  - title: "七次元回廊"
+    type: "full"
+    is_guest: true
+    released: 2026-11-11
+    track:
+      13: "刹那の正体"
