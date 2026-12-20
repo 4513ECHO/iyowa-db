@@ -6,7 +6,8 @@ const app = new Hono();
 app.use(
   "/",
   languageDetector({
-    order: ["header"],
+    order: ["cookie", "header"],
+    lookupCookie: "language",
     supportedLanguages: ["ja", "en"],
     fallbackLanguage: "en",
     caches: false,

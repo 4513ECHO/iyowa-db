@@ -1,7 +1,7 @@
 import "./style.css";
 import type { JSX } from "jsx-dom/min";
 import { buildDb, data, initDb, runQuery, type QueryResult } from "./db.ts";
-import { t, type MessageKey } from "./i18n.ts";
+import { currentLang, t, type MessageKey } from "./i18n.ts";
 
 type Cell = string | number | Uint8Array | null;
 
@@ -447,6 +447,13 @@ async function main(): Promise<void> {
     ),
   );
   renderHistory();
+
+  const langSwitcher = el<HTMLSelectElement>("lang-switcher");
+  langSwitcher.addEventListener("change", () => {
+    const lang = langSwitcher.value;
+    document.cookie = `language=${lang}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax; Secure`;
+    if (lang !== currentLang()) location.href = `../${lang}/`;
+  });
 
   el<HTMLButtonElement>("run").addEventListener("click", () => run(editor.value));
   editor.addEventListener("keydown", (event) => {

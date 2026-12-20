@@ -11,9 +11,9 @@
       <header class="mbe-s2">
         <div class="flex items-baseline justify-between gap-s1">
           <h1 class="text-2xl font-bold">iyowa-db SQL</h1>
-          <a href="{{otherLangPath}}" hreflang="{{otherLang}}" aria-label="{{switchLabel}}"
-            >{{otherLangLabel}}</a
-          >
+          <select id="lang-switcher" class="btn" aria-label="{{switchLabel}}">
+            {{langOptions}}
+          </select>
         </div>
         <p class="mbs-s-3 text-sm text-fg-muted">{{intro}}</p>
         <ul id="stats" class="mbs-s0 flex flex-wrap gap-x-s1 gap-y-s-3 text-sm">

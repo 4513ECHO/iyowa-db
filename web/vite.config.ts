@@ -7,13 +7,15 @@ import { LANGS, messages, type Lang } from "./src/i18n.ts";
    the language named by the URL path (/en/ for English, Japanese
    otherwise, including /). */
 function renderHtml(template: string, lang: Lang): string {
-  const other: Lang = lang === "ja" ? "en" : "ja";
+  const displayNames = new Intl.DisplayNames([lang], { type: "language" });
+  const langOptions = LANGS.map(
+    (code) =>
+      `<option value="${code}"${code === lang ? " selected" : ""}>${displayNames.of(code)}</option>`,
+  ).join("");
   const values: Record<string, string> = {
     ...messages[lang],
     lang,
-    otherLang: other,
-    otherLangPath: `../${other}/`,
-    otherLangLabel: other.toUpperCase(),
+    langOptions,
   };
   const html = template.replace(/\{\{(\w+)\}\}/g, (match, key: string) => values[key] ?? match);
   if (html.includes("{{")) throw new Error(`Unresolved placeholder in ${lang} HTML`);
