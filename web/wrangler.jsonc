@@ -1,9 +1,9 @@
 {
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "iyowa-db",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./dist",
     "run_worker_first": ["/"],
   },
-  "compatibility_date": "2026-12-01",
-  "main": "worker/index.ts",
-  "name": "iyowa-db",
 }

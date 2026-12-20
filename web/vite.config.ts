@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { cloudflare } from "@cloudflare/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite-plus";
 import { LANGS, messages, type Lang } from "./src/i18n.ts";
@@ -25,7 +27,43 @@ function renderHtml(template: string, lang: Lang): string {
 function i18nHtml() {
   return {
     name: "i18n-html",
+    applyToEnvironment: (environment: { name: string }) => environment.name === "client",
     enforce: "post" as const,
+    /* In dev there are no ja/en files on disk (they are generated at
+       build time), and the Cloudflare plugin routes asset requests by
+       the assets config, so serve the template for /ja/ and /en/
+       ourselves, ahead of that routing. */
+    configureServer: {
+      order: "pre" as const,
+      handler(server: {
+        middlewares: {
+          use: (
+            fn: (
+              req: { url?: string },
+              res: {
+                setHeader: (name: string, value: string) => void;
+                end: (body: string) => void;
+              },
+              next: () => void,
+            ) => void,
+          ) => void;
+        };
+        transformIndexHtml: (url: string, html: string, originalUrl: string) => Promise<string>;
+      }): void {
+        server.middlewares.use((req, res, next) => {
+          const url = req.url ?? "";
+          if (!/^\/(?:ja|en)\/(?:index\.html)?(?:\?|$)/.test(url)) {
+            next();
+            return;
+          }
+          const template = readFileSync("index.html", "utf8");
+          void server.transformIndexHtml(url, template, url).then((html) => {
+            res.setHeader("Content-Type", "text/html; charset=utf-8");
+            res.end(html);
+          }, next);
+        });
+      },
+    },
     transformIndexHtml(html: string, ctx: { server?: unknown; originalUrl?: string }): string {
       if (!ctx.server) return html;
       const lang: Lang = /^\/en(?:\/|$|\?)/.test(ctx.originalUrl ?? "") ? "en" : "ja";
@@ -56,7 +94,7 @@ function i18nHtml() {
 }
 
 export default defineConfig({
-  plugins: [tailwindcss(), i18nHtml()],
+  plugins: [tailwindcss(), i18nHtml(), cloudflare()],
   lint: {
     options: {
       typeAware: true,
@@ -82,6 +120,11 @@ export default defineConfig({
       },
       preview: {
         command: "vp preview",
+        cache: false,
+      },
+      deploy: {
+        command: "wrangler deploy",
+        dependsOn: ["build"],
         cache: false,
       },
       check: {
