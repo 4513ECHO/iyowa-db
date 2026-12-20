@@ -9,6 +9,7 @@
   --spacing-s1: calc(1rem * pow(1.5, 1));
   --spacing-s2: calc(1rem * pow(1.5, 2));
   --spacing-s3: calc(1rem * pow(1.5, 3));
+  --container-sidebar: calc(1rem * pow(1.5, 7));
   --container-toast: calc(1rem * pow(1.5, 8));
   --container-page: calc(1rem * pow(1.5, 10));
   /* Colors: lightness on a 0.01 grid, neutral chroma in 0.002 steps,
@@ -153,4 +154,19 @@
 @utility error {
   @apply whitespace-pre-wrap text-danger;
   overflow-wrap: anywhere;
+}
+
+@utility sidebar {
+  @apply flex flex-wrap gap-s2;
+}
+
+@utility sidebar-main {
+  flex-basis: 0;
+  flex-grow: calc(infinity);
+  min-inline-size: 50%;
+}
+
+@utility sidebar-side {
+  flex-basis: var(--container-sidebar);
+  flex-grow: 1;
 }
