@@ -19,6 +19,23 @@ LEFT JOIN (
 ORDER BY released, id;`,
   },
   {
+    label: "sampleRemixes",
+    sql: `SELECT s.title, s.released, w.title AS work,
+  group_concat(p.name, '・') AS creator
+FROM song s
+JOIN work w ON w.id = s.work_id
+JOIN work_creator wc ON wc.work_id = w.id
+JOIN person p ON p.id = wc.person_id
+WHERE w.id NOT IN (
+  SELECT wc2.work_id
+  FROM work_creator wc2
+  JOIN person p2 ON p2.id = wc2.person_id
+  WHERE p2.name = 'いよわ'
+)
+GROUP BY s.id
+ORDER BY s.released, s.id;`,
+  },
+  {
     label: "sampleSongsBySinger",
     sql: `SELECT s.name AS singer, COUNT(*) AS songs
 FROM song_singer ss
