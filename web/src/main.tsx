@@ -36,19 +36,48 @@ GROUP BY s.id
 ORDER BY s.released, s.id;`,
   },
   {
+    label: "sampleOriginals",
+    sql: `SELECT title, released, ss.singer
+FROM song
+LEFT JOIN (
+  SELECT song_id, group_concat(singer.name, '・') AS singer
+  FROM song_singer
+  LEFT JOIN singer ON singer.id = song_singer.singer_id
+  GROUP BY song_id
+) AS ss ON ss.song_id = song.id
+WHERE song.work_id IN (
+  SELECT wc.work_id
+  FROM work_creator wc
+  JOIN person p ON p.id = wc.person_id
+  WHERE p.name = 'いよわ'
+)
+ORDER BY released, id;`,
+  },
+  {
+    label: "sampleVocaloidSongs",
+    sql: `SELECT title, released, ss.singer
+FROM song
+LEFT JOIN (
+  SELECT song_id, group_concat(singer.name, '・') AS singer
+  FROM song_singer
+  LEFT JOIN singer ON singer.id = song_singer.singer_id
+  GROUP BY song_id
+) AS ss ON ss.song_id = song.id
+WHERE song.id IN (
+  SELECT ss2.song_id
+  FROM song_singer ss2
+  JOIN singer s2 ON s2.id = ss2.singer_id
+  WHERE s2.is_vocaloid = 1
+)
+ORDER BY released, id;`,
+  },
+  {
     label: "sampleSongsBySinger",
     sql: `SELECT s.name AS singer, COUNT(*) AS songs
 FROM song_singer ss
 JOIN singer s ON s.id = ss.singer_id
 GROUP BY s.name
 ORDER BY songs DESC, singer;`,
-  },
-  {
-    label: "sampleLatestSongs",
-    sql: `SELECT title, released
-FROM song
-ORDER BY released DESC, id DESC
-LIMIT 20;`,
   },
   {
     label: "sampleSongLinks",
