@@ -8,6 +8,12 @@
       name="description"
       content="いよわの曲・アルバム・歌手のデータベースをブラウザでSQL検索できます。"
     />
+    <style>
+      html {
+        color-scheme: light dark;
+        background: light-dark(oklch(0.99 0.002 286), oklch(0.17 0.002 286));
+      }
+    </style>
   </head>
   <body>
     <main class="mi-auto grid max-inline-page gap-x-s2 pi-s0 pb-s2 sm:pi-s1 lg:grid-cols-3">
@@ -16,18 +22,23 @@
         <p class="mbs-s-3 text-sm text-fg-muted">
           いよわの曲・アルバム・歌手のデータをSQLで検索できます。
         </p>
-        <ul id="stats" class="mbs-s0 flex flex-wrap gap-x-s1 gap-y-s-3 text-sm"></ul>
+        <ul id="stats" class="mbs-s0 flex flex-wrap gap-x-s1 gap-y-s-3 text-sm">
+          <li class="text-fg-muted">読み込み中…</li>
+        </ul>
       </header>
 
       <section aria-labelledby="editor-heading" class="lg:col-span-2">
         <h2 id="editor-heading" class="sr-only">SQLエディタ</h2>
-        <textarea
-          id="editor"
-          class="editor"
-          rows="7"
-          spellcheck="false"
-          aria-label="SQL"
-        ></textarea>
+        <textarea id="editor" class="editor" rows="7" spellcheck="false" aria-label="SQL">
+SELECT title, released, ss.singer
+FROM song
+LEFT JOIN (
+  SELECT song_id, group_concat(singer.name, '・') AS singer
+  FROM song_singer
+  LEFT JOIN singer ON singer.id = song_singer.singer_id
+  GROUP BY song_id
+) AS ss ON ss.song_id = song.id
+ORDER BY released, id;</textarea>
         <div class="mbs-s-1 flex flex-wrap items-center gap-s-2">
           <button id="run" class="btn btn-run" type="button">実行</button>
           <button id="download" class="btn" type="button" disabled>CSVダウンロード</button>
