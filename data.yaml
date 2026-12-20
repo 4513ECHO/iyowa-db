@@ -1562,6 +1562,8 @@ album:
     type: "single"
     is_guest: true
     released: 2021-07-21
+    link:
+      youtube: AHK_JW2l_cY
     track:
       3: "パインドロップ"
   - title: "a look front"
