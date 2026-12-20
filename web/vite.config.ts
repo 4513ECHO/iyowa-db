@@ -98,15 +98,6 @@ export default defineConfig({
         command: "vp build",
         dependsOn: ["generate"],
       },
-      preview: {
-        command: "vp preview",
-        cache: false,
-      },
-      deploy: {
-        command: "wrangler deploy",
-        dependsOn: ["build"],
-        cache: false,
-      },
       check: {
         command: ["vp check", "tsc"],
         dependsOn: ["generate"],
