@@ -2,13 +2,10 @@
   "compilerOptions": {
     "target": "es2026",
     "lib": ["es2026", "esnext.temporal"],
-    "types": ["node"],
     "module": "nodenext",
-
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
-
     "exactOptionalPropertyTypes": true,
     "noUncheckedIndexedAccess": true,
     "noPropertyAccessFromIndexSignature": true,
@@ -17,9 +14,8 @@
     "noFallthroughCasesInSwitch": true,
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
-
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["prepare.ts", "vite.config.ts"]
+  "include": ["vite.config.ts"]
 }
