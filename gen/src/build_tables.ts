@@ -14,6 +14,11 @@ export type Row = Record<string, Value>;
  * 無い列名や NOT NULL 列の書き忘れは出力直前に例外になる（title_en の
  * ような nullable 列は書かなければ NULL になる）。
  */
+// 末尾の [tag] は表示用の目印なので、曲名からは外す
+function stripTag(title: string): string {
+  return title.replace(/\[\w+\]$/, "").trim();
+}
+
 export function buildTables(data: Data, tableNames: IteratorObject<string>): Map<string, Row[]> {
   const tables = new Map<string, Row[]>(tableNames.map((name): [string, Row[]] => [name, []]));
   const table = (name: string): Row[] => {
@@ -59,15 +64,15 @@ export function buildTables(data: Data, tableNames: IteratorObject<string>): Map
   const songs = data.song.toSorted((a, b) => compareAsc(a.released, b.released));
   // work の指定先がまだ処理していない曲の曲名の場合がある
   // （ピース (TV size) がピースより先に出たように、別バージョンが先行する）
-  const songTitles = new Set(songs.map((song) => song.title.replace(/\[\w+\]$/, "").trim()));
+  const knownTitles = new Set(songs.map((song) => stripTag(song.title)));
   for (const song of songs) {
-    const title = song.title.replace(/\[\w+\]$/, "").trim();
+    const title = stripTag(song.title);
     const workTitle = song.work ?? title;
     let workId = workIdMap.get(workTitle);
     if (workId === undefined) {
       // work を指定した曲は既存の work か他の曲を指すので、どちらにも
       // 見つからなければ打ち間違いの可能性が高い
-      if (song.work !== undefined && !songTitles.has(song.work)) {
+      if (song.work !== undefined && !knownTitles.has(song.work)) {
         throw new Error(`Work not found: ${song.work} (song: ${song.title})`);
       }
       workId = insertWork(workTitle, []);
