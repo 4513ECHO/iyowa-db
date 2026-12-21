@@ -1502,6 +1502,9 @@ album:
   - title: "SOUND OF BES2"
     type: "full"
     released: 2022-12-21
+    streaming:
+      spotify: 3FVYyFlVnpGtnR1epp2eQm
+      apple_music: "1893233549"
     track:
       2: "メロン・ソーダ・フロート"
   - title: "異星にいこうね"
@@ -1531,6 +1534,9 @@ album:
     link:
       youtube: atPzW57SOvI
       niconico: so41668108
+    streaming:
+      spotify: 2SdNhJre8r9i35w34hOxje
+      apple_music: "1689519077"
     track:
       5: "真夜中はつ雪散歩"
   - title: "MAI CREATE"
@@ -1618,6 +1624,9 @@ album:
     link:
       youtube: pO98MbSwy4E
       niconico: sm42501384
+    streaming:
+      spotify: 2HwKX97I7TGjKw8dpq2N52
+      apple_music: "1697258446"
     track:
       5: "アラクネ"
   - title: "ゴールデンレイ -解体新章-"
@@ -1819,6 +1828,9 @@ album:
     released: 2024-11-23
     link:
       booth: "6156262"
+    streaming:
+      spotify: 7Jt31Gr3Dqyr8BNRo4GjJk
+      apple_music: "1801924374"
     track:
       5: "M・O・E"
   - title: "Re: FinGErtip Amusement"
@@ -1949,6 +1961,9 @@ album:
     link:
       youtube: g3oxZ_8n4-k
       booth: "7650684"
+    streaming:
+      spotify: 1QPXz7wVLOqTCLqBzYm4Yp
+      apple_music: "1867125610"
     track:
       4: "あぽかりぷすくりえいしょん"
   - title: "Re: ADdictive Game Center"
@@ -1959,6 +1974,9 @@ album:
   - title: "ふかしぎプラリネージュ feat. 初音ミク"
     type: "compilation"
     released: 2026-01-21
+    streaming:
+      spotify: 2sGTdqvBLPCSCD0ph2Dj6E
+      apple_music: "1867063767"
     track:
       1: "SHIAWASE FOR YOU!"
   - title: "みちなるひろがる"
