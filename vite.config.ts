@@ -12,7 +12,7 @@ export default defineConfig({
     tasks: {
       check: {
         command: "vp check",
-        dependsOn: ["iyowa-db-gen#check"],
+        dependsOn: ["iyowa-db-gen#check", "iyowa-db-web#check"],
       },
     },
   },
