@@ -156,8 +156,11 @@ function formatCell(value: Cell): { text: string; num: boolean } | null {
   if (value === null || value === undefined) return null;
   if (typeof value === "number") return { text: String(value), num: true };
   if (value instanceof Uint8Array) {
-    let hex = "";
-    for (const b of value) hex += b.toString(16).padStart(2, "0");
+    const hex = value
+      .values()
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .toArray()
+      .join("");
     return { text: `x'${hex}'`, num: false };
   }
   return { text: String(value), num: false };
@@ -216,11 +219,15 @@ function resultsView(results: QueryResult[]): JSX.Element {
               </tr>
             </thead>
             <tbody>
-              {result.values.slice(0, MAX_SHOWN_ROWS).map((row) => (
-                <tr class="even:bg-row-alt hover:bg-accent-subtle">
-                  {row.map((raw) => resultCell(raw))}
-                </tr>
-              ))}
+              {result.values
+                .values()
+                .take(MAX_SHOWN_ROWS)
+                .map((row) => (
+                  <tr class="even:bg-row-alt hover:bg-accent-subtle">
+                    {row.map((raw) => resultCell(raw))}
+                  </tr>
+                ))
+                .toArray()}
             </tbody>
           </table>
           {result.values.length > MAX_SHOWN_ROWS && (
@@ -314,29 +321,27 @@ function typesView(): JSX.Element {
 /* ---- アプリ ---- */
 
 /* index.html の静的要素。id ごとに期待する要素型を固定する */
-const ELEMENTS = {
-  "lang-switcher": HTMLSelectElement,
-  stats: HTMLUListElement,
-  editor: HTMLTextAreaElement,
-  run: HTMLButtonElement,
-  download: HTMLButtonElement,
-  reset: HTMLButtonElement,
-  status: HTMLParagraphElement,
-  results: HTMLDivElement,
-  samples: HTMLDivElement,
-  tables: HTMLDivElement,
-  types: HTMLDivElement,
-  history: HTMLDivElement,
-  "history-clear": HTMLButtonElement,
-  toast: HTMLDivElement,
-} as const;
+interface Elements {
+  "lang-switcher": HTMLSelectElement;
+  stats: HTMLUListElement;
+  editor: HTMLTextAreaElement;
+  run: HTMLButtonElement;
+  download: HTMLButtonElement;
+  reset: HTMLButtonElement;
+  status: HTMLParagraphElement;
+  results: HTMLDivElement;
+  samples: HTMLDivElement;
+  tables: HTMLDivElement;
+  types: HTMLDivElement;
+  history: HTMLDivElement;
+  "history-clear": HTMLButtonElement;
+  toast: HTMLDivElement;
+}
 
-type ElementId = keyof typeof ELEMENTS;
-
-function el<Id extends ElementId>(id: Id): InstanceType<(typeof ELEMENTS)[Id]> {
+function el<Id extends keyof Elements>(id: Id): Elements[Id] {
   const found = document.getElementById(id);
   if (!found) throw new Error(`#${id} not found`);
-  return found as InstanceType<(typeof ELEMENTS)[Id]>;
+  return found as Elements[Id];
 }
 
 let lastResult: QueryResult | null = null;
@@ -398,7 +403,7 @@ function run(query: string): void {
       status.textContent = t("rowCount", { count: totalRows });
     }
     if (history[0] !== query) {
-      history = [query, ...history].slice(0, 20);
+      history = [query, ...history.values().take(19)];
       renderHistory();
     }
   } catch (error) {

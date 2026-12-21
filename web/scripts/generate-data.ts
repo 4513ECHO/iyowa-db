@@ -75,54 +75,56 @@ function toDateString(value: string | Date): string {
 
 /** schema.sql の CREATE TYPE ... AS ENUM から型名 → 値リストを取り出す。 */
 function extractEnumTypes(schema: string): Map<string, string[]> {
-  const enums = new Map<string, string[]>();
-  for (const match of schema.matchAll(/CREATE TYPE (\w+) AS ENUM \(([^)]*)\);/g)) {
-    if (!hasLength(match, 3)) continue;
-    const [, name, values] = match;
-    enums.set(
-      name,
-      [...values.matchAll(/'((?:[^']|'')*)'/g)].flatMap((value) =>
-        hasLength(value, 2) ? [value[1].replaceAll("''", "'")] : [],
-      ),
-    );
-  }
-  return enums;
+  return new Map(
+    schema
+      .matchAll(/CREATE TYPE (\w+) AS ENUM \(([^)]*)\);/g)
+      .filter((match) => hasLength(match, 3))
+      .map(([, name, values]): [string, string[]] => [
+        name,
+        values
+          .matchAll(/'((?:[^']|'')*)'/g)
+          .flatMap((value) => (hasLength(value, 2) ? [value[1].replaceAll("''", "'")] : []))
+          .toArray(),
+      ]),
+  );
 }
 
 /** DuckDB 用 schema.sql を SQLite (sql.js) で実行できる DDL に変換する。 */
 function toSqliteDdl(schema: string): string {
   const enums = extractEnumTypes(schema);
 
-  const lines: string[] = [];
-  for (const rawLine of schema.split("\n")) {
-    let line = rawLine;
-    if (/^\s*CREATE TYPE\b/.test(line)) continue;
-    if (/^\s*CREATE SEQUENCE\b/.test(line)) continue;
+  const lines = schema
+    .split("\n")
+    .values()
+    .filter((line) => !/^\s*CREATE (TYPE|SEQUENCE)\b/.test(line))
+    .map((rawLine) => {
+      let line = rawLine.replace(
+        /INTEGER PRIMARY KEY DEFAULT nextval\('[^']+'\)/,
+        "INTEGER PRIMARY KEY",
+      );
 
-    line = line.replace(/INTEGER PRIMARY KEY DEFAULT nextval\('[^']+'\)/, "INTEGER PRIMARY KEY");
-
-    // ENUM / BOOLEAN 列は TEXT / INTEGER + CHECK 制約に置き換える
-    const column = line.match(/^(\s*)(\w+)\s+(\w+)(.*)$/);
-    if (column && hasLength(column, 5)) {
-      const [, indent, name, type, rest] = column;
-      const enumValues = enums
-        .get(type)
-        ?.map((value) => `'${value.replaceAll("'", "''")}'`)
-        .join(", ");
-      if (enumValues !== undefined) {
-        const suffix = rest.replace(/,?\s*(--.*)?$/, "");
-        const comma = rest.includes(",") ? "," : "";
-        line = `${indent}${name} TEXT${suffix} CHECK (${name} IN (${enumValues}))${comma}`;
-      } else if (type === "BOOLEAN") {
-        const suffix = rest.replace(/,?\s*(--.*)?$/, "");
-        const comma = rest.includes(",") ? "," : "";
-        line = `${indent}${name} INTEGER${suffix} CHECK (${name} IN (0, 1))${comma}`;
+      // ENUM / BOOLEAN 列は TEXT / INTEGER + CHECK 制約に置き換える
+      const column = line.match(/^(\s*)(\w+)\s+(\w+)(.*)$/);
+      if (column && hasLength(column, 5)) {
+        const [, indent, name, type, rest] = column;
+        const enumValues = enums
+          .get(type)
+          ?.map((value) => `'${value.replaceAll("'", "''")}'`)
+          .join(", ");
+        if (enumValues !== undefined) {
+          const suffix = rest.replace(/,?\s*(--.*)?$/, "");
+          const comma = rest.includes(",") ? "," : "";
+          line = `${indent}${name} TEXT${suffix} CHECK (${name} IN (${enumValues}))${comma}`;
+        } else if (type === "BOOLEAN") {
+          const suffix = rest.replace(/,?\s*(--.*)?$/, "");
+          const comma = rest.includes(",") ? "," : "";
+          line = `${indent}${name} INTEGER${suffix} CHECK (${name} IN (0, 1))${comma}`;
+        }
       }
-    }
 
-    line = line.replace(/\bVARCHAR\b/g, "TEXT").replace(/\bDATE\b/g, "TEXT");
-    lines.push(line);
-  }
+      return line.replace(/\bVARCHAR\b/g, "TEXT").replace(/\bDATE\b/g, "TEXT");
+    })
+    .toArray();
   return (
     lines
       .join("\n")
@@ -149,43 +151,49 @@ interface TableMetadata {
  * ページ側のテーブル詳細表示はこの構造化データをそのまま使う。
  */
 function extractTableMetadata(schema: string): Map<string, TableMetadata> {
-  const tables = new Map<string, TableMetadata>();
-  for (const match of schema.matchAll(/CREATE TABLE (\w+) \(([\s\S]*?)\n\);/g)) {
-    if (!hasLength(match, 3)) continue;
-    const [, tableName, body] = match;
-    const columns: ColumnMetadata[] = [];
-    const tableConstraints: string[] = [];
-    for (const rawLine of body.split("\n")) {
-      // `-- NOT UNIQUE` のようなコメント内の語を制約と誤認しない
-      const line = rawLine
-        .replace(/\s--.*$/, "")
-        .trim()
-        .replace(/,$/, "");
-      if (!line) continue;
-      if (/^(PRIMARY KEY|UNIQUE|CHECK|FOREIGN KEY)\b/.test(line)) {
-        tableConstraints.push(line);
-        continue;
-      }
-      const column = line.match(/^(\w+)\s+(\w+)(.*)$/);
-      if (!column || !hasLength(column, 4)) continue;
-      const [, name, type, rest] = column;
-      const constraints: string[] = [];
-      if (/\bPRIMARY KEY\b/.test(rest)) constraints.push("PRIMARY KEY");
-      const ref = rest.match(/\bREFERENCES\s+(\w+)\((\w+)\)/);
-      if (ref && hasLength(ref, 3)) constraints.push(`FOREIGN KEY → ${ref[1]}(${ref[2]})`);
-      if (/\bNOT NULL\b/.test(rest)) constraints.push("NOT NULL");
-      if (/\bUNIQUE\b/.test(rest)) constraints.push("UNIQUE");
-      const check = rest.match(/\bCHECK\s*(\([\s\S]*\))\s*(--.*)?$/);
-      if (check && hasLength(check, 3)) constraints.push(`CHECK ${check[1]}`);
-      const def = rest.match(/\bDEFAULT\s+(\S+)/);
-      // SEQUENCE の nextval は SQLite 側に無い実装詳細なので表示しない
-      if (def && hasLength(def, 2) && !def[1].startsWith("nextval("))
-        constraints.push(`DEFAULT ${def[1]}`);
-      columns.push({ name, type, constraints });
-    }
-    tables.set(tableName, { columns, tableConstraints });
-  }
-  return tables;
+  return new Map(
+    schema
+      .matchAll(/CREATE TABLE (\w+) \(([\s\S]*?)\n\);/g)
+      .filter((match) => hasLength(match, 3))
+      .map(([, tableName, body]): [string, TableMetadata] => {
+        const columns: ColumnMetadata[] = [];
+        const tableConstraints: string[] = [];
+        body
+          .split("\n")
+          .values()
+          // `-- NOT UNIQUE` のようなコメント内の語を制約と誤認しない
+          .map((rawLine) =>
+            rawLine
+              .replace(/\s--.*$/, "")
+              .trim()
+              .replace(/,$/, ""),
+          )
+          .filter((line) => line !== "")
+          .forEach((line) => {
+            if (/^(PRIMARY KEY|UNIQUE|CHECK|FOREIGN KEY)\b/.test(line)) {
+              tableConstraints.push(line);
+              return;
+            }
+            const column = line.match(/^(\w+)\s+(\w+)(.*)$/);
+            if (!column || !hasLength(column, 4)) return;
+            const [, name, type, rest] = column;
+            const constraints: string[] = [];
+            if (/\bPRIMARY KEY\b/.test(rest)) constraints.push("PRIMARY KEY");
+            const ref = rest.match(/\bREFERENCES\s+(\w+)\((\w+)\)/);
+            if (ref && hasLength(ref, 3)) constraints.push(`FOREIGN KEY → ${ref[1]}(${ref[2]})`);
+            if (/\bNOT NULL\b/.test(rest)) constraints.push("NOT NULL");
+            if (/\bUNIQUE\b/.test(rest)) constraints.push("UNIQUE");
+            const check = rest.match(/\bCHECK\s*(\([\s\S]*\))\s*(--.*)?$/);
+            if (check && hasLength(check, 3)) constraints.push(`CHECK ${check[1]}`);
+            const def = rest.match(/\bDEFAULT\s+(\S+)/);
+            // SEQUENCE の nextval は SQLite 側に無い実装詳細なので表示しない
+            if (def && hasLength(def, 2) && !def[1].startsWith("nextval("))
+              constraints.push(`DEFAULT ${def[1]}`);
+            columns.push({ name, type, constraints });
+          });
+        return [tableName, { columns, tableConstraints }];
+      }),
+  );
 }
 
 /**
@@ -197,8 +205,8 @@ function extractTableMetadata(schema: string): Map<string, TableMetadata> {
  * 無い列名や NOT NULL 列の書き忘れは出力直前に例外になる（title_en の
  * ような nullable 列は書かなければ NULL になる）。
  */
-function buildTables(data: Data, tableNames: Iterable<string>): Map<string, Row[]> {
-  const tables = new Map<string, Row[]>([...tableNames].map((name): [string, Row[]] => [name, []]));
+function buildTables(data: Data, tableNames: IteratorObject<string>): Map<string, Row[]> {
+  const tables = new Map<string, Row[]>(tableNames.map((name): [string, Row[]] => [name, []]));
   const table = (name: string): Row[] => {
     const rows = tables.get(name);
     if (rows === undefined) throw new Error(`Unknown table: ${name}`);
@@ -264,11 +272,17 @@ function buildTables(data: Data, tableNames: Iterable<string>): Map<string, Row[
       if (singerId === undefined) throw new Error(`Singer not found: ${singer}`);
       table("song_singer").push({ song_id: songId, singer_id: singerId });
     }
-    for (const [platform, urlOrUrls] of Object.entries(song.link ?? {})) {
-      for (const url of [urlOrUrls].flat()) {
+    Object.entries(song.link ?? {})
+      .values()
+      .flatMap(([platform, urlOrUrls]) =>
+        [urlOrUrls]
+          .flat()
+          .values()
+          .map((url): [string, string | number] => [platform, url]),
+      )
+      .forEach(([platform, url]) => {
         table("song_link").push({ song_id: songId, platform, url: String(url) });
-      }
-    }
+      });
   }
 
   const albums = [...(data.album ?? [])].sort((a, b) =>
@@ -288,11 +302,17 @@ function buildTables(data: Data, tableNames: Iterable<string>): Map<string, Row[
       if (songId === undefined) throw new Error(`Song not found: ${songTitle}`);
       table("track").push({ album_id: albumId, song_id: songId, track_no: Number(trackNo) });
     }
-    for (const [platform, urlOrUrls] of Object.entries(album.link ?? {})) {
-      for (const url of [urlOrUrls].flat()) {
+    Object.entries(album.link ?? {})
+      .values()
+      .flatMap(([platform, urlOrUrls]) =>
+        [urlOrUrls]
+          .flat()
+          .values()
+          .map((url): [string, string | number] => [platform, url]),
+      )
+      .forEach(([platform, url]) => {
         table("album_link").push({ album_id: albumId, platform, url: String(url) });
-      }
-    }
+      });
     for (const [service, url] of Object.entries(album.streaming ?? {})) {
       table("album_streaming").push({ album_id: albumId, service, url: String(url) });
     }
@@ -311,27 +331,34 @@ const enumTypes = Object.fromEntries(extractEnumTypes(schemaText));
 const tableMetadata = extractTableMetadata(schemaText);
 const rows = buildTables(data, tableMetadata.keys());
 
-const metadataTables: Record<string, TableMetadata> = {};
-const dataTables: Record<string, (string | number | null)[][]> = {};
-for (const [name, metadata] of tableMetadata) {
-  const tableRows = rows.get(name);
-  if (tableRows === undefined) throw new Error(`Unknown table in schema: ${name}`);
-  const columnNames = new Set(metadata.columns.map((column) => column.name));
-  dataTables[name] = tableRows.map((row) => {
-    for (const key of Object.keys(row)) {
-      if (!columnNames.has(key)) throw new Error(`Unknown column: ${name}.${key}`);
-    }
-    return metadata.columns.map((column) => {
-      const value = row[column.name];
-      if (value !== undefined) return value;
-      if (column.constraints.includes("NOT NULL") || column.constraints.includes("PRIMARY KEY")) {
-        throw new Error(`Missing column: ${name}.${column.name}`);
-      }
-      return null;
-    });
-  });
-  metadataTables[name] = metadata;
-}
+const metadataTables: Record<string, TableMetadata> = Object.fromEntries(tableMetadata);
+const dataTables: Record<string, (string | number | null)[][]> = Object.fromEntries(
+  tableMetadata.entries().map(([name, metadata]) => {
+    const tableRows = rows.get(name);
+    if (tableRows === undefined) throw new Error(`Unknown table in schema: ${name}`);
+    const columnNames = new Set(metadata.columns.values().map((column) => column.name));
+    return [
+      name,
+      tableRows.map((row) => {
+        const unknownKey = Object.keys(row)
+          .values()
+          .find((key) => !columnNames.has(key));
+        if (unknownKey !== undefined) throw new Error(`Unknown column: ${name}.${unknownKey}`);
+        return metadata.columns.map((column) => {
+          const value = row[column.name];
+          if (value !== undefined) return value;
+          if (
+            column.constraints.includes("NOT NULL") ||
+            column.constraints.includes("PRIMARY KEY")
+          ) {
+            throw new Error(`Missing column: ${name}.${column.name}`);
+          }
+          return null;
+        });
+      }),
+    ];
+  }),
+);
 
 await mkdir(generatedDir, { recursive: true });
 await Promise.all([

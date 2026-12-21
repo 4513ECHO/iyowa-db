@@ -93,9 +93,10 @@ export function currentLang(): Lang {
 }
 
 export function t(key: MessageKey, values: Record<string, string | number> = {}): string {
-  let text: string = messages[currentLang()][key];
-  for (const [name, value] of Object.entries(values)) {
-    text = text.replaceAll(`{${name}}`, String(value));
-  }
-  return text;
+  return Object.entries(values)
+    .values()
+    .reduce(
+      (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
+      messages[currentLang()][key],
+    );
 }
