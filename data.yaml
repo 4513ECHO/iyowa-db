@@ -1650,6 +1650,9 @@ album:
   - title: "FinGErtip Amusement"
     type: "compilation"
     released: 2023-11-19
+    streaming:
+      spotify: 6uFtmzMZ8KuE3G08U0fsIb
+      apple_music: "6841282409"
     track:
       1: "キャットファイト"
   - title: "まわるほしよにうかぶゆめ"
