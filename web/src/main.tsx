@@ -313,10 +313,30 @@ function typesView(): JSX.Element {
 
 /* ---- アプリ ---- */
 
-function el<T extends HTMLElement>(id: string): T {
+/* index.html の静的要素。id ごとに期待する要素型を固定する */
+const ELEMENTS = {
+  "lang-switcher": HTMLSelectElement,
+  stats: HTMLUListElement,
+  editor: HTMLTextAreaElement,
+  run: HTMLButtonElement,
+  download: HTMLButtonElement,
+  reset: HTMLButtonElement,
+  status: HTMLParagraphElement,
+  results: HTMLDivElement,
+  samples: HTMLDivElement,
+  tables: HTMLDivElement,
+  types: HTMLDivElement,
+  history: HTMLDivElement,
+  "history-clear": HTMLButtonElement,
+  toast: HTMLDivElement,
+} as const;
+
+type ElementId = keyof typeof ELEMENTS;
+
+function el<Id extends ElementId>(id: Id): InstanceType<(typeof ELEMENTS)[Id]> {
   const found = document.getElementById(id);
   if (!found) throw new Error(`#${id} not found`);
-  return found as T;
+  return found as InstanceType<(typeof ELEMENTS)[Id]>;
 }
 
 let lastResult: QueryResult | null = null;
@@ -324,7 +344,7 @@ let history: string[] = [];
 let toastTimer: number | undefined;
 
 function toast(message: string): void {
-  const node = el<HTMLDivElement>("toast");
+  const node = el("toast");
   node.textContent = message;
   node.hidden = false;
   window.clearTimeout(toastTimer);
@@ -343,7 +363,7 @@ async function copyText(text: string): Promise<void> {
 }
 
 function renderHistory(): void {
-  const container = el<HTMLDivElement>("history");
+  const container = el("history");
   if (history.length === 0) {
     container.replaceChildren(<p class="text-sm text-fg-muted">{t("historyEmpty")}</p>);
     return;
@@ -354,7 +374,7 @@ function renderHistory(): void {
         type="button"
         class="btn text-start font-mono text-sm"
         onClick={() => {
-          el<HTMLTextAreaElement>("editor").value = query;
+          el("editor").value = query;
         }}
       >
         {query.split("\n")[0] ?? ""}
@@ -364,12 +384,12 @@ function renderHistory(): void {
 }
 
 function run(query: string): void {
-  const status = el<HTMLParagraphElement>("status");
-  const container = el<HTMLDivElement>("results");
+  const status = el("status");
+  const container = el("results");
   try {
     const results = runQuery(query);
     lastResult = results.at(-1) ?? null;
-    el<HTMLButtonElement>("download").disabled = !lastResult;
+    el("download").disabled = !lastResult;
     container.replaceChildren(resultsView(results));
     if (results.length === 0) {
       status.textContent = t("noResults");
@@ -379,12 +399,11 @@ function run(query: string): void {
     }
     if (history[0] !== query) {
       history = [query, ...history].slice(0, 20);
-      el<HTMLDivElement>("types").replaceChildren(typesView());
       renderHistory();
     }
   } catch (error) {
     lastResult = null;
-    el<HTMLButtonElement>("download").disabled = true;
+    el("download").disabled = true;
     container.replaceChildren();
     status.replaceChildren(
       <span class="error">{error instanceof Error ? error.message : String(error)}</span>,
@@ -420,7 +439,7 @@ function renderStats(): void {
     ["statsAlbums", "album"],
     ["statsSingers", "singer"],
   ];
-  el<HTMLUListElement>("stats").replaceChildren(
+  el("stats").replaceChildren(
     ...stats.map(([label, table]) => (
       <li>
         {t(label)} <strong>{data[table]?.length ?? 0}</strong>
@@ -430,13 +449,13 @@ function renderStats(): void {
 }
 
 function renderSamples(): void {
-  el<HTMLDivElement>("samples").replaceChildren(
+  el("samples").replaceChildren(
     ...SAMPLES.map((sample) => (
       <button
         type="button"
         class="btn text-start"
         onClick={() => {
-          el<HTMLTextAreaElement>("editor").value = sample.sql;
+          el("editor").value = sample.sql;
           run(sample.sql);
         }}
       >
@@ -447,11 +466,11 @@ function renderSamples(): void {
 }
 
 async function main(): Promise<void> {
-  const editor = el<HTMLTextAreaElement>("editor");
+  const editor = el("editor");
   editor.value = SAMPLES[0]?.sql ?? "";
   renderStats();
   renderSamples();
-  el<HTMLDivElement>("tables").replaceChildren(
+  el("tables").replaceChildren(
     tablesView(
       (text) => void copyText(text),
       (table) => {
@@ -462,40 +481,41 @@ async function main(): Promise<void> {
       },
     ),
   );
+  el("types").replaceChildren(typesView());
   renderHistory();
 
-  const langSwitcher = el<HTMLSelectElement>("lang-switcher");
+  const langSwitcher = el("lang-switcher");
   langSwitcher.addEventListener("change", () => {
     const lang = langSwitcher.value;
     document.cookie = `language=${lang}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax; Secure`;
     if (lang !== currentLang()) location.href = `../${lang}/`;
   });
 
-  el<HTMLButtonElement>("run").addEventListener("click", () => run(editor.value));
+  el("run").addEventListener("click", () => run(editor.value));
   editor.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault();
       run(editor.value);
     }
   });
-  el<HTMLButtonElement>("download").addEventListener("click", downloadCsv);
-  el<HTMLButtonElement>("reset").addEventListener("click", () => {
+  el("download").addEventListener("click", downloadCsv);
+  el("reset").addEventListener("click", () => {
     buildDb();
     toast(t("dbReset"));
     run(editor.value);
   });
-  el<HTMLButtonElement>("history-clear").addEventListener("click", () => {
+  el("history-clear").addEventListener("click", () => {
     history = [];
     renderHistory();
   });
 
-  el<HTMLParagraphElement>("status").textContent = t("loading");
+  el("status").textContent = t("loading");
   await initDb();
   run(editor.value);
 }
 
 void main().catch((error: unknown) => {
-  el<HTMLParagraphElement>("status").replaceChildren(
+  el("status").replaceChildren(
     <span class="error">
       {t("initFailed", { message: error instanceof Error ? error.message : String(error) })}
     </span>,
