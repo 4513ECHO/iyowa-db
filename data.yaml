@@ -1274,6 +1274,9 @@ album:
     type: "full"
     is_guest: true
     released: 2021-02-01
+    streaming:
+      spotify: 4Hj51MfKZ3TejRxNtHWltS
+      apple_music: "1549477667"
     track:
       10: "モノクロになる前に"
   - title: "たぶん終わり"
@@ -1309,6 +1312,9 @@ album:
     released: 2021-07-21
     link:
       youtube: AHK_JW2l_cY
+    streaming:
+      spotify: 1XBNJ4XudzAs9NILcE500K
+      apple_music: "1573725159"
     track:
       3: "パインドロップ"
   - title: "きゅうくらりん"
@@ -1332,6 +1338,9 @@ album:
   - title: "EXIT TUNES PRESENTS Vocalodelight feat. 初音ミク"
     type: "compilation"
     released: 2021-12-15
+    streaming:
+      spotify: 36a5aim26DqxNOMh9g8GwJ
+      apple_music: "1597711836"
     track:
       7: "IMAWANOKIWA"
       20: "ヴィラン (いよわ アレンジ)"
@@ -1363,6 +1372,9 @@ album:
     type: "full"
     is_guest: true
     released: 2021-12-22
+    streaming:
+      spotify: 6Bou3BnkK1s5I9CR1YZ6kJ
+      apple_music: "1688513297"
     track:
       3: "私論理 (いよわ Remix)"
   - title: "KDHRemix"
@@ -1371,6 +1383,9 @@ album:
     released: 2022-01-26
     link:
       youtube: n12nH6c3_GA
+    streaming:
+      spotify: 4sC38kMulQdvKywiBcdGPQ
+      apple_music: "1604333248"
     track:
       2: "GROOVY MUSIC TAPE [いよわ Remix]"
   - title: "a look front"
@@ -1406,6 +1421,9 @@ album:
     released: 2022-09-28
     link:
       youtube: VE0HDT6cVzQ
+    streaming:
+      spotify: 1sJvXdzjZ7FYbftQyPDZBc
+      apple_music: "1643459416"
     track:
       10: "スーパーレア"
   - title: "AKUMA！"
@@ -1434,6 +1452,7 @@ album:
     released: 2022-11-12
     link:
       youtube: Ngmcj6tCL-g
+      niconico: sm41332442
       booth: "4310279"
     track:
       2: "僕だけが三月に取り残されている (いよわ Remix)"
@@ -1453,6 +1472,9 @@ album:
     type: "single"
     is_guest: true
     released: 2022-11-18
+    streaming:
+      spotify: 3pLVT7gr33zjWEDe39Un1x
+      apple_music: "1651574972"
     track:
       1: "スペシャろうぜ"
   - title: "はっぴーらいふ"
@@ -1467,6 +1489,9 @@ album:
     type: "single"
     is_guest: true
     released: 2022-12-16
+    streaming:
+      spotify: 11sf0fWvBzX8EafC5z5w2t
+      apple_music: "1657316186"
     track:
       1: "マイワンダー"
   - title: "透き通るは心の窓か"
@@ -1477,6 +1502,9 @@ album:
   - title: "SOUND OF BES2"
     type: "full"
     released: 2022-12-21
+    streaming:
+      spotify: 3FVYyFlVnpGtnR1epp2eQm
+      apple_music: "1893233549"
     track:
       2: "メロン・ソーダ・フロート"
   - title: "異星にいこうね"
@@ -1506,24 +1534,42 @@ album:
     link:
       youtube: atPzW57SOvI
       niconico: so41668108
+    streaming:
+      spotify: 2SdNhJre8r9i35w34hOxje
+      apple_music: "1689519077"
     track:
       5: "真夜中はつ雪散歩"
   - title: "MAI CREATE"
     type: "full"
     is_guest: true
     released: 2023-01-25
+    streaming:
+      spotify: 2b5hDDRJUM45aP3UYm2njw
+      apple_music: "1838904936"
     track:
       4: "ドロップレット meets いよわ"
   - title: "fruitful spring"
     type: "full"
     is_guest: true
     released: 2023-01-25
+    streaming:
+      spotify: 4pXEaekMG4wN2fVw5Sr3l2
+      apple_music: "1664002153"
     track:
       4: "わだちの花"
   - title: "名取さなミュージックコレクション Vol.3"
     type: "ep"
     is_guest: true
     released: 2023-03-07
+    track:
+      1: "パラレルサーチライト"
+  - title: "パラレルサーチライト"
+    type: "single"
+    is_guest: true
+    released: 2023-03-08
+    streaming:
+      spotify: 2DbcQcJntSVKE46P6tbYQ9
+      apple_music: "1672917841"
     track:
       1: "パラレルサーチライト"
   - title: "つづみぐさ"
@@ -1550,17 +1596,26 @@ album:
   - title: "音楽的同位体 星界 1st COMPILATION ALBUM メタファー"
     type: "compilation"
     released: 2023-04-29
+    streaming:
+      spotify: 4Kmwm6vDGnYyBQtX2Dc7Pg
+      apple_music: "1682230715"
     track:
       14: "異星にいこうね"
   - title: "白と花束"
     type: "full"
     is_guest: true
     released: 2023-05-24
+    streaming:
+      spotify: 5jNpycS134WkgP8sOm2ydQ
+      apple_music: "1684675050"
     track:
       3: "残滓"
   - title: "音楽的同位体 裏命 1st COMPILATION ALBUM パラノーマル"
     type: "compilation"
     released: 2023-06-07
+    streaming:
+      spotify: 2XLBmwzjSbr5XveyUflzuY
+      apple_music: "1687250360"
     track:
       26: "地球の裏"
   - title: "完全変態"
@@ -1569,18 +1624,27 @@ album:
     link:
       youtube: pO98MbSwy4E
       niconico: sm42501384
+    streaming:
+      spotify: 2HwKX97I7TGjKw8dpq2N52
+      apple_music: "1697258446"
     track:
       5: "アラクネ"
   - title: "ゴールデンレイ -解体新章-"
     type: "ep"
     is_guest: true
     released: 2023-08-23
+    streaming:
+      spotify: 6musuZd8OIGUihyHhfbO2D
+      apple_music: "1701375324"
     track:
       4: "マイワンダー"
   - title: "ハイヒール"
     type: "single"
     is_guest: true
     released: 2023-09-20
+    streaming:
+      spotify: 3enycFNjqMDjNRXgL9D6td
+      apple_music: "1706064995"
     track:
       1: "ハイヒール"
   - title: "Launchvox"
@@ -1596,6 +1660,9 @@ album:
   - title: "FinGErtip Amusement"
     type: "compilation"
     released: 2023-11-19
+    streaming:
+      spotify: 6uFtmzMZ8KuE3G08U0fsIb
+      apple_music: "6841282409"
     track:
       1: "キャットファイト"
   - title: "まわるほしよにうかぶゆめ"
@@ -1692,12 +1759,18 @@ album:
     type: "full"
     is_guest: true
     released: 2024-07-17
+    streaming:
+      spotify: 2Z7eLEysCGjiylp4Osf4UK
+      apple_music: "1754098653"
     track:
       9: "ハイヒール"
   - title: "ファイアঌフライ"
     type: "single"
     is_guest: true
     released: 2024-08-21
+    streaming:
+      spotify: 2B3JFBQVHjULXLQgFRSVPP
+      apple_music: "1761945982"
     track:
       1: "ファイアঌフライ"
   - title: "fiction"
@@ -1706,6 +1779,9 @@ album:
     released: 2024-09-11
     link:
       youtube: AivBguiqM8M
+    streaming:
+      spotify: 3dm6hm5fIlA9UW4pdcyPTc
+      apple_music: "1764239813"
     track:
       9: "勝手に生きましょ"
   - title: "刹那の正体"
@@ -1729,6 +1805,9 @@ album:
     released: 2024-11-06
     link:
       youtube: p6C2b-ULRGU
+    streaming:
+      spotify: 6n0VT89bwiIwU5au9leD0m
+      apple_music: "1775612294"
     track:
       9: "ファイアঌフライ"
   - title: "ポケモン feat. 初音ミク Project VOLTAGE 18 Types/Songs Collection"
@@ -1749,6 +1828,9 @@ album:
     released: 2024-11-23
     link:
       booth: "6156262"
+    streaming:
+      spotify: 7Jt31Gr3Dqyr8BNRo4GjJk
+      apple_music: "1801924374"
     track:
       5: "M・O・E"
   - title: "Re: FinGErtip Amusement"
@@ -1806,6 +1888,9 @@ album:
     released: 2025-02-19
     link:
       youtube: MfK5GDg25kQ
+    streaming:
+      spotify: 0JsnzAjo3dFA74zCszBLx9
+      apple_music: "1791041440"
     track:
       6: "寝言は寝て言え"
   - title: "知声の輪っか４"
@@ -1876,6 +1961,9 @@ album:
     link:
       youtube: g3oxZ_8n4-k
       booth: "7650684"
+    streaming:
+      spotify: 1QPXz7wVLOqTCLqBzYm4Yp
+      apple_music: "1867125610"
     track:
       4: "あぽかりぷすくりえいしょん"
   - title: "Re: ADdictive Game Center"
@@ -1886,12 +1974,18 @@ album:
   - title: "ふかしぎプラリネージュ feat. 初音ミク"
     type: "compilation"
     released: 2026-01-21
+    streaming:
+      spotify: 2sGTdqvBLPCSCD0ph2Dj6E
+      apple_music: "1867063767"
     track:
       1: "SHIAWASE FOR YOU!"
   - title: "みちなるひろがる"
     type: "single"
     is_guest: true
     released: 2026-01-28
+    streaming:
+      spotify: 5a9kk4f1hkLbabTVP0Zhy2
+      apple_music: "1871112467"
     track:
       1: "みちなるひろがる"
   - title: "全部俺 PART III"
@@ -1911,6 +2005,9 @@ album:
     released: 2026-07-22
     link:
       youtube: d4TzLZZaeac
+    streaming:
+      spotify: 2mIgK0bEF285gTSo7Dnhaf
+      apple_music: "6780835589"
     track:
       2: "ウソなんてひとつも"
   - title: "鬼ごっこ"
