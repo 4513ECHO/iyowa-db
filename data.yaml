@@ -1173,7 +1173,7 @@ album:
       1: "夢遊絶頂感"
       2: "アザレアに告ぐ (arrange by いよわ)"
       3: "小夜シークレット (arrange by いよわ)"
-  - title: "御免楚歌"
+  - title: "放蕩コンピvol.2「御免楚歌」"
     type: "compilation"
     released: 2019-10-27
     track:
@@ -1227,7 +1227,7 @@ album:
       linkcore: gY8N0cGY
     track:
       1: "くろうばあないと"
-  - title: "Pianism"
+  - title: "ピアノコンピ Pianism"
     type: "compilation"
     released: 2020-06-14
     track:
@@ -1237,7 +1237,7 @@ album:
     released: 2020-06-14
     track:
       2: "オンリーエンド"
-  - title: "SCRUM vol. 1"
+  - title: "SCRUM vol.1"
     type: "compilation"
     released: 2020-06-14
     track:
@@ -1286,7 +1286,7 @@ album:
       linkcore: 9Mh4tDVA
     track:
       1: "たぶん終わり"
-  - title: "密月"
+  - title: "放蕩コンピvol.3「密月」"
     type: "compilation"
     released: 2021-05-17
     track:
@@ -1403,7 +1403,7 @@ album:
       linkcore: Y4b0nrG4
     track:
       1: "パジャミィ"
-  - title: "#596ab8"
+  - title: "#596ab8 vol.1"
     type: "compilation"
     released: 2022-07-03
     streaming:
@@ -1440,7 +1440,7 @@ album:
       linkcore: ey8HYs54
     track:
       1: "ぷらいまり"
-  - title: "熱異常"
+  - title: "熱異常 (feat. 足立レイ)"
     type: "single"
     released: 2022-10-22
     streaming:
@@ -1507,7 +1507,7 @@ album:
       apple_music: "1893233549"
     track:
       2: "メロン・ソーダ・フロート"
-  - title: "異星にいこうね"
+  - title: "異星にいこうね (feat. 星界)"
     type: "single"
     released: 2023-01-13
     streaming:
@@ -1521,7 +1521,7 @@ album:
       linkcore: SxM30zMg
     track:
       1: "頬が乾くまで"
-  - title: "地球の裏"
+  - title: "地球の裏 (feat. 裏命)"
     type: "single"
     released: 2023-01-13
     streaming:
@@ -1593,7 +1593,7 @@ album:
       linkcore: zrSUD9af
     track:
       1: "一千光年"
-  - title: "音楽的同位体 星界 1st COMPILATION ALBUM メタファー"
+  - title: "音楽的同位体 星界 1st COMPILATION ALBUM メタファー vol.2 異彩のメタファー"
     type: "compilation"
     released: 2023-04-29
     streaming:
@@ -1610,7 +1610,7 @@ album:
       apple_music: "1684675050"
     track:
       3: "残滓"
-  - title: "音楽的同位体 裏命 1st COMPILATION ALBUM パラノーマル"
+  - title: "音楽的同位体 裏命 1st COMPILATION ALBUM パラノーマル vol.2 玉響のパラノーマル"
     type: "compilation"
     released: 2023-06-07
     streaming:
@@ -1618,7 +1618,7 @@ album:
       apple_music: "1687250360"
     track:
       26: "地球の裏"
-  - title: "完全変態"
+  - title: "放蕩コンピvol.4「完全変態」"
     type: "compilation"
     released: 2023-07-21
     link:
