@@ -57,11 +57,19 @@ export function buildTables(data: Data, tableNames: IteratorObject<string>): Map
 
   const songIdMap = new Map<string, number>();
   const songs = data.song.toSorted((a, b) => compareAsc(a.released, b.released));
+  // work の指定先がまだ処理していない曲の曲名の場合がある
+  // （ピース (TV size) がピースより先に出たように、別バージョンが先行する）
+  const songTitles = new Set(songs.map((song) => song.title.replace(/\[\w+\]$/, "").trim()));
   for (const song of songs) {
     const title = song.title.replace(/\[\w+\]$/, "").trim();
     const workTitle = song.work ?? title;
     let workId = workIdMap.get(workTitle);
     if (workId === undefined) {
+      // work を指定した曲は既存の work か他の曲を指すので、どちらにも
+      // 見つからなければ打ち間違いの可能性が高い
+      if (song.work !== undefined && !songTitles.has(song.work)) {
+        throw new Error(`Work not found: ${song.work} (song: ${song.title})`);
+      }
       workId = insertWork(workTitle, []);
       table("work_creator").push({ work_id: workId, person_id: iyowaId });
     }
