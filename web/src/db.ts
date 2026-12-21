@@ -1,7 +1,7 @@
 import initSqlJs, { type Database } from "sql.js";
 import wasmUrl from "sql.js/dist/sql-wasm.wasm?url";
-import generatedMetadata from "./generated/table_metadata.json" with { type: "json" };
-import dbUrl from "./generated/data.sqlite.gz?url";
+import generatedMetadata from "iyowa-db-db/table_metadata.json" with { type: "json" };
+import dbUrl from "iyowa-db-db/data.sqlite.gz?url";
 import { asAnchor } from "./as-anchor.ts";
 
 export interface ColumnMetadata {

@@ -83,25 +83,18 @@ export default defineConfig({
   },
   run: {
     tasks: {
-      generate: {
-        command:
-          "node ../db/prepare.ts --sqlite src/generated/data.sqlite --sqlite-gz src/generated/data.sqlite.gz --metadata src/generated/table_metadata.json",
-        // ../data.yaml is outside the package, so task caching would not
-        // notice data changes.
-        cache: false,
-      },
       dev: {
         command: "vp dev",
-        dependsOn: ["generate"],
+        dependsOn: ["iyowa-db-db#build"],
         cache: false,
       },
       build: {
         command: "vp build",
-        dependsOn: ["generate"],
+        dependsOn: ["iyowa-db-db#build"],
       },
       check: {
         command: ["vp check", "tsc"],
-        dependsOn: ["generate"],
+        dependsOn: ["iyowa-db-db#build"],
       },
     },
   },

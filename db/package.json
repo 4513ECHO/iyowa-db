@@ -2,6 +2,11 @@
   "name": "iyowa-db-db",
   "private": true,
   "type": "module",
+  "exports": {
+    "./data.sqlite": "./dist/data.sqlite",
+    "./data.sqlite.gz": "./dist/data.sqlite.gz",
+    "./table_metadata.json": "./dist/table_metadata.json"
+  },
   "dependencies": {
     "@duckdb/node-api": "2.0.0-r.1",
     "ts-array-length": "^0.1.3",
