@@ -17,7 +17,7 @@ app.use(
 app.get("/", (c) => {
   c.header("Vary", "Accept-Language");
   c.header("Cache-Control", "no-store");
-  return c.redirect(`/${c.get("language")}/`, 302);
+  return c.redirect(`/${c.get("language")}`, 302);
 });
 
 export default app;

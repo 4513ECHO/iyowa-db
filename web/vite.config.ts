@@ -5,9 +5,9 @@ import { defineConfig, type Plugin } from "vite-plus";
 import { LANGS, messages, type Lang } from "./src/i18n.ts";
 
 /* index.html is a single template with {{key}} placeholders. The build
-   emits ja/index.html and en/index.html from it; the dev server renders
-   the language named by the URL path (/en/ for English, Japanese
-   otherwise, including /). */
+   emits ja.html and en.html from it, which Workers Assets serves at
+   /ja and /en; the dev server renders the language named by the URL
+   path (/en for English, Japanese otherwise, including /). */
 function renderHtml(template: string, lang: Lang): string {
   const displayNames = new Intl.DisplayNames([lang], { type: "language" });
   const langOptions = LANGS.map(
@@ -31,14 +31,14 @@ function i18nHtml(): Plugin {
     enforce: "post",
     /* In dev there are no ja/en files on disk (they are generated at
        build time), and the Cloudflare plugin routes asset requests by
-       the assets config, so serve the template for /ja/ and /en/
+       the assets config, so serve the template for /ja and /en
        ourselves, ahead of that routing. */
     configureServer: {
       order: "pre",
       handler(server) {
         server.middlewares.use((req, res, next) => {
           const url = req.url ?? "";
-          if (!/^\/(?:ja|en)\/(?:index\.html)?(?:\?|$)/.test(url)) {
+          if (!/^\/(?:ja|en)(?:\.html|\/)?(?:\?|$)/.test(url)) {
             next();
             return;
           }
@@ -52,7 +52,7 @@ function i18nHtml(): Plugin {
     },
     transformIndexHtml(html, ctx) {
       if (!ctx.server) return html;
-      const lang: Lang = /^\/en(?:\/|$|\?)/.test(ctx.originalUrl ?? "") ? "en" : "ja";
+      const lang: Lang = /^\/en(?:\.html|\/|\?|$)/.test(ctx.originalUrl ?? "") ? "en" : "ja";
       return renderHtml(html, lang);
     },
     generateBundle(_options, bundle) {
@@ -65,7 +65,7 @@ function i18nHtml(): Plugin {
       for (const lang of LANGS) {
         this.emitFile({
           type: "asset",
-          fileName: `${lang}/index.html`,
+          fileName: `${lang}.html`,
           source: renderHtml(template, lang),
         });
       }
