@@ -10,6 +10,33 @@ function toSqliteValue(value: Value): string | number | null {
   return value;
 }
 
+interface SqliteTransaction extends Disposable {
+  commit(): void;
+}
+
+/**
+ * トランザクションを開始する。`using` で受け、成功したら `commit()` を呼ぶ。
+ * 呼ばずにスコープを抜けると、破棄時にロールバックする。
+ */
+function beginTransaction(db: DatabaseSync): SqliteTransaction {
+  db.exec("BEGIN TRANSACTION;");
+  let committed = false;
+  return {
+    commit() {
+      db.exec("COMMIT;");
+      committed = true;
+    },
+    [Symbol.dispose]() {
+      if (committed) return;
+      try {
+        db.exec("ROLLBACK;");
+      } catch {
+        // ロールバック自体の失敗で、元の例外を隠さない
+      }
+    },
+  };
+}
+
 /**
  * 組み立て済みの行データを node:sqlite でメモリ上に書き出し、そのバイト列を返す。
  * 制約違反（CHECK / UNIQUE / FOREIGN KEY 等）はここで例外になる。
@@ -17,20 +44,13 @@ function toSqliteValue(value: Value): string | number | null {
 export function buildSqlite(prepared: PreparedTables): Uint8Array {
   using db = new DatabaseSync(":memory:");
   db.exec(toSqliteDdl(prepared.schemaText));
-  db.exec("BEGIN TRANSACTION;");
-  try {
+  {
+    using transaction = beginTransaction(db);
     for (const { sql, rows } of insertStatements(prepared)) {
       const statement = db.prepare(sql);
       for (const row of rows) statement.run(...row.map(toSqliteValue));
     }
-    db.exec("COMMIT;");
-  } catch (error) {
-    try {
-      db.exec("ROLLBACK;");
-    } catch {
-      // ロールバック自体の失敗で、元の例外を隠さない
-    }
-    throw error;
+    transaction.commit();
   }
   return db.serialize();
 }
