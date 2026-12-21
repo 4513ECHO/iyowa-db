@@ -2,7 +2,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite-plus";
 import { buildSqliteArtifacts, prepareTables } from "./generate.ts";
-import { buildDuckdb } from "./output_duckdb.ts";
+import { buildDuckdb } from "./duckdb.ts";
 
 const entryId = "virtual:iyowa-db-build-entry";
 const resolvedEntryId = `\0${entryId}`;
@@ -48,6 +48,9 @@ export function iyowaDbBuild(): Plugin {
       const prepared = await prepareTables(dataPath, schemaPath);
       const { sqlite, sqliteGz, tableMetadata } = buildSqliteArtifacts(prepared);
       const duckdb = await buildDuckdb(prepared);
+      console.log(`Inserted ${prepared.tables.get("singer")?.length ?? 0} singers`);
+      console.log(`Inserted ${prepared.tables.get("song")?.length ?? 0} songs`);
+      console.log(`Inserted ${prepared.tables.get("album")?.length ?? 0} albums`);
       this.emitFile({ type: "asset", fileName: "data.sqlite", source: sqlite });
       this.emitFile({ type: "asset", fileName: "data.sqlite.gz", source: sqliteGz });
       this.emitFile({

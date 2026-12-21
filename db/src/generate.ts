@@ -2,13 +2,8 @@ import { readFile } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import { buildTables, type Value } from "./build_tables.ts";
 import { loadData } from "./data.ts";
-import { buildSqlite } from "./output_sqlite.ts";
-import {
-  extractEnumTypes,
-  extractTableMetadata,
-  toSqliteDdl,
-  type TableMetadata,
-} from "./schema.ts";
+import { buildSqlite } from "./sqlite.ts";
+import { extractEnumTypes, extractTableMetadata, type TableMetadata } from "./schema.ts";
 import { projectRows } from "./validate.ts";
 
 export interface GeneratedTableMetadata {
@@ -25,7 +20,7 @@ export interface GeneratedDb {
 
 /**
  * 行データの生成結果。schema.sql を解釈した結果と、列順へ射影して検証した行データを持つ。
- * DuckDB / SQLite / メタデータの各アダプタはこれを受け取る。
+ * DuckDB と SQLite の生成はこれを受け取る。
  */
 export interface PreparedTables {
   schemaText: string;
@@ -54,11 +49,7 @@ export async function prepareTables(dataPath: string, schemaPath: string): Promi
 
 /** 組み立て済みの行データから SQLite（無圧縮と gzip）とテーブルメタデータを作る。 */
 export function buildSqliteArtifacts(prepared: PreparedTables): GeneratedDb {
-  const sqlite = buildSqlite({
-    ddl: toSqliteDdl(prepared.schemaText),
-    tableMetadata: prepared.tableMetadata,
-    tables: prepared.tables,
-  });
+  const sqlite = buildSqlite(prepared);
   return {
     sqlite,
     sqliteGz: gzipSync(sqlite, { level: 9 }),
