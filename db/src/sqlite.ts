@@ -4,6 +4,11 @@ import type { PreparedTables } from "./generate.ts";
 import { insertStatements } from "./insert.ts";
 import { toSqliteDdl } from "./schema.ts";
 
+// StatementSync は Node v26.8.0 から Symbol.dispose を持つが、@types/node の型が追いついていないため、ここで補う
+declare module "node:sqlite" {
+  interface StatementSync extends Disposable {}
+}
+
 function toSqliteValue(value: Value): string | number | null {
   if (typeof value === "boolean") return value ? 1 : 0;
   if (value instanceof Temporal.PlainDate) return value.toString();
@@ -47,7 +52,7 @@ export function buildSqlite(prepared: PreparedTables): Uint8Array {
   {
     using transaction = beginTransaction(db);
     for (const { sql, rows } of insertStatements(prepared)) {
-      const statement = db.prepare(sql);
+      using statement = db.prepare(sql);
       for (const row of rows) statement.run(...row.map(toSqliteValue));
     }
     transaction.commit();

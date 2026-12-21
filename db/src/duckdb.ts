@@ -52,23 +52,22 @@ export async function buildDuckdb(prepared: PreparedTables): Promise<Uint8Array>
   const duckdbPath = join(dir.path, "iyowa.duckdb");
   {
     using stack = new DisposableStack();
-    const instance = stack.adopt(await DuckDBInstance.create(duckdbPath), (instance) =>
-      instance.closeSync(),
-    );
-    const connection = stack.adopt(await instance.connect(), (connection) =>
-      connection.closeSync(),
-    );
+    const instance = await DuckDBInstance.create(duckdbPath);
+    stack.defer(() => instance.closeSync());
+    const connection = await instance.connect();
+    stack.defer(() => connection.closeSync());
 
     await connection.run(prepared.schemaText);
     await using transaction = await beginTransaction(connection);
     for (const { sql, rows } of insertStatements(prepared)) {
-      using statementStack = new DisposableStack();
-      const statement = statementStack.adopt(await connection.prepare(`${sql};`), (statement) =>
-        statement.destroySync(),
-      );
-      for (const row of rows) {
-        statement.bind(row.map(toDuckdbValue));
-        await statement.run();
+      const statement = await connection.prepare(`${sql};`);
+      try {
+        for (const row of rows) {
+          statement.bind(row.map(toDuckdbValue));
+          await statement.run();
+        }
+      } finally {
+        statement.destroySync();
       }
     }
     await transaction.commit();
