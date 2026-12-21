@@ -3,7 +3,7 @@ export type Lang = "ja" | "en";
 export const LANGS: Lang[] = ["ja", "en"];
 
 const ja = {
-  description: "いよわの曲・アルバム・歌手のデータベースをブラウザでSQL検索できます。",
+  description: "いよわの曲・アルバム・歌手のデータベースをブラウザでSQLを使って検索できます。",
   intro: "いよわの曲・アルバム・歌手のデータをSQLで検索できます。",
   loading: "読み込み中…",
   switchLabel: "言語",
@@ -14,13 +14,14 @@ const ja = {
   shortcut: "Ctrl / Cmd + Enter で実行",
   samplesHeading: "サンプルクエリ",
   tablesHeading: "テーブル",
-  tablesHint: "行をタップでカラム表示、テーブル名・カラム名をタップでコピーできます。",
+  tablesHint:
+    "行をタップするとカラムを表示します。テーブル名やカラム名をタップするとコピーできます。",
   typesHeading: "型",
   historyHeading: "履歴",
   clear: "クリア",
   footerBefore:
-    "エンジンは sql.js（SQLite）です。DuckDB とは方言が異なります（ENUM は CHECK 制約、DATE は文字列、BOOLEAN は 1 / 0）。",
-  footerAfter: "はhrefと表示テキストのJSONを返し、結果ではリンクとして表示されます。",
+    "エンジンは sql.js（SQLite）です。DuckDB とは SQL の方言が異なり、ENUM は CHECK 制約に、DATE は文字列に、BOOLEAN は 1 / 0 になります。",
+  footerAfter: "は href と表示テキストの JSON を返し、結果ではリンクとして表示されます。",
   sampleAllSongs: "全曲一覧",
   sampleRemixes: "リミックス一覧",
   sampleOriginals: "オリジナル曲一覧",
@@ -34,8 +35,8 @@ const ja = {
   rowCount: "{count} 行",
   copied: "{text} をコピーしました",
   copyFailed: "コピーできませんでした",
-  historyEmpty: "まだありません。",
-  noResults: "結果はありません（0行）。",
+  historyEmpty: "履歴はまだありません。",
+  noResults: "結果はありません（0 行）。",
   statsSongs: "曲",
   statsAlbums: "アルバム",
   statsSingers: "歌手",
