@@ -1154,15 +1154,6 @@ album:
       linkcore: hecPC215
     track:
       21: "caffeine"
-  - title: "夢遊絶頂感"
-    type: "ep"
-    released: 2019-06-24
-    link:
-      booth: "1426874"
-    track:
-      1: "夢遊絶頂感"
-      2: "アザレアに告ぐ (arrange by いよわ)"
-      3: "小夜シークレット (arrange by いよわ)"
   - title: "ひとつみつけたつみのあじ"
     type: "compilation"
     released: 2019-06-23
@@ -1173,6 +1164,15 @@ album:
       1: "夢遊絶頂感"
       4: "アザレアに告ぐ (arrange by いよわ)"
       6: "小夜シークレット (arrange by いよわ)"
+  - title: "夢遊絶頂感"
+    type: "ep"
+    released: 2019-06-24
+    link:
+      booth: "1426874"
+    track:
+      1: "夢遊絶頂感"
+      2: "アザレアに告ぐ (arrange by いよわ)"
+      3: "小夜シークレット (arrange by いよわ)"
   - title: "御免楚歌"
     type: "compilation"
     released: 2019-10-27
@@ -1213,6 +1213,20 @@ album:
     released: 2020-04-05
     track:
       3: "ノアノア"
+  - title: "ポプリさん"
+    type: "single"
+    released: 2020-06-08
+    streaming:
+      linkcore: YM2pr80B
+    track:
+      1: "ポプリさん"
+  - title: "くろうばあないと"
+    type: "single"
+    released: 2020-06-09
+    streaming:
+      linkcore: gY8N0cGY
+    track:
+      1: "くろうばあないと"
   - title: "Pianism"
     type: "compilation"
     released: 2020-06-14
@@ -1228,6 +1242,20 @@ album:
     released: 2020-06-14
     track:
       8: "エトワール"
+  - title: "黄金数"
+    type: "single"
+    released: 2020-07-22
+    streaming:
+      linkcore: 6XmPRzFb
+    track:
+      1: "黄金数"
+  - title: "さよならジャックポット"
+    type: "single"
+    released: 2020-09-23
+    streaming:
+      linkcore: y2UQRhFQ
+    track:
+      1: "さよならジャックポット"
   - title: "Rainbow"
     type: "compilation"
     released: 2020-09-28
@@ -1235,12 +1263,39 @@ album:
       linkcore: q4UgZBUd
     track:
       7: "ピアノフィッシュ"
+  - title: "1000年生きてる"
+    type: "single"
+    released: 2020-12-16
+    streaming:
+      linkcore: sZVprF4U
+    track:
+      1: "1000年生きてる"
+  - title: "首都雑踏"
+    type: "full"
+    is_guest: true
+    released: 2021-02-01
+    track:
+      10: "モノクロになる前に"
+  - title: "たぶん終わり"
+    type: "single"
+    released: 2021-04-01
+    streaming:
+      linkcore: 9Mh4tDVA
+    track:
+      1: "たぶん終わり"
   - title: "密月"
     type: "compilation"
     released: 2021-05-17
     track:
       4: "キャラバン"
       9: "ヘブンズバグ"
+  - title: "あだぽしゃ"
+    type: "single"
+    released: 2021-06-25
+    streaming:
+      linkcore: EDxPBU4M
+    track:
+      1: "あだぽしゃ"
   - title: "二面性 / 濁"
     type: "compilation"
     released: 2021-07-03
@@ -1248,6 +1303,21 @@ album:
       linkcore: B7vs2ss7
     track:
       5: "オクタゴン"
+  - title: "101 / 夜光"
+    type: "single"
+    is_guest: true
+    released: 2021-07-21
+    link:
+      youtube: AHK_JW2l_cY
+    track:
+      3: "パインドロップ"
+  - title: "きゅうくらりん"
+    type: "single"
+    released: 2021-09-05
+    streaming:
+      linkcore: 1CnuFfrb
+    track:
+      1: "きゅうくらりん"
   - title: "DTMサーのコンピ"
     type: "compilation"
     released: 2021-11-20
@@ -1259,6 +1329,12 @@ album:
       8: "アルベロの思惑 (いよわ Arrange)"
       12: "ガタ (いよわ Arrange)"
       16: "星に願いを (いよわ Arrange)"
+  - title: "EXIT TUNES PRESENTS Vocalodelight feat. 初音ミク"
+    type: "compilation"
+    released: 2021-12-15
+    track:
+      7: "IMAWANOKIWA"
+      20: "ヴィラン (いよわ アレンジ)"
   - title: "わたしのヘリテージ"
     type: "full"
     released: 2021-12-22
@@ -1289,12 +1365,6 @@ album:
     released: 2021-12-22
     track:
       3: "私論理 (いよわ Remix)"
-  - title: "EXIT TUNES PRESENTS Vocalodelight feat. 初音ミク"
-    type: "compilation"
-    released: 2021-12-15
-    track:
-      7: "IMAWANOKIWA"
-      20: "ヴィラン (いよわ アレンジ)"
   - title: "KDHRemix"
     type: "full"
     is_guest: true
@@ -1303,6 +1373,21 @@ album:
       youtube: n12nH6c3_GA
     track:
       2: "GROOVY MUSIC TAPE [いよわ Remix]"
+  - title: "a look front"
+    type: "full"
+    is_guest: true
+    released: 2022-02-17
+    streaming:
+      linkcore: XDf7BanV
+    track:
+      7: "オレンジスケール"
+  - title: "パジャミィ"
+    type: "single"
+    released: 2022-04-14
+    streaming:
+      linkcore: Y4b0nrG4
+    track:
+      1: "パジャミィ"
   - title: "#596ab8"
     type: "compilation"
     released: 2022-07-03
@@ -1315,6 +1400,35 @@ album:
     released: 2022-09-28
     track:
       4: "ビッグブリッヂの死闘"
+  - title: "ラブホリック"
+    type: "full"
+    is_guest: true
+    released: 2022-09-28
+    link:
+      youtube: VE0HDT6cVzQ
+    track:
+      10: "スーパーレア"
+  - title: "AKUMA！"
+    type: "single"
+    released: 2022-10-22
+    streaming:
+      linkcore: dqCMhtTs
+    track:
+      1: "AKUMA！"
+  - title: "ぷらいまり"
+    type: "single"
+    released: 2022-10-22
+    streaming:
+      linkcore: ey8HYs54
+    track:
+      1: "ぷらいまり"
+  - title: "熱異常"
+    type: "single"
+    released: 2022-10-22
+    streaming:
+      linkcore: HsmXNfFg
+    track:
+      1: "熱異常"
   - title: "見限って青春"
     type: "compilation"
     released: 2022-11-12
@@ -1335,11 +1449,51 @@ album:
       linkcore: XQ5Eduvv
     track:
       22: "カポタスト (いよわ Remix)"
+  - title: "スペシャろうぜ"
+    type: "single"
+    is_guest: true
+    released: 2022-11-18
+    track:
+      1: "スペシャろうぜ"
+  - title: "はっぴーらいふ"
+    type: "single"
+    is_guest: true
+    released: 2022-11-30
+    streaming:
+      linkcore: NfssR7hG
+    track:
+      2: "ハローマイトリート"
   - title: "透き通るは心の窓か"
     type: "compilation"
     released: 2022-12-18
     track:
       1: "平熱"
+  - title: "SOUND OF BES2"
+    type: "compilation"
+    released: 2022-12-21
+    track:
+      2: "メロン・ソーダ・フロート"
+  - title: "異星にいこうね"
+    type: "single"
+    released: 2023-01-13
+    streaming:
+      linkcore: GXz0QntT
+    track:
+      1: "異星にいこうね"
+  - title: "頬が乾くまで"
+    type: "single"
+    released: 2023-01-13
+    streaming:
+      linkcore: SxM30zMg
+    track:
+      1: "頬が乾くまで"
+  - title: "地球の裏"
+    type: "single"
+    released: 2023-01-13
+    streaming:
+      linkcore: YpSxM9YR
+    track:
+      1: "地球の裏"
   - title: "幽天のファンタジア feat. 初音ミク"
     type: "compilation"
     released: 2023-01-25
@@ -1348,11 +1502,56 @@ album:
       niconico: so41668108
     track:
       5: "真夜中はつ雪散歩"
+  - title: "MAI CREATE"
+    type: "ep"
+    is_guest: true
+    released: 2023-01-25
+    track:
+      4: "ドロップレット meets いよわ"
+  - title: "fruitful spring"
+    type: "full"
+    is_guest: true
+    released: 2023-01-25
+    track:
+      4: "わだちの花"
+  - title: "名取さなミュージックコレクション Vol.3"
+    type: "ep"
+    is_guest: true
+    released: 2023-03-07
+    track:
+      1: "パラレルサーチライト"
+  - title: "つづみぐさ"
+    type: "single"
+    released: 2023-04-06
+    streaming:
+      linkcore: 3HDuXCcs
+    track:
+      1: "つづみぐさ"
+  - title: "大女優さん"
+    type: "single"
+    released: 2023-04-06
+    streaming:
+      linkcore: ZeDXGr55
+    track:
+      1: "大女優さん"
+  - title: "一千光年"
+    type: "single"
+    released: 2023-04-07
+    streaming:
+      linkcore: zrSUD9af
+    track:
+      1: "一千光年"
   - title: "音楽的同位体 星界 1st COMPILATION ALBUM メタファー"
     type: "compilation"
     released: 2023-04-29
     track:
       14: "異星にいこうね"
+  - title: "白と花束"
+    type: "full"
+    is_guest: true
+    released: 2023-05-24
+    track:
+      3: "残滓"
   - title: "音楽的同位体 裏命 1st COMPILATION ALBUM パラノーマル"
     type: "compilation"
     released: 2023-06-07
@@ -1366,6 +1565,22 @@ album:
       niconico: sm42501384
     track:
       5: "アラクネ"
+  - title: "ゴールデンレイ -解体新章-"
+    type: "ep"
+    is_guest: true
+    released: 2023-08-23
+    track:
+      4: "マイワンダー"
+  - title: "Launchvox"
+    type: "ep"
+    is_guest: true
+    released: 2023-09-27
+    link:
+      youtube: z7mtK2vg-kQ
+    streaming:
+      linkcore: NB178FdV
+    track:
+      6: "ほんの感想"
   - title: "FinGErtip Amusement"
     type: "compilation"
     released: 2023-11-19
@@ -1389,6 +1604,35 @@ album:
       booth: "5463935"
     track:
       5: "電脳学級会で会いましょう"
+  - title: "Guidebook"
+    type: "full"
+    is_guest: true
+    released: 2023-12-06
+    streaming:
+      linkcore: t3bSrETQ
+    track:
+      4: "Cloudsurf"
+  - title: "バベル"
+    type: "single"
+    released: 2024-02-25
+    streaming:
+      linkcore: pyHvX98V
+    track:
+      1: "バベル"
+  - title: "ももいろの鍵"
+    type: "single"
+    released: 2024-02-26
+    streaming:
+      linkcore: 1TeCyaDq
+    track:
+      1: "ももいろの鍵"
+  - title: "ゆめみるうろこ"
+    type: "single"
+    released: 2024-02-27
+    streaming:
+      linkcore: 5qsbYUXM
+    track:
+      1: "ゆめみるうろこ"
   - title: "全部俺 創刊号"
     type: "compilation"
     released: 2024-04-27
@@ -1432,6 +1676,49 @@ album:
       22: "熱異常"
       23: "三十九糎"
       24: "卒業式"
+  - title: "センス・オブ・ワンダー"
+    type: "full"
+    is_guest: true
+    released: 2024-07-17
+    track:
+      9: "ハイヒール"
+  - title: "ファイアঌフライ"
+    type: "single"
+    is_guest: true
+    released: 2024-08-21
+    track:
+      1: "ファイアঌフライ"
+  - title: "fiction"
+    type: "full"
+    is_guest: true
+    released: 2024-09-11
+    link:
+      youtube: AivBguiqM8M
+    track:
+      9: "勝手に生きましょ"
+  - title: "刹那の正体"
+    type: "single"
+    is_guest: true
+    released: 2024-09-11
+    streaming:
+      linkcore: rbxH8E6P
+    track:
+      1: "刹那の正体"
+  - title: "うわがき"
+    type: "single"
+    released: 2024-09-13
+    streaming:
+      linkcore: rxYVsPzs
+    track:
+      1: "うわがき"
+  - title: "MWLÁND"
+    type: "full"
+    is_guest: true
+    released: 2024-11-06
+    link:
+      youtube: p6C2b-ULRGU
+    track:
+      9: "ファイアঌフライ"
   - title: "ポケモン feat. 初音ミク Project VOLTAGE 18 Types/Songs Collection"
     type: "compilation"
     released: 2024-11-13
@@ -1452,6 +1739,40 @@ album:
       booth: "6156262"
     track:
       5: "M・O・E"
+  - title: "Re: FinGErtip Amusement"
+    type: "compilation"
+    released: 2024-11-23
+    track:
+      4: "ネクラヒリア -いよわ Remix-"
+  - title: "ハオ (いよわ Lovesick Remix)"
+    type: "single"
+    is_guest: true
+    released: 2024-11-27
+    track:
+      1: "ハオ (いよわ Lovesick Remix)"
+  - title: "CHUNITHM LUMINOUS ORIGINAL SOUND TRACK"
+    type: "compilation"
+    released: 2024-12-12
+    streaming:
+      linkcore: DZ9BRruQ
+    track:
+      6: "驚異の魔法"
+  - title: "echo (いよわ Remix)"
+    type: "ep"
+    is_guest: true
+    released: 2024-12-17
+    streaming:
+      linkcore: zCgSunhD
+    track:
+      1: "echo (feat. 初音ミク) [いよわ Remix]"
+  - title: "echo (原口沙輔 Remix)"
+    type: "ep"
+    is_guest: true
+    released: 2024-12-19
+    streaming:
+      linkcore: 708CF8qc
+    track:
+      4: "echo (feat. 初音ミク) [いよわ Remix]"
   - title: "Beyond the Display"
     type: "full"
     is_guest: true
@@ -1460,17 +1781,21 @@ album:
       linkcore: SfZ7GSu0
     track:
       10: "echo (feat. 初音ミク) [いよわ Remix]"
-  - title: "ハオ (いよわ Lovesick Remix)"
+  - title: "オーバー！！"
     type: "single"
+    released: 2025-02-14
+    streaming:
+      linkcore: hTryt6ZD
+    track:
+      1: "オーバー！！"
+  - title: "310PHz"
+    type: "ep"
     is_guest: true
-    released: 2024-11-27
+    released: 2025-02-19
+    link:
+      youtube: MfK5GDg25kQ
     track:
-      1: "ハオ (いよわ Lovesick Remix)"
-  - title: "Re: FinGErtip Amusement"
-    type: "compilation"
-    released: 2024-11-23
-    track:
-      4: "ネクラヒリア -いよわ Remix-"
+      6: "寝言は寝て言え"
   - title: "知声の輪っか４"
     type: "compilation"
     released: 2025-02-24
@@ -1497,401 +1822,6 @@ album:
       booth: "7499569"
     track:
       34: "音声だけでお送りします"
-  - title: "Magazine Lv.2"
-    type: "compilation"
-    released: 2025-11-29
-    link:
-      youtube: Iut9a9fp2wQ
-      niconico: sm45667508
-    track:
-      3: "ミジ子の恋"
-  - title: "DEcorAtion boX"
-    type: "compilation"
-    released: 2025-11-29
-    link:
-      youtube: g3oxZ_8n4-k
-      booth: "7650684"
-    track:
-      4: "あぽかりぷすくりえいしょん"
-  - title: "Re: ADdictive Game Center"
-    type: "compilation"
-    released: 2025-11-29
-    track:
-      11: "深淵ちゃん -いよわ Remix-"
-  - title: "ふかしぎプラリネージュ feat. 初音ミク"
-    type: "compilation"
-    released: 2026-01-21
-    track:
-      1: "SHIAWASE FOR YOU!"
-  - title: "全部俺 PART III"
-    type: "compilation"
-    released: 2026-04-25
-    link:
-      youtube: dv0TEBkP9Tk
-      niconico: sm46196876
-      booth: "8265596"
-    streaming:
-      linkcore: rcAUQPvA
-    track:
-      15: "ふたりシアター"
-  - title: "鬼ごっこ"
-    type: "ep"
-    is_guest: true
-    released: 2026-09-18
-    streaming:
-      linkcore: 7HFtRap6
-    track:
-      5: "鬼ごっこ (いよわ Remix)"
-  - title: "FlyinG CinemA"
-    type: "compilation"
-    released: 2026-11-28
-    link:
-      youtube: X-Oa5wUMDPA
-      niconico: sm47045156
-      booth: "9124877"
-    track: {}
-  - title: "Re: DEcorAtion boX"
-    type: "compilation"
-    released: 2026-11-28
-    track:
-      12: "日照雨、少女は閃影に消ゆ -いよわ Remix-"
-  - title: "首都雑踏"
-    type: "full"
-    is_guest: true
-    released: 2021-02-01
-    track:
-      10: "モノクロになる前に"
-  - title: "101 / 夜光"
-    type: "single"
-    is_guest: true
-    released: 2021-07-21
-    link:
-      youtube: AHK_JW2l_cY
-    track:
-      3: "パインドロップ"
-  - title: "a look front"
-    type: "full"
-    is_guest: true
-    released: 2022-02-17
-    streaming:
-      linkcore: XDf7BanV
-    track:
-      7: "オレンジスケール"
-  - title: "ラブホリック"
-    type: "full"
-    is_guest: true
-    released: 2022-09-28
-    link:
-      youtube: VE0HDT6cVzQ
-    track:
-      10: "スーパーレア"
-  - title: "スペシャろうぜ"
-    type: "single"
-    is_guest: true
-    released: 2022-11-18
-    track:
-      1: "スペシャろうぜ"
-  - title: "はっぴーらいふ"
-    type: "single"
-    is_guest: true
-    released: 2022-11-30
-    streaming:
-      linkcore: NfssR7hG
-    track:
-      2: "ハローマイトリート"
-  - title: "SOUND OF BES2"
-    type: "compilation"
-    released: 2022-12-21
-    track:
-      2: "メロン・ソーダ・フロート"
-  - title: "MAI CREATE"
-    type: "ep"
-    is_guest: true
-    released: 2023-01-25
-    track:
-      4: "ドロップレット meets いよわ"
-  - title: "fruitful spring"
-    type: "full"
-    is_guest: true
-    released: 2023-01-25
-    track:
-      4: "わだちの花"
-  - title: "名取さなミュージックコレクション Vol.3"
-    type: "ep"
-    is_guest: true
-    released: 2023-03-07
-    track:
-      1: "パラレルサーチライト"
-  - title: "白と花束"
-    type: "full"
-    is_guest: true
-    released: 2023-05-24
-    track:
-      3: "残滓"
-  - title: "ゴールデンレイ -解体新章-"
-    type: "ep"
-    is_guest: true
-    released: 2023-08-23
-    track:
-      4: "マイワンダー"
-  - title: "Launchvox"
-    type: "ep"
-    is_guest: true
-    released: 2023-09-27
-    link:
-      youtube: z7mtK2vg-kQ
-    streaming:
-      linkcore: NB178FdV
-    track:
-      6: "ほんの感想"
-  - title: "Guidebook"
-    type: "full"
-    is_guest: true
-    released: 2023-12-06
-    streaming:
-      linkcore: t3bSrETQ
-    track:
-      4: "Cloudsurf"
-  - title: "センス・オブ・ワンダー"
-    type: "full"
-    is_guest: true
-    released: 2024-07-17
-    track:
-      9: "ハイヒール"
-  - title: "ファイアঌフライ"
-    type: "single"
-    is_guest: true
-    released: 2024-08-21
-    track:
-      1: "ファイアঌフライ"
-  - title: "うわがき"
-    type: "single"
-    released: 2024-09-13
-    streaming:
-      linkcore: rxYVsPzs
-    track:
-      1: "うわがき"
-  - title: "fiction"
-    type: "full"
-    is_guest: true
-    released: 2024-09-11
-    link:
-      youtube: AivBguiqM8M
-    track:
-      9: "勝手に生きましょ"
-  - title: "刹那の正体"
-    type: "single"
-    is_guest: true
-    released: 2024-09-11
-    streaming:
-      linkcore: rbxH8E6P
-    track:
-      1: "刹那の正体"
-  - title: "MWLÁND"
-    type: "full"
-    is_guest: true
-    released: 2024-11-06
-    link:
-      youtube: p6C2b-ULRGU
-    track:
-      9: "ファイアঌフライ"
-  - title: "CHUNITHM LUMINOUS ORIGINAL SOUND TRACK"
-    type: "compilation"
-    released: 2024-12-12
-    streaming:
-      linkcore: DZ9BRruQ
-    track:
-      6: "驚異の魔法"
-  - title: "310PHz"
-    type: "ep"
-    is_guest: true
-    released: 2025-02-19
-    link:
-      youtube: MfK5GDg25kQ
-    track:
-      6: "寝言は寝て言え"
-  - title: "みちなるひろがる"
-    type: "single"
-    is_guest: true
-    released: 2026-01-28
-    track:
-      1: "みちなるひろがる"
-  - title: "twice upon a time"
-    type: "full"
-    is_guest: true
-    released: 2026-07-22
-    link:
-      youtube: d4TzLZZaeac
-    track:
-      2: "ウソなんてひとつも"
-  - title: "初星学園 Duet Song Collection「みちなるひろがる」"
-    type: "single"
-    is_guest: true
-    released: 2026-10-14
-    track:
-      1: "みちなるひろがる"
-  - title: "七次元回廊"
-    type: "full"
-    is_guest: true
-    released: 2026-11-11
-    streaming:
-      linkcore: 1mts14qu
-    track:
-      13: "刹那の正体"
-  - title: "ポプリさん"
-    type: "single"
-    released: 2020-06-08
-    streaming:
-      linkcore: YM2pr80B
-    track:
-      1: "ポプリさん"
-  - title: "くろうばあないと"
-    type: "single"
-    released: 2020-06-09
-    streaming:
-      linkcore: gY8N0cGY
-    track:
-      1: "くろうばあないと"
-  - title: "黄金数"
-    type: "single"
-    released: 2020-07-22
-    streaming:
-      linkcore: 6XmPRzFb
-    track:
-      1: "黄金数"
-  - title: "さよならジャックポット"
-    type: "single"
-    released: 2020-09-23
-    streaming:
-      linkcore: y2UQRhFQ
-    track:
-      1: "さよならジャックポット"
-  - title: "1000年生きてる"
-    type: "single"
-    released: 2020-12-16
-    streaming:
-      linkcore: sZVprF4U
-    track:
-      1: "1000年生きてる"
-  - title: "たぶん終わり"
-    type: "single"
-    released: 2021-04-01
-    streaming:
-      linkcore: 9Mh4tDVA
-    track:
-      1: "たぶん終わり"
-  - title: "あだぽしゃ"
-    type: "single"
-    released: 2021-06-25
-    streaming:
-      linkcore: EDxPBU4M
-    track:
-      1: "あだぽしゃ"
-  - title: "きゅうくらりん"
-    type: "single"
-    released: 2021-09-05
-    streaming:
-      linkcore: 1CnuFfrb
-    track:
-      1: "きゅうくらりん"
-  - title: "パジャミィ"
-    type: "single"
-    released: 2022-04-14
-    streaming:
-      linkcore: Y4b0nrG4
-    track:
-      1: "パジャミィ"
-  - title: "AKUMA！"
-    type: "single"
-    released: 2022-10-22
-    streaming:
-      linkcore: dqCMhtTs
-    track:
-      1: "AKUMA！"
-  - title: "ぷらいまり"
-    type: "single"
-    released: 2022-10-22
-    streaming:
-      linkcore: ey8HYs54
-    track:
-      1: "ぷらいまり"
-  - title: "熱異常"
-    type: "single"
-    released: 2022-10-22
-    streaming:
-      linkcore: HsmXNfFg
-    track:
-      1: "熱異常"
-  - title: "異星にいこうね"
-    type: "single"
-    released: 2023-01-13
-    streaming:
-      linkcore: GXz0QntT
-    track:
-      1: "異星にいこうね"
-  - title: "頬が乾くまで"
-    type: "single"
-    released: 2023-01-13
-    streaming:
-      linkcore: SxM30zMg
-    track:
-      1: "頬が乾くまで"
-  - title: "地球の裏"
-    type: "single"
-    released: 2023-01-13
-    streaming:
-      linkcore: YpSxM9YR
-    track:
-      1: "地球の裏"
-  - title: "つづみぐさ"
-    type: "single"
-    released: 2023-04-06
-    streaming:
-      linkcore: 3HDuXCcs
-    track:
-      1: "つづみぐさ"
-  - title: "大女優さん"
-    type: "single"
-    released: 2023-04-06
-    streaming:
-      linkcore: ZeDXGr55
-    track:
-      1: "大女優さん"
-  - title: "一千光年"
-    type: "single"
-    released: 2023-04-07
-    streaming:
-      linkcore: zrSUD9af
-    track:
-      1: "一千光年"
-  - title: "バベル"
-    type: "single"
-    released: 2024-02-25
-    streaming:
-      linkcore: pyHvX98V
-    track:
-      1: "バベル"
-  - title: "ももいろの鍵"
-    type: "single"
-    released: 2024-02-26
-    streaming:
-      linkcore: 1TeCyaDq
-    track:
-      1: "ももいろの鍵"
-  - title: "ゆめみるうろこ"
-    type: "single"
-    released: 2024-02-27
-    streaming:
-      linkcore: 5qsbYUXM
-    track:
-      1: "ゆめみるうろこ"
-  - title: "オーバー！！"
-    type: "single"
-    released: 2025-02-14
-    streaming:
-      linkcore: hTryt6ZD
-    track:
-      1: "オーバー！！"
   - title: "わすれモノ"
     type: "single"
     released: 2025-11-25
@@ -1920,6 +1850,71 @@ album:
       linkcore: mc4eYMXN
     track:
       1: "散歩の邪魔"
+  - title: "Magazine Lv.2"
+    type: "compilation"
+    released: 2025-11-29
+    link:
+      youtube: Iut9a9fp2wQ
+      niconico: sm45667508
+    track:
+      3: "ミジ子の恋"
+  - title: "DEcorAtion boX"
+    type: "compilation"
+    released: 2025-11-29
+    link:
+      youtube: g3oxZ_8n4-k
+      booth: "7650684"
+    track:
+      4: "あぽかりぷすくりえいしょん"
+  - title: "Re: ADdictive Game Center"
+    type: "compilation"
+    released: 2025-11-29
+    track:
+      11: "深淵ちゃん -いよわ Remix-"
+  - title: "ふかしぎプラリネージュ feat. 初音ミク"
+    type: "compilation"
+    released: 2026-01-21
+    track:
+      1: "SHIAWASE FOR YOU!"
+  - title: "みちなるひろがる"
+    type: "single"
+    is_guest: true
+    released: 2026-01-28
+    track:
+      1: "みちなるひろがる"
+  - title: "全部俺 PART III"
+    type: "compilation"
+    released: 2026-04-25
+    link:
+      youtube: dv0TEBkP9Tk
+      niconico: sm46196876
+      booth: "8265596"
+    streaming:
+      linkcore: rcAUQPvA
+    track:
+      15: "ふたりシアター"
+  - title: "twice upon a time"
+    type: "full"
+    is_guest: true
+    released: 2026-07-22
+    link:
+      youtube: d4TzLZZaeac
+    track:
+      2: "ウソなんてひとつも"
+  - title: "鬼ごっこ"
+    type: "ep"
+    is_guest: true
+    released: 2026-09-18
+    streaming:
+      linkcore: 7HFtRap6
+    track:
+      5: "鬼ごっこ (いよわ Remix)"
+  - title: "初星学園 Duet Song Collection「みちなるひろがる」"
+    type: "single"
+    is_guest: true
+    released: 2026-10-14
+    track:
+      1: "みちなるひろがる"
   - title: "なかなおり"
     type: "single"
     released: 2026-10-17
@@ -1934,6 +1929,27 @@ album:
       linkcore: 9tMrCPCx
     track:
       1: "惑星直列"
+  - title: "七次元回廊"
+    type: "full"
+    is_guest: true
+    released: 2026-11-11
+    streaming:
+      linkcore: 1mts14qu
+    track:
+      13: "刹那の正体"
+  - title: "FlyinG CinemA"
+    type: "compilation"
+    released: 2026-11-28
+    link:
+      youtube: X-Oa5wUMDPA
+      niconico: sm47045156
+      booth: "9124877"
+    track: {}
+  - title: "Re: DEcorAtion boX"
+    type: "compilation"
+    released: 2026-11-28
+    track:
+      12: "日照雨、少女は閃影に消ゆ -いよわ Remix-"
   - title: "ピース"
     type: "single"
     released: 2026-12-04
@@ -1941,19 +1957,3 @@ album:
       linkcore: U48BB07x
     track:
       1: "ピース"
-  - title: "echo (いよわ Remix)"
-    type: "ep"
-    is_guest: true
-    released: 2024-12-17
-    streaming:
-      linkcore: zCgSunhD
-    track:
-      1: "echo (feat. 初音ミク) [いよわ Remix]"
-  - title: "echo (原口沙輔 Remix)"
-    type: "ep"
-    is_guest: true
-    released: 2024-12-19
-    streaming:
-      linkcore: 708CF8qc
-    track:
-      4: "echo (feat. 初音ミク) [いよわ Remix]"
