@@ -1,9 +1,9 @@
 /**
  * data.yaml + schema.sql から、Web サイト用のデータを生成する。
- * - src/generated/table_metadata.json: SQLite 用 DDL、ENUM 型の値リスト、
+ * - src/generated/table_metadata.json: ENUM 型の値リスト、
  *   テーブルごとの列（名前・型・制約）・テーブル制約・行数
- * - src/generated/data.sqlite: DDL と行データを入れた SQLite ファイル
- *   （ページ側はこれをそのまま sql.js で開く）
+ * - src/generated/data.sqlite.gz: DDL と行データを入れた SQLite ファイルを
+ *   gzip 圧縮したもの（ページ側は DecompressionStream で展開して sql.js で開く）
  *
  * ローディング規約はリポジトリ直下の prepare.ts に合わせている:
  * - 曲・アルバムは released 昇順（安定ソート）で ID を振る
@@ -16,10 +16,11 @@
  * - person の いよわ を personIdMap に最初から入れる（prepare.ts と同じ結果）。
  * - title_en は prepare.ts 同様に読み込まない（NULL になる）。
  */
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
-import initSqlJs from "sql.js";
+import { gzipSync } from "node:zlib";
 import { hasLength } from "ts-array-length";
 import { parse } from "yaml";
 
@@ -67,7 +68,7 @@ const repoRoot = join(webRoot, "..");
 const dataPath = process.env["IYOWA_DATA_YAML"] ?? join(repoRoot, "data.yaml");
 const schemaPath = process.env["IYOWA_SCHEMA_SQL"] ?? join(repoRoot, "schema.sql");
 const generatedDir = join(webRoot, "src", "generated");
-const dataOutPath = join(generatedDir, "data.sqlite");
+const dataOutPath = join(generatedDir, "data.sqlite.gz");
 const metadataOutPath = join(generatedDir, "table_metadata.json");
 
 function toDateString(value: string | Date): string {
@@ -91,7 +92,7 @@ function extractEnumTypes(schema: string): Map<string, string[]> {
   );
 }
 
-/** DuckDB 用 schema.sql を SQLite (sql.js) で実行できる DDL に変換する。 */
+/** DuckDB 用 schema.sql を SQLite で実行できる DDL に変換する。 */
 function toSqliteDdl(schema: string): string {
   const enums = extractEnumTypes(schema);
 
@@ -344,34 +345,43 @@ for (const [name, metadata] of tableMetadata) {
   metadataTables[name] = { ...metadata, rowCount: outRows.length };
 }
 
-/* ページ側と同じ sql.js で DB を組み立て、SQLite ファイルとして書き出す。
-   制約違反（CHECK / UNIQUE / FOREIGN KEY 等）はここで例外になる。 */
-const SQL = await initSqlJs({
-  locateFile: () => fileURLToPath(import.meta.resolve("sql.js/dist/sql-wasm.wasm")),
-});
-const db = new SQL.Database();
+/* node:sqlite で DB を組み立て、gzip 圧縮して書き出す。
+   制約違反（CHECK / UNIQUE / FOREIGN KEY 等）はここで例外になる。
+   失敗時に中途半端なファイルを残さないよう、一時ファイルへ書いてから置き換える。 */
+await mkdir(generatedDir, { recursive: true });
+const tmpDbPath = join(generatedDir, "data.sqlite.tmp");
+const tmpOutPath = `${dataOutPath}.tmp`;
+await Promise.all([rm(tmpDbPath, { force: true }), rm(tmpOutPath, { force: true })]);
 try {
-  db.run("PRAGMA foreign_keys = ON;");
-  db.run(ddl);
-  for (const [name, metadata] of tableMetadata) {
-    const outRows = dataTables[name] ?? [];
-    if (outRows.length === 0) continue;
-    const columns = metadata.columns.map((column) => column.name);
-    const placeholders = columns.map(() => "?").join(", ");
-    const stmt = db.prepare(`INSERT INTO ${name} (${columns.join(", ")}) VALUES (${placeholders})`);
-    try {
-      for (const row of outRows) stmt.run(row);
-    } finally {
-      stmt.free();
+  const db = new DatabaseSync(tmpDbPath);
+  try {
+    db.exec("PRAGMA foreign_keys = ON;");
+    db.exec(ddl);
+    for (const [name, metadata] of tableMetadata) {
+      const outRows = dataTables[name] ?? [];
+      if (outRows.length === 0) continue;
+      const columns = metadata.columns.map((column) => column.name);
+      const placeholders = columns.map(() => "?").join(", ");
+      const stmt = db.prepare(
+        `INSERT INTO ${name} (${columns.join(", ")}) VALUES (${placeholders})`,
+      );
+      for (const row of outRows) stmt.run(...row);
     }
+  } finally {
+    db.close();
   }
-  await mkdir(generatedDir, { recursive: true });
+  await writeFile(tmpOutPath, gzipSync(await readFile(tmpDbPath), { level: 9 }));
   await Promise.all([
     writeFile(metadataOutPath, JSON.stringify({ types: enumTypes, tables: metadataTables }) + "\n"),
-    writeFile(dataOutPath, db.export()),
+    rename(tmpOutPath, dataOutPath),
+    // 旧形式の生成物が残っていると紛らわしいので消す
+    rm(join(generatedDir, "data.sqlite"), { force: true }),
   ]);
+} catch (error) {
+  await rm(tmpOutPath, { force: true });
+  throw error;
 } finally {
-  db.close();
+  await rm(tmpDbPath, { force: true });
 }
 console.log(
   `Generated ${metadataOutPath} and ${dataOutPath}: ${rows.get("song")?.length} songs, ` +

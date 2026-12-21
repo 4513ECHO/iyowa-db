@@ -1,7 +1,7 @@
 import initSqlJs, { type Database } from "sql.js";
 import wasmUrl from "sql.js/dist/sql-wasm.wasm?url";
 import generatedMetadata from "./generated/table_metadata.json" with { type: "json" };
-import dbUrl from "./generated/data.sqlite?url";
+import dbUrl from "./generated/data.sqlite.gz?url";
 import { asAnchor } from "./as-anchor.ts";
 
 export interface ColumnMetadata {
@@ -34,9 +34,11 @@ export async function initDb(): Promise<Database> {
       initSqlJs({ locateFile: () => wasmUrl }),
       fetch(dbUrl),
     ]);
-    if (!response.ok) throw new Error(`Failed to fetch database: ${response.status}`);
+    if (!response.ok || !response.body)
+      throw new Error(`Failed to fetch database: ${response.status}`);
     SQL = sql;
-    dbBytes = new Uint8Array(await response.arrayBuffer());
+    const decompressed = response.body.pipeThrough(new DecompressionStream("gzip"));
+    dbBytes = new Uint8Array(await new Response(decompressed).arrayBuffer());
   }
   return buildDb();
 }
