@@ -10,8 +10,10 @@ export default defineConfig({
   },
   run: {
     tasks: {
-      "prepare-db": "node prepare.ts",
-      check: ["vp check", "tsc"],
+      check: {
+        command: "vp check",
+        dependsOn: ["iyowa-db-gen#check"],
+      },
     },
   },
 });
