@@ -1,0 +1,17 @@
+{
+  "name": "iyowa-db-db",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@duckdb/node-api": "2.0.0-r.1",
+    "ts-array-length": "^0.1.3",
+    "vremel": "^0.7.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

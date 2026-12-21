@@ -10,8 +10,12 @@ export default defineConfig({
   },
   run: {
     tasks: {
-      "prepare-db": "node prepare.ts",
-      check: ["vp check", "tsc"],
+      "prepare-db": "node db/prepare.ts",
+      check: [
+        "vp check",
+        "pnpm --filter iyowa-db-db exec vp run check",
+        "pnpm --filter iyowa-db-web exec vp run check",
+      ],
     },
   },
 });

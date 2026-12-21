@@ -84,7 +84,8 @@ export default defineConfig({
   run: {
     tasks: {
       generate: {
-        command: "node scripts/generate-data.ts",
+        command:
+          "node ../db/prepare.ts --sqlite src/generated/data.sqlite --sqlite-gz src/generated/data.sqlite.gz --metadata src/generated/table_metadata.json",
         // ../data.yaml is outside the package, so task caching would not
         // notice data changes.
         cache: false,
