@@ -16,7 +16,7 @@ const schemaPath = join(repoRoot, "schema.sql");
  * （data.sqlite / data.sqlite.gz / table_metadata.json）を生成し、
  * build のアセットとして dist/ に出す Vite plugin。
  * 生成物は package.json の exports（iyowa-db-db/iyowa.duckdb 等）で公開する。
- * どれも共通核の同じ行データから作る。
+ * どれも同じ行データから作る。
  *
  * Vite の build には入力が要るため、空の仮想モジュールを入力にし、
  * そのチャンクは生成物に残さない。

@@ -24,7 +24,7 @@ export interface GeneratedDb {
 }
 
 /**
- * 共通核の生成結果。schema.sql の解釈と、列順へ射影・検証済みの行データ。
+ * 行データの生成結果。schema.sql を解釈した結果と、列順へ射影して検証した行データを持つ。
  * DuckDB / SQLite / メタデータの各アダプタはこれを受け取る。
  */
 export interface PreparedTables {
@@ -35,7 +35,7 @@ export interface PreparedTables {
   metadata: GeneratedTableMetadata;
 }
 
-/** data.yaml + schema.sql を読み、共通核の行データを組み立てる。 */
+/** data.yaml + schema.sql を読み、行データを組み立てる。 */
 export async function prepareTables(dataPath: string, schemaPath: string): Promise<PreparedTables> {
   const [data, schemaText] = await Promise.all([loadData(dataPath), readFile(schemaPath, "utf8")]);
   const tableMetadata = extractTableMetadata(schemaText);
@@ -52,7 +52,7 @@ export async function prepareTables(dataPath: string, schemaPath: string): Promi
   };
 }
 
-/** 共通核の行データから SQLite（無圧縮と gzip）とテーブルメタデータを作る。 */
+/** 組み立て済みの行データから SQLite（無圧縮と gzip）とテーブルメタデータを作る。 */
 export function buildSqliteArtifacts(prepared: PreparedTables): GeneratedDb {
   const sqlite = buildSqlite({
     ddl: toSqliteDdl(prepared.schemaText),

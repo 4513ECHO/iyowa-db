@@ -8,7 +8,7 @@ export type Row = Record<string, Value>;
 /**
  * テーブル名 → 行データ。キーは schema.sql 由来のメタデータから作るので、
  * テーブル名の一覧をここに直書きしない（schema との二重管理・残骸防止）。
- * 代わりに table() が名前の存在を実行時に検証する: schema に無い名前を
+ * 代わりに table() が名前の存在を実行時に検証する。schema に無い名前を
  * 使えば生成時に例外になり、schema に増えたテーブルは空の行データとして
  * そのまま出力される。行も列名キーで書くので列順に依存せず、schema に
  * 無い列名や NOT NULL 列の書き忘れは出力直前に例外になる（title_en の
@@ -22,7 +22,7 @@ export function buildTables(data: Data, tableNames: IteratorObject<string>): Map
     return rows;
   };
 
-  // person: いよわ が最初（prepare.ts と同じ）
+  // person: いよわ が最初（DuckDB 出力と同じ）
   const personIdMap = new Map<string, number>();
   const insertPerson = (name: string): number => {
     const existing = personIdMap.get(name);

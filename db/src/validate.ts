@@ -8,8 +8,8 @@ export interface Projected {
 }
 
 /**
- * 行を schema の列順へ射影しつつ、schema に無い列名と
- * NOT NULL / PRIMARY KEY 列の書き忘れを例外にする
+ * 行を schema の列順へ射影する。schema に無い列名と
+ * NOT NULL / PRIMARY KEY 列の書き忘れは例外にする
  * （title_en のような nullable 列は書かなければ NULL になる）。
  */
 export function projectRows(
