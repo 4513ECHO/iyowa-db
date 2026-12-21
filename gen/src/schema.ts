@@ -22,11 +22,8 @@ export function toSqliteDdl(schema: string): string {
 
   const lines: string[] = [];
   for (const rawLine of schema.split("\n")) {
-    if (/^\s*CREATE (TYPE|SEQUENCE)\b/.test(rawLine)) continue;
-    let line = rawLine.replace(
-      /INTEGER PRIMARY KEY DEFAULT nextval\('[^']+'\)/,
-      "INTEGER PRIMARY KEY",
-    );
+    if (/^\s*CREATE TYPE\b/.test(rawLine)) continue;
+    let line = rawLine;
 
     // ENUM / BOOLEAN 列は TEXT / INTEGER + CHECK 制約に置き換える
     const column = line.match(/^(\s*)(\w+)\s+(\w+)(.*)$/);
@@ -104,9 +101,7 @@ export function extractTableMetadata(schema: string): Map<string, TableMetadata>
       const check = rest.match(/\bCHECK\s*(\([\s\S]*\))\s*(--.*)?$/);
       if (check && hasLength(check, 3)) constraints.push(`CHECK ${check[1]}`);
       const def = rest.match(/\bDEFAULT\s+(\S+)/);
-      // SEQUENCE の nextval は SQLite 側に無い実装詳細なので表示しない
-      if (def && hasLength(def, 2) && !def[1].startsWith("nextval("))
-        constraints.push(`DEFAULT ${def[1]}`);
+      if (def && hasLength(def, 2)) constraints.push(`DEFAULT ${def[1]}`);
       columns.push({ name, type, constraints });
     }
     tables.set(tableName, { columns, tableConstraints });

@@ -2,16 +2,14 @@ CREATE TYPE album_type AS ENUM ('full', 'single', 'ep', 'compilation');
 CREATE TYPE platform AS ENUM ('youtube', 'niconico', 'twitter', 'booth', 'piapro');
 CREATE TYPE streaming_service AS ENUM ('linkcore', 'spotify', 'apple_music');
 
-CREATE SEQUENCE work_id;
 CREATE TABLE work (
-  id       INTEGER PRIMARY KEY DEFAULT nextval('work_id'),
+  id       INTEGER PRIMARY KEY,
   title    VARCHAR NOT NULL UNIQUE,
   title_en VARCHAR
 );
 
-CREATE SEQUENCE person_id;
 CREATE TABLE person (
-  id   INTEGER PRIMARY KEY DEFAULT nextval('person_id'),
+  id   INTEGER PRIMARY KEY,
   name VARCHAR NOT NULL UNIQUE
 );
 
@@ -21,18 +19,16 @@ CREATE TABLE work_creator (
   PRIMARY KEY (work_id, person_id)
 );
 
-CREATE SEQUENCE song_id;
 CREATE TABLE song (
-  id       INTEGER PRIMARY KEY DEFAULT nextval('song_id'),
+  id       INTEGER PRIMARY KEY,
   work_id  INTEGER NOT NULL REFERENCES work(id),
   title    VARCHAR NOT NULL, -- NOT UNIQUE
   title_en VARCHAR,
   released DATE NOT NULL
 );
 
-CREATE SEQUENCE singer_id;
 CREATE TABLE singer (
-  id          INTEGER PRIMARY KEY DEFAULT nextval('singer_id'),
+  id          INTEGER PRIMARY KEY,
   name        VARCHAR NOT NULL UNIQUE,
   is_vocaloid BOOLEAN NOT NULL
 );
@@ -43,9 +39,8 @@ CREATE TABLE song_singer (
   PRIMARY KEY (song_id, singer_id)
 );
 
-CREATE SEQUENCE album_id;
 CREATE TABLE album (
-  id       INTEGER PRIMARY KEY DEFAULT nextval('album_id'),
+  id       INTEGER PRIMARY KEY,
   title    VARCHAR NOT NULL, -- NOT UNIQUE
   title_en VARCHAR,
   type     album_type NOT NULL,

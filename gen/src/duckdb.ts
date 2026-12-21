@@ -42,7 +42,7 @@ async function beginTransaction(connection: DuckDBConnection): Promise<DuckdbTra
 
 /**
  * 組み立て済みの行データを DuckDB へ書き出し、そのバイト列を返す。
- * ID は行データの組み立て時に採番済みの値を明示して挿入し、SEQUENCE は使わない。
+ * ID は行データの組み立て時に採番済みの値を明示して挿入する。
  * 一時ファイルへ書いて成功したときだけ読み戻すので、途中で失敗しても
  * 生成物は中途半端な状態にならない。
  * build_plugin.ts からだけ読み込まれ、web ビルドには入らない。
