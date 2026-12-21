@@ -13,8 +13,7 @@
  *
  * prepare.ts との意図的な差異:
  * - person の いよわ を personIdMap に最初から入れる（prepare.ts と同じ結果）。
- * - title_en / song_collaborator は prepare.ts 同様に読み込まない
- *   （title_en は NULL、song_collaborator は空）。
+ * - title_en は prepare.ts 同様に読み込まない（NULL になる）。
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -57,7 +56,8 @@ interface Data {
   singer: SingerEntry[];
 }
 
-type Row = (string | number | null)[];
+/** 行は列名をキーにしたオブジェクト。列順は出力時に schema.sql から決める */
+type Row = Record<string, string | number | null>;
 
 const here = dirname(fileURLToPath(import.meta.url));
 const webRoot = join(here, "..");
@@ -188,35 +188,21 @@ function extractTableMetadata(schema: string): Map<string, TableMetadata> {
   return tables;
 }
 
-interface Tables {
-  work: Row[];
-  person: Row[];
-  work_creator: Row[];
-  song: Row[];
-  singer: Row[];
-  song_singer: Row[];
-  album: Row[];
-  track: Row[];
-  song_collaborator: Row[];
-  song_link: Row[];
-  album_link: Row[];
-  album_streaming: Row[];
-}
-
-function buildTables(data: Data): Tables {
-  const tables: Tables = {
-    work: [],
-    person: [],
-    work_creator: [],
-    song: [],
-    singer: [],
-    song_singer: [],
-    album: [],
-    track: [],
-    song_collaborator: [],
-    song_link: [],
-    album_link: [],
-    album_streaming: [],
+/**
+ * テーブル名 → 行データ。キーは schema.sql 由来のメタデータから作るので、
+ * テーブル名の一覧をここに直書きしない（schema との二重管理・残骸防止）。
+ * 代わりに table() が名前の存在を実行時に検証する: schema に無い名前を
+ * 使えば生成時に例外になり、schema に増えたテーブルは空の行データとして
+ * そのまま出力される。行も列名キーで書くので列順に依存せず、schema に
+ * 無い列名や NOT NULL 列の書き忘れは出力直前に例外になる（title_en の
+ * ような nullable 列は書かなければ NULL になる）。
+ */
+function buildTables(data: Data, tableNames: Iterable<string>): Map<string, Row[]> {
+  const tables = new Map<string, Row[]>([...tableNames].map((name): [string, Row[]] => [name, []]));
+  const table = (name: string): Row[] => {
+    const rows = tables.get(name);
+    if (rows === undefined) throw new Error(`Unknown table: ${name}`);
+    return rows;
   };
 
   // person: いよわ が最初（prepare.ts と同じ）
@@ -224,8 +210,8 @@ function buildTables(data: Data): Tables {
   const insertPerson = (name: string): number => {
     const existing = personIdMap.get(name);
     if (existing !== undefined) return existing;
-    const id = tables.person.length + 1;
-    tables.person.push([id, name]);
+    const id = table("person").length + 1;
+    table("person").push({ id, name });
     personIdMap.set(name, id);
     return id;
   };
@@ -233,11 +219,11 @@ function buildTables(data: Data): Tables {
 
   const workIdMap = new Map<string, number>();
   const insertWork = (title: string, creators: string[]): number => {
-    const id = tables.work.length + 1;
-    tables.work.push([id, title, null]);
+    const id = table("work").length + 1;
+    table("work").push({ id, title });
     workIdMap.set(title, id);
     for (const creator of creators) {
-      tables.work_creator.push([id, insertPerson(creator)]);
+      table("work_creator").push({ work_id: id, person_id: insertPerson(creator) });
     }
     return id;
   };
@@ -247,8 +233,8 @@ function buildTables(data: Data): Tables {
 
   const singerIdMap = new Map<string, number>();
   for (const singer of data.singer ?? []) {
-    const id = tables.singer.length + 1;
-    tables.singer.push([id, singer.name, singer.is_vocaloid ? 1 : 0]);
+    const id = table("singer").length + 1;
+    table("singer").push({ id, name: singer.name, is_vocaloid: singer.is_vocaloid ? 1 : 0 });
     singerIdMap.set(singer.name, id);
   }
 
@@ -262,20 +248,25 @@ function buildTables(data: Data): Tables {
     let workId = workIdMap.get(workTitle);
     if (workId === undefined) {
       workId = insertWork(workTitle, []);
-      tables.work_creator.push([workId, iyowaId]);
+      table("work_creator").push({ work_id: workId, person_id: iyowaId });
     }
-    const songId = tables.song.length + 1;
-    tables.song.push([songId, workId, title, null, toDateString(song.released)]);
+    const songId = table("song").length + 1;
+    table("song").push({
+      id: songId,
+      work_id: workId,
+      title,
+      released: toDateString(song.released),
+    });
     songIdMap.set(song.title, songId);
 
     for (const singer of song.singer ?? []) {
       const singerId = singerIdMap.get(singer);
       if (singerId === undefined) throw new Error(`Singer not found: ${singer}`);
-      tables.song_singer.push([songId, singerId]);
+      table("song_singer").push({ song_id: songId, singer_id: singerId });
     }
     for (const [platform, urlOrUrls] of Object.entries(song.link ?? {})) {
       for (const url of [urlOrUrls].flat()) {
-        tables.song_link.push([songId, platform, String(url)]);
+        table("song_link").push({ song_id: songId, platform, url: String(url) });
       }
     }
   }
@@ -284,27 +275,26 @@ function buildTables(data: Data): Tables {
     toDateString(a.released).localeCompare(toDateString(b.released)),
   );
   for (const album of albums) {
-    const albumId = tables.album.length + 1;
-    tables.album.push([
-      albumId,
-      album.title,
-      null,
-      album.type,
-      toDateString(album.released),
-      album.is_guest ? 1 : 0,
-    ]);
+    const albumId = table("album").length + 1;
+    table("album").push({
+      id: albumId,
+      title: album.title,
+      type: album.type,
+      released: toDateString(album.released),
+      is_guest: album.is_guest ? 1 : 0,
+    });
     for (const [trackNo, songTitle] of Object.entries(album.track ?? {})) {
       const songId = songIdMap.get(songTitle);
       if (songId === undefined) throw new Error(`Song not found: ${songTitle}`);
-      tables.track.push([albumId, songId, Number(trackNo)]);
+      table("track").push({ album_id: albumId, song_id: songId, track_no: Number(trackNo) });
     }
     for (const [platform, urlOrUrls] of Object.entries(album.link ?? {})) {
       for (const url of [urlOrUrls].flat()) {
-        tables.album_link.push([albumId, platform, String(url)]);
+        table("album_link").push({ album_id: albumId, platform, url: String(url) });
       }
     }
     for (const [service, url] of Object.entries(album.streaming ?? {})) {
-      tables.album_streaming.push([albumId, service, String(url)]);
+      table("album_streaming").push({ album_id: albumId, service, url: String(url) });
     }
   }
 
@@ -319,23 +309,28 @@ const data = parse(dataText) as Data;
 const ddl = toSqliteDdl(schemaText);
 const enumTypes = Object.fromEntries(extractEnumTypes(schemaText));
 const tableMetadata = extractTableMetadata(schemaText);
-const rows = buildTables(data);
+const rows = buildTables(data, tableMetadata.keys());
 
 const metadataTables: Record<string, TableMetadata> = {};
-const dataTables: Record<string, Row[]> = {};
-const rowsByName = new Map<string, Row[]>(Object.entries(rows));
+const dataTables: Record<string, (string | number | null)[][]> = {};
 for (const [name, metadata] of tableMetadata) {
-  const tableRows = rowsByName.get(name);
+  const tableRows = rows.get(name);
   if (tableRows === undefined) throw new Error(`Unknown table in schema: ${name}`);
-  for (const row of tableRows) {
-    if (row.length !== metadata.columns.length) {
-      throw new Error(
-        `Column count mismatch for ${name}: schema has ${metadata.columns.length}, row has ${row.length}`,
-      );
+  const columnNames = new Set(metadata.columns.map((column) => column.name));
+  dataTables[name] = tableRows.map((row) => {
+    for (const key of Object.keys(row)) {
+      if (!columnNames.has(key)) throw new Error(`Unknown column: ${name}.${key}`);
     }
-  }
+    return metadata.columns.map((column) => {
+      const value = row[column.name];
+      if (value !== undefined) return value;
+      if (column.constraints.includes("NOT NULL") || column.constraints.includes("PRIMARY KEY")) {
+        throw new Error(`Missing column: ${name}.${column.name}`);
+      }
+      return null;
+    });
+  });
   metadataTables[name] = metadata;
-  dataTables[name] = tableRows;
 }
 
 await mkdir(generatedDir, { recursive: true });
@@ -347,6 +342,6 @@ await Promise.all([
   writeFile(dataOutPath, JSON.stringify(dataTables) + "\n"),
 ]);
 console.log(
-  `Generated ${metadataOutPath} and ${dataOutPath}: ${rows.song.length} songs, ` +
-    `${rows.album.length} albums, ${rows.singer.length} singers`,
+  `Generated ${metadataOutPath} and ${dataOutPath}: ${rows.get("song")?.length} songs, ` +
+    `${rows.get("album")?.length} albums, ${rows.get("singer")?.length} singers`,
 );
