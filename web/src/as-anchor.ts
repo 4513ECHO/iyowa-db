@@ -14,14 +14,13 @@ export const PLATFORM_URLS: Record<string, string> = {
 };
 
 export function asAnchor(
-  platform: string | number | Uint8Array | null | undefined,
-  link: string | number | Uint8Array | null | undefined,
+  platform: string | number | Uint8Array | null,
+  link: string | number | Uint8Array | null,
   text?: string | number | Uint8Array | null,
 ): string | null {
   if (typeof platform !== "string" || typeof link !== "string") return null;
-  const prefix = PLATFORM_URLS[platform.trim().toLowerCase()];
-  const id = link.trim();
-  if (!prefix || !id) return null;
-  const label = typeof text === "string" && text.trim() ? text : platform.trim();
-  return JSON.stringify({ href: prefix + encodeURIComponent(id), text: label });
+  const prefix = PLATFORM_URLS[platform.toLowerCase()];
+  if (!prefix || !link) return null;
+  const label = typeof text === "string" && text ? text : platform;
+  return JSON.stringify({ href: prefix + encodeURIComponent(link), text: label });
 }
