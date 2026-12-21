@@ -1,8 +1,9 @@
 /**
- * data.yaml + schema.sql から、Web サイト用の JSON を生成する。
+ * data.yaml + schema.sql から、Web サイト用のデータを生成する。
  * - src/generated/table_metadata.json: SQLite 用 DDL、ENUM 型の値リスト、
- *   テーブルごとの列（名前・型・制約）とテーブル制約
- * - src/generated/data.json: テーブルごとの行データ
+ *   テーブルごとの列（名前・型・制約）・テーブル制約・行数
+ * - src/generated/data.sqlite: DDL と行データを入れた SQLite ファイル
+ *   （ページ側はこれをそのまま sql.js で開く）
  *
  * ローディング規約はリポジトリ直下の prepare.ts に合わせている:
  * - 曲・アルバムは released 昇順（安定ソート）で ID を振る
@@ -18,6 +19,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import initSqlJs from "sql.js";
 import { hasLength } from "ts-array-length";
 import { parse } from "yaml";
 
@@ -65,7 +67,7 @@ const repoRoot = join(webRoot, "..");
 const dataPath = process.env["IYOWA_DATA_YAML"] ?? join(repoRoot, "data.yaml");
 const schemaPath = process.env["IYOWA_SCHEMA_SQL"] ?? join(repoRoot, "schema.sql");
 const generatedDir = join(webRoot, "src", "generated");
-const dataOutPath = join(generatedDir, "data.json");
+const dataOutPath = join(generatedDir, "data.sqlite");
 const metadataOutPath = join(generatedDir, "table_metadata.json");
 
 function toDateString(value: string | Date): string {
@@ -310,7 +312,7 @@ const enumTypes = Object.fromEntries(extractEnumTypes(schemaText));
 const tableMetadata = extractTableMetadata(schemaText);
 const rows = buildTables(data, tableMetadata.keys());
 
-const metadataTables: Record<string, TableMetadata> = Object.fromEntries(tableMetadata);
+const metadataTables: Record<string, TableMetadata & { rowCount: number }> = {};
 const dataTables: Record<string, (string | number | null)[][]> = {};
 for (const [name, metadata] of tableMetadata) {
   const tableRows = rows.get(name);
@@ -339,16 +341,38 @@ for (const [name, metadata] of tableMetadata) {
     outRows.push(outRow);
   }
   dataTables[name] = outRows;
+  metadataTables[name] = { ...metadata, rowCount: outRows.length };
 }
 
-await mkdir(generatedDir, { recursive: true });
-await Promise.all([
-  writeFile(
-    metadataOutPath,
-    JSON.stringify({ ddl, types: enumTypes, tables: metadataTables }) + "\n",
-  ),
-  writeFile(dataOutPath, JSON.stringify(dataTables) + "\n"),
-]);
+/* ページ側と同じ sql.js で DB を組み立て、SQLite ファイルとして書き出す。
+   制約違反（CHECK / UNIQUE / FOREIGN KEY 等）はここで例外になる。 */
+const SQL = await initSqlJs({
+  locateFile: () => fileURLToPath(import.meta.resolve("sql.js/dist/sql-wasm.wasm")),
+});
+const db = new SQL.Database();
+try {
+  db.run("PRAGMA foreign_keys = ON;");
+  db.run(ddl);
+  for (const [name, metadata] of tableMetadata) {
+    const outRows = dataTables[name] ?? [];
+    if (outRows.length === 0) continue;
+    const columns = metadata.columns.map((column) => column.name);
+    const placeholders = columns.map(() => "?").join(", ");
+    const stmt = db.prepare(`INSERT INTO ${name} (${columns.join(", ")}) VALUES (${placeholders})`);
+    try {
+      for (const row of outRows) stmt.run(row);
+    } finally {
+      stmt.free();
+    }
+  }
+  await mkdir(generatedDir, { recursive: true });
+  await Promise.all([
+    writeFile(metadataOutPath, JSON.stringify({ types: enumTypes, tables: metadataTables }) + "\n"),
+    writeFile(dataOutPath, db.export()),
+  ]);
+} finally {
+  db.close();
+}
 console.log(
   `Generated ${metadataOutPath} and ${dataOutPath}: ${rows.get("song")?.length} songs, ` +
     `${rows.get("album")?.length} albums, ${rows.get("singer")?.length} singers`,

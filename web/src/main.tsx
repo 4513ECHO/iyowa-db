@@ -1,6 +1,6 @@
 import "./style.css";
 import type { JSX } from "jsx-dom/min";
-import { buildDb, data, initDb, runQuery, tableMetadata, type QueryResult } from "./db.ts";
+import { buildDb, initDb, runQuery, tableMetadata, type QueryResult } from "./db.ts";
 import { currentLang, t, type MessageKey } from "./i18n.ts";
 
 type Cell = string | number | Uint8Array | null;
@@ -262,7 +262,7 @@ function tablesView(onCopy: (text: string) => void, onPeek: (table: string) => v
               {name}
             </button>
             <span class="ms-auto text-sm text-fg-muted">
-              {t("rowCount", { count: data[name]?.length ?? 0 })}
+              {t("rowCount", { count: info.rowCount })}
             </span>
           </summary>
           <div class="pbe-s0 ps-s3 pe-s-2">
@@ -447,7 +447,7 @@ function renderStats(): void {
   el("stats").replaceChildren(
     ...stats.map(([label, table]) => (
       <li>
-        {t(label)} <strong>{data[table]?.length ?? 0}</strong>
+        {t(label)} <strong>{tableMetadata.tables[table]?.rowCount ?? 0}</strong>
       </li>
     )),
   );
