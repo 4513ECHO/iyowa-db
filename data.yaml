@@ -1373,6 +1373,7 @@ album:
     is_guest: true
     released: 2021-12-22
     streaming:
+      spotify: 6Bou3BnkK1s5I9CR1YZ6kJ
       apple_music: "1688513297"
     track:
       3: "私論理 (いよわ Remix)"
@@ -1383,6 +1384,7 @@ album:
     link:
       youtube: n12nH6c3_GA
     streaming:
+      spotify: 4sC38kMulQdvKywiBcdGPQ
       apple_music: "1604333248"
     track:
       2: "GROOVY MUSIC TAPE [いよわ Remix]"
@@ -1597,6 +1599,7 @@ album:
     is_guest: true
     released: 2023-05-24
     streaming:
+      spotify: 5jNpycS134WkgP8sOm2ydQ
       apple_music: "1684675050"
     track:
       3: "残滓"
@@ -1621,6 +1624,7 @@ album:
     is_guest: true
     released: 2023-08-23
     streaming:
+      spotify: 6musuZd8OIGUihyHhfbO2D
       apple_music: "1701375324"
     track:
       4: "マイワンダー"
@@ -1789,6 +1793,7 @@ album:
     link:
       youtube: p6C2b-ULRGU
     streaming:
+      spotify: 6n0VT89bwiIwU5au9leD0m
       apple_music: "1775612294"
     track:
       9: "ファイアঌフライ"
@@ -1868,6 +1873,7 @@ album:
     link:
       youtube: MfK5GDg25kQ
     streaming:
+      spotify: 0JsnzAjo3dFA74zCszBLx9
       apple_music: "1791041440"
     track:
       6: "寝言は寝て言え"
@@ -1978,6 +1984,7 @@ album:
     link:
       youtube: d4TzLZZaeac
     streaming:
+      spotify: 2mIgK0bEF285gTSo7Dnhaf
       apple_music: "6780835589"
     track:
       2: "ウソなんてひとつも"
