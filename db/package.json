@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./vite": "./src/plugin.ts"
+    "./vite": "./src/plugin.ts",
+    "./iyowa.duckdb": "./dist/iyowa.duckdb"
   },
   "dependencies": {
     "@duckdb/node-api": "2.0.0-r.1",
