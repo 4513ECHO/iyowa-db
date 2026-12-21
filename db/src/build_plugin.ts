@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite-plus";
 import { generateDb } from "./generate.ts";
+import { writeDuckdb } from "./output_duckdb.ts";
 
 const entryId = "virtual:iyowa-db-build-entry";
 const resolvedEntryId = `\0${entryId}`;
@@ -51,8 +52,6 @@ export function iyowaDbBuild(): Plugin {
         fileName: "table_metadata.json",
         source: `${JSON.stringify(tableMetadata, null, 2)}\n`,
       });
-      // DuckDB のネイティブモジュールは build のときだけ読み込む
-      const { writeDuckdb } = await import("./output_duckdb.ts");
       const dir = await mkdtemp(join(tmpdir(), "iyowa-duckdb-"));
       try {
         const duckdbPath = join(dir, "iyowa.duckdb");
