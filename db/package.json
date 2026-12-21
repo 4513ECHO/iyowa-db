@@ -3,8 +3,11 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./vite": "./src/plugin.ts",
-    "./iyowa.duckdb": "./dist/iyowa.duckdb"
+    "./data.sqlite": "./dist/data.sqlite",
+    "./data.sqlite.gz": "./dist/data.sqlite.gz",
+    "./iyowa.duckdb": "./dist/iyowa.duckdb",
+    "./table_metadata.json": "./dist/table_metadata.json",
+    "./vite": "./src/plugin.ts"
   },
   "dependencies": {
     "@duckdb/node-api": "2.0.0-r.1",

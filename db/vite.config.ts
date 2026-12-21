@@ -1,8 +1,8 @@
 import { defineConfig } from "vite-plus";
-import { iyowaDuckdb } from "./src/duckdb_plugin.ts";
+import { iyowaDbBuild } from "./src/build_plugin.ts";
 
 export default defineConfig({
-  plugins: [iyowaDuckdb()],
+  plugins: [iyowaDbBuild()],
   fmt: {},
   lint: {
     options: { typeAware: true, typeCheck: true },

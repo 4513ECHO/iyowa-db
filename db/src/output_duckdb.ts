@@ -9,9 +9,9 @@ import {
 import { loadData } from "./data.ts";
 
 /**
- * DuckDB 出力。現行 prepare.ts の直接 INSERT 実装のまま
+ * DuckDB 出力。直接 INSERT 実装のまま
  * （共通核の行データへの移行は段階3）。
- * prepare.ts からだけ読み込まれ、web ビルドには入らない。
+ * build_plugin.ts からだけ読み込まれ、web ビルドには入らない。
  */
 
 async function returningId(
