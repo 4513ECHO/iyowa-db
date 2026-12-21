@@ -1,7 +1,0 @@
-{
-  "extends": "../tsconfig.json",
-  "include": ["prepare.ts", "src", "vite.config.ts"],
-  "compilerOptions": {
-    "types": ["node"]
-  }
-}
