@@ -17,5 +17,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "files": []
+  "include": ["vite.config.ts"]
 }

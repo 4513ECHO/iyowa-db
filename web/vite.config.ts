@@ -85,16 +85,16 @@ export default defineConfig({
     tasks: {
       dev: {
         command: "vp dev",
-        dependsOn: ["iyowa-db-db#build"],
+        dependsOn: ["iyowa-db-gen#build"],
         cache: false,
       },
       build: {
         command: "vp build",
-        dependsOn: ["iyowa-db-db#build"],
+        dependsOn: ["iyowa-db-gen#build"],
       },
       check: {
         command: ["vp check", "tsc"],
-        dependsOn: ["iyowa-db-db#build"],
+        dependsOn: ["iyowa-db-gen#build"],
       },
     },
   },

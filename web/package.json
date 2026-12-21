@@ -12,7 +12,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "catalog:",
     "@types/sql.js": "^1.16.1",
-    "iyowa-db-db": "workspace:*",
+    "iyowa-db-gen": "workspace:*",
     "tailwindcss": "^4.3.5",
     "typescript": "catalog:",
     "vite": "catalog:",

@@ -1,5 +1,5 @@
 packages:
-  - db
+  - gen
   - web
 allowBuilds:
   esbuild: true

@@ -210,7 +210,7 @@ importers:
         specifier: 'catalog:'
         version: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1)
 
-  db:
+  gen:
     dependencies:
       '@duckdb/node-api':
         specifier: 2.0.0-r.1
@@ -262,9 +262,9 @@ importers:
       '@types/sql.js':
         specifier: ^1.16.1
         version: 1.16.1
-      iyowa-db-db:
+      iyowa-db-gen:
         specifier: workspace:*
-        version: link:../db
+        version: link:../gen
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
