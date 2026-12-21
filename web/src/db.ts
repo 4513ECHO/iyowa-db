@@ -56,6 +56,8 @@ export function buildDb(): Database {
   // リセットのたびに生成済み SQLite ファイルから開き直す。
   // sql.js が渡したバッファを変更しても次回に影響しないようコピーを渡す。
   db = new SQL.Database(dbBytes.slice());
+  // sql.jsは関数の引数の数で登録するため、2引数版と3引数版の両方を登録する。
+  db.create_function("as_anchor", (platform, link) => asAnchor(platform, link));
   db.create_function("as_anchor", asAnchor);
   return db;
 }
