@@ -310,7 +310,7 @@ song:
       - "初音ミク"
       - "flower"
   - title: "さよならジャックポット"
-    released: 2020-09-27
+    released: 2020-09-23
     link:
       youtube: xym6yLUncNY
       niconico: sm37583954
@@ -1304,7 +1304,7 @@ album:
     track:
       5: "オクタゴン"
   - title: "101 / 夜光"
-    type: "single"
+    type: "ep"
     is_guest: true
     released: 2021-07-21
     link:
@@ -1463,13 +1463,19 @@ album:
       linkcore: NfssR7hG
     track:
       2: "ハローマイトリート"
+  - title: "マイワンダー"
+    type: "single"
+    is_guest: true
+    released: 2022-12-16
+    track:
+      1: "マイワンダー"
   - title: "透き通るは心の窓か"
     type: "compilation"
     released: 2022-12-18
     track:
       1: "平熱"
   - title: "SOUND OF BES2"
-    type: "compilation"
+    type: "full"
     released: 2022-12-21
     track:
       2: "メロン・ソーダ・フロート"
@@ -1503,7 +1509,7 @@ album:
     track:
       5: "真夜中はつ雪散歩"
   - title: "MAI CREATE"
-    type: "ep"
+    type: "full"
     is_guest: true
     released: 2023-01-25
     track:
@@ -1571,8 +1577,14 @@ album:
     released: 2023-08-23
     track:
       4: "マイワンダー"
+  - title: "ハイヒール"
+    type: "single"
+    is_guest: true
+    released: 2023-09-20
+    track:
+      1: "ハイヒール"
   - title: "Launchvox"
-    type: "ep"
+    type: "full"
     is_guest: true
     released: 2023-09-27
     link:
@@ -1758,7 +1770,7 @@ album:
     track:
       6: "驚異の魔法"
   - title: "echo (いよわ Remix)"
-    type: "ep"
+    type: "single"
     is_guest: true
     released: 2024-12-17
     streaming:
