@@ -2,8 +2,9 @@
  * data.yaml + schema.sql から、Web サイト用のデータを生成する。
  * - src/generated/table_metadata.json: ENUM 型の値リスト、
  *   テーブルごとの列（名前・型・制約）・テーブル制約・行数
- * - src/generated/data.sqlite.gz: DDL と行データを入れた SQLite ファイルを
- *   gzip 圧縮したもの（ページ側は DecompressionStream で展開して sql.js で開く）
+ * - src/generated/data.sqlite: DDL と行データを入れた SQLite ファイル
+ * - src/generated/data.sqlite.gz: 上記を gzip 圧縮したもの
+ *   （ページ側は DecompressionStream で展開して sql.js で開く）
  *
  * ローディング規約はリポジトリ直下の prepare.ts に合わせている:
  * - 曲・アルバムは released 昇順（安定ソート）で ID を振る
@@ -68,6 +69,7 @@ const repoRoot = join(webRoot, "..");
 const dataPath = process.env["IYOWA_DATA_YAML"] ?? join(repoRoot, "data.yaml");
 const schemaPath = process.env["IYOWA_SCHEMA_SQL"] ?? join(repoRoot, "schema.sql");
 const generatedDir = join(webRoot, "src", "generated");
+const sqliteOutPath = join(generatedDir, "data.sqlite");
 const dataOutPath = join(generatedDir, "data.sqlite.gz");
 const metadataOutPath = join(generatedDir, "table_metadata.json");
 
@@ -353,9 +355,8 @@ const tmpDbPath = join(generatedDir, "data.sqlite.tmp");
 const tmpOutPath = `${dataOutPath}.tmp`;
 await Promise.all([rm(tmpDbPath, { force: true }), rm(tmpOutPath, { force: true })]);
 try {
-  const db = new DatabaseSync(tmpDbPath);
-  try {
-    db.exec("PRAGMA foreign_keys = ON;");
+  {
+    using db = new DatabaseSync(tmpDbPath);
     db.exec(ddl);
     for (const [name, metadata] of tableMetadata) {
       const outRows = dataTables[name] ?? [];
@@ -367,15 +368,12 @@ try {
       );
       for (const row of outRows) stmt.run(...row);
     }
-  } finally {
-    db.close();
   }
   await writeFile(tmpOutPath, gzipSync(await readFile(tmpDbPath), { level: 9 }));
   await Promise.all([
     writeFile(metadataOutPath, JSON.stringify({ types: enumTypes, tables: metadataTables }) + "\n"),
     rename(tmpOutPath, dataOutPath),
-    // 旧形式の生成物が残っていると紛らわしいので消す
-    rm(join(generatedDir, "data.sqlite"), { force: true }),
+    rename(tmpDbPath, sqliteOutPath),
   ]);
 } catch (error) {
   await rm(tmpOutPath, { force: true });
@@ -384,6 +382,6 @@ try {
   await rm(tmpDbPath, { force: true });
 }
 console.log(
-  `Generated ${metadataOutPath} and ${dataOutPath}: ${rows.get("song")?.length} songs, ` +
+  `Generated ${metadataOutPath}, ${sqliteOutPath} and ${dataOutPath}: ${rows.get("song")?.length} songs, ` +
     `${rows.get("album")?.length} albums, ${rows.get("singer")?.length} singers`,
 );
