@@ -1313,6 +1313,7 @@ album:
     link:
       youtube: AHK_JW2l_cY
     streaming:
+      spotify: 1XBNJ4XudzAs9NILcE500K
       apple_music: "1573725159"
     track:
       3: "パインドロップ"
@@ -1469,6 +1470,7 @@ album:
     is_guest: true
     released: 2022-11-18
     streaming:
+      spotify: 3pLVT7gr33zjWEDe39Un1x
       apple_music: "1651574972"
     track:
       1: "スペシャろうぜ"
@@ -1485,6 +1487,7 @@ album:
     is_guest: true
     released: 2022-12-16
     streaming:
+      spotify: 11sf0fWvBzX8EafC5z5w2t
       apple_music: "1657316186"
     track:
       1: "マイワンダー"
