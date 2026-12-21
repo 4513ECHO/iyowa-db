@@ -6,8 +6,7 @@
     "./data.sqlite": "./dist/data.sqlite",
     "./data.sqlite.gz": "./dist/data.sqlite.gz",
     "./iyowa.duckdb": "./dist/iyowa.duckdb",
-    "./table_metadata.json": "./dist/table_metadata.json",
-    "./vite": "./src/plugin.ts"
+    "./table_metadata.json": "./dist/table_metadata.json"
   },
   "dependencies": {
     "@duckdb/node-api": "2.0.0-r.1",

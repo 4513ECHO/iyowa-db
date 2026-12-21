@@ -56,8 +56,3 @@ export function buildSqliteArtifacts(prepared: PreparedTables): GeneratedDb {
     tableMetadata: prepared.metadata,
   };
 }
-
-/** data.yaml + schema.sql から SQLite（無圧縮と gzip）とテーブルメタデータを生成する。 */
-export async function generateDb(dataPath: string, schemaPath: string): Promise<GeneratedDb> {
-  return buildSqliteArtifacts(await prepareTables(dataPath, schemaPath));
-}
