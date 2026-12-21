@@ -5,7 +5,6 @@ export default defineConfig({
   plugins: [iyowaDbBuild()],
   run: {
     tasks: {
-      build: "vp build",
       check: ["vp check", "tsc"],
     },
   },
