@@ -1,10 +1,8 @@
-import { mkdtemp, readFile, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite-plus";
-import { generateDb } from "./generate.ts";
-import { writeDuckdb } from "./output_duckdb.ts";
+import { buildSqliteArtifacts, prepareTables } from "./generate.ts";
+import { buildDuckdb } from "./output_duckdb.ts";
 
 const entryId = "virtual:iyowa-db-build-entry";
 const resolvedEntryId = `\0${entryId}`;
@@ -18,6 +16,7 @@ const schemaPath = join(repoRoot, "schema.sql");
  * （data.sqlite / data.sqlite.gz / table_metadata.json）を生成し、
  * build のアセットとして dist/ に出す Vite plugin。
  * 生成物は package.json の exports（iyowa-db-db/iyowa.duckdb 等）で公開する。
+ * どれも共通核の同じ行データから作る。
  *
  * Vite の build には入力が要るため、空の仮想モジュールを入力にし、
  * そのチャンクは生成物に残さない。
@@ -28,6 +27,8 @@ export function iyowaDbBuild(): Plugin {
     apply: "build",
     config: () => ({
       build: {
+        // 生成に失敗したときに旧生成物を残す。生成物は固定名で上書きされる
+        emptyOutDir: false,
         rolldownOptions: { input: entryId },
       },
     }),
@@ -44,7 +45,9 @@ export function iyowaDbBuild(): Plugin {
       for (const fileName of Object.keys(bundle)) {
         delete bundle[fileName];
       }
-      const { sqlite, sqliteGz, tableMetadata } = await generateDb(dataPath, schemaPath);
+      const prepared = await prepareTables(dataPath, schemaPath);
+      const { sqlite, sqliteGz, tableMetadata } = buildSqliteArtifacts(prepared);
+      const duckdb = await buildDuckdb(prepared);
       this.emitFile({ type: "asset", fileName: "data.sqlite", source: sqlite });
       this.emitFile({ type: "asset", fileName: "data.sqlite.gz", source: sqliteGz });
       this.emitFile({
@@ -52,18 +55,7 @@ export function iyowaDbBuild(): Plugin {
         fileName: "table_metadata.json",
         source: `${JSON.stringify(tableMetadata, null, 2)}\n`,
       });
-      const dir = await mkdtemp(join(tmpdir(), "iyowa-duckdb-"));
-      try {
-        const duckdbPath = join(dir, "iyowa.duckdb");
-        await writeDuckdb({ duckdbPath, dataPath, schemaPath });
-        this.emitFile({
-          type: "asset",
-          fileName: "iyowa.duckdb",
-          source: await readFile(duckdbPath),
-        });
-      } finally {
-        await rm(dir, { recursive: true, force: true });
-      }
+      this.emitFile({ type: "asset", fileName: "iyowa.duckdb", source: duckdb });
     },
   };
 }
