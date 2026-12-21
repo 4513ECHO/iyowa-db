@@ -1554,6 +1554,15 @@ album:
     released: 2023-03-07
     track:
       1: "パラレルサーチライト"
+  - title: "パラレルサーチライト"
+    type: "single"
+    is_guest: true
+    released: 2023-03-08
+    streaming:
+      spotify: 2DbcQcJntSVKE46P6tbYQ9
+      apple_music: "1672917841"
+    track:
+      1: "パラレルサーチライト"
   - title: "つづみぐさ"
     type: "single"
     released: 2023-04-06
