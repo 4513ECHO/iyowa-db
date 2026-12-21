@@ -1274,6 +1274,9 @@ album:
     type: "full"
     is_guest: true
     released: 2021-02-01
+    streaming:
+      spotify: 4Hj51MfKZ3TejRxNtHWltS
+      apple_music: "1549477667"
     track:
       10: "モノクロになる前に"
   - title: "たぶん終わり"
@@ -1309,6 +1312,8 @@ album:
     released: 2021-07-21
     link:
       youtube: AHK_JW2l_cY
+    streaming:
+      apple_music: "1573725159"
     track:
       3: "パインドロップ"
   - title: "きゅうくらりん"
@@ -1332,6 +1337,9 @@ album:
   - title: "EXIT TUNES PRESENTS Vocalodelight feat. 初音ミク"
     type: "compilation"
     released: 2021-12-15
+    streaming:
+      spotify: 36a5aim26DqxNOMh9g8GwJ
+      apple_music: "1597711836"
     track:
       7: "IMAWANOKIWA"
       20: "ヴィラン (いよわ アレンジ)"
@@ -1406,6 +1414,9 @@ album:
     released: 2022-09-28
     link:
       youtube: VE0HDT6cVzQ
+    streaming:
+      spotify: 1sJvXdzjZ7FYbftQyPDZBc
+      apple_music: "1643459416"
     track:
       10: "スーパーレア"
   - title: "AKUMA！"
@@ -1512,12 +1523,18 @@ album:
     type: "full"
     is_guest: true
     released: 2023-01-25
+    streaming:
+      spotify: 2b5hDDRJUM45aP3UYm2njw
+      apple_music: "1838904936"
     track:
       4: "ドロップレット meets いよわ"
   - title: "fruitful spring"
     type: "full"
     is_guest: true
     released: 2023-01-25
+    streaming:
+      spotify: 4pXEaekMG4wN2fVw5Sr3l2
+      apple_music: "1664002153"
     track:
       4: "わだちの花"
   - title: "名取さなミュージックコレクション Vol.3"
@@ -1550,6 +1567,8 @@ album:
   - title: "音楽的同位体 星界 1st COMPILATION ALBUM メタファー"
     type: "compilation"
     released: 2023-04-29
+    streaming:
+      spotify: 4Kmwm6vDGnYyBQtX2Dc7Pg
     track:
       14: "異星にいこうね"
   - title: "白と花束"
@@ -1561,6 +1580,9 @@ album:
   - title: "音楽的同位体 裏命 1st COMPILATION ALBUM パラノーマル"
     type: "compilation"
     released: 2023-06-07
+    streaming:
+      spotify: 2XLBmwzjSbr5XveyUflzuY
+      apple_music: "1687250360"
     track:
       26: "地球の裏"
   - title: "完全変態"
@@ -1575,12 +1597,17 @@ album:
     type: "ep"
     is_guest: true
     released: 2023-08-23
+    streaming:
+      apple_music: "1701375324"
     track:
       4: "マイワンダー"
   - title: "ハイヒール"
     type: "single"
     is_guest: true
     released: 2023-09-20
+    streaming:
+      spotify: 3enycFNjqMDjNRXgL9D6td
+      apple_music: "1706064995"
     track:
       1: "ハイヒール"
   - title: "Launchvox"
@@ -1692,12 +1719,18 @@ album:
     type: "full"
     is_guest: true
     released: 2024-07-17
+    streaming:
+      spotify: 2Z7eLEysCGjiylp4Osf4UK
+      apple_music: "1754098653"
     track:
       9: "ハイヒール"
   - title: "ファイアঌフライ"
     type: "single"
     is_guest: true
     released: 2024-08-21
+    streaming:
+      spotify: 2B3JFBQVHjULXLQgFRSVPP
+      apple_music: "1761945982"
     track:
       1: "ファイアঌフライ"
   - title: "fiction"
@@ -1706,6 +1739,9 @@ album:
     released: 2024-09-11
     link:
       youtube: AivBguiqM8M
+    streaming:
+      spotify: 3dm6hm5fIlA9UW4pdcyPTc
+      apple_music: "1764239813"
     track:
       9: "勝手に生きましょ"
   - title: "刹那の正体"
@@ -1729,6 +1765,8 @@ album:
     released: 2024-11-06
     link:
       youtube: p6C2b-ULRGU
+    streaming:
+      apple_music: "1775612294"
     track:
       9: "ファイアঌフライ"
   - title: "ポケモン feat. 初音ミク Project VOLTAGE 18 Types/Songs Collection"
