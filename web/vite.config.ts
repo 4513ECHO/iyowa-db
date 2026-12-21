@@ -75,12 +75,6 @@ function i18nHtml(): Plugin {
 
 export default defineConfig({
   plugins: [tailwindcss(), i18nHtml(), cloudflare()],
-  lint: {
-    options: {
-      typeAware: true,
-      typeCheck: true,
-    },
-  },
   run: {
     tasks: {
       dev: {
@@ -88,10 +82,7 @@ export default defineConfig({
         dependsOn: ["iyowa-db-gen#build"],
         cache: false,
       },
-      build: {
-        command: "vp build",
-        dependsOn: ["iyowa-db-gen#build"],
-      },
+      build: "vp build",
       check: {
         command: ["vp check", "tsc"],
         dependsOn: ["iyowa-db-gen#build"],
