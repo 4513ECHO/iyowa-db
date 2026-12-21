@@ -1,5 +1,5 @@
 import "./style.css";
-import type { JSX } from "jsx-dom/min";
+import type { JSX, MouseEventHandler } from "jsx-dom/min";
 import { buildDb, initDb, runQuery, tableMetadata, type QueryResult } from "./db.ts";
 import { currentLang, t, type MessageKey } from "./i18n.ts";
 
@@ -245,7 +245,8 @@ function resultsView(results: QueryResult[]): JSX.Element {
 
 function tablesView(onCopy: (text: string) => void, onPeek: (table: string) => void): JSX.Element {
   const copy =
-    (text: string) => (event: { preventDefault: () => void; stopPropagation: () => void }) => {
+    (text: string): MouseEventHandler<HTMLButtonElement> =>
+    (event) => {
       event.preventDefault();
       event.stopPropagation();
       onCopy(text);
@@ -498,6 +499,8 @@ async function main(): Promise<void> {
 
   el("run").addEventListener("click", () => run(editor.value));
   editor.addEventListener("keydown", (event) => {
+    // Safari では変換確定の keydown で isComposing が false になるため、keyCode 229 も見る
+    if (event.isComposing || event.keyCode === 229) return;
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault();
       run(editor.value);
