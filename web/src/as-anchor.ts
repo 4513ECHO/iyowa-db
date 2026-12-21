@@ -8,6 +8,8 @@ export const PLATFORM_URLS: Record<string, string> = {
   booth: "https://booth.pm/ja/items/",
   piapro: "https://piapro.jp/t/",
   linkcore: "https://linkco.re/",
+  spotify: "https://open.spotify.com/album/",
+  apple_music: "https://music.apple.com/jp/album/",
 };
 
 export function asAnchor(
