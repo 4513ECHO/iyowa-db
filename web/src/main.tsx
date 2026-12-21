@@ -294,6 +294,23 @@ function tablesView(onCopy: (text: string) => void, onPeek: (table: string) => v
   ) as JSX.Element;
 }
 
+/* ---- 型一覧 ---- */
+
+function typesView(): JSX.Element {
+  return (
+    <ul>
+      {Object.entries(tableMetadata.types).map(([name, values]) => (
+        <li class="border-be border-border pi-s-2 pb-s-2">
+          <p class="font-mono font-semibold">{name}</p>
+          <p class="font-mono text-sm text-fg-muted">
+            {values.map((value) => `'${value}'`).join(", ")}
+          </p>
+        </li>
+      ))}
+    </ul>
+  ) as JSX.Element;
+}
+
 /* ---- アプリ ---- */
 
 function el<T extends HTMLElement>(id: string): T {
@@ -362,6 +379,7 @@ function run(query: string): void {
     }
     if (history[0] !== query) {
       history = [query, ...history].slice(0, 20);
+      el<HTMLDivElement>("types").replaceChildren(typesView());
       renderHistory();
     }
   } catch (error) {

@@ -17,14 +17,16 @@ export interface TableMetadata {
 
 export interface GeneratedTableMetadata {
   ddl: string;
+  /** ENUM 型名 → 値リスト */
+  types: Record<string, string[]>;
   tables: Record<string, TableMetadata>;
 }
 
 /** テーブル名 → 行データ */
 export type GeneratedData = Record<string, (string | number | null)[][]>;
 
-export const tableMetadata = generatedMetadata as unknown as GeneratedTableMetadata;
-export const data = generatedData as unknown as GeneratedData;
+export const tableMetadata: GeneratedTableMetadata = generatedMetadata;
+export const data: GeneratedData = generatedData;
 
 let SQL: Awaited<ReturnType<typeof initSqlJs>> | null = null;
 let db: Database | null = null;

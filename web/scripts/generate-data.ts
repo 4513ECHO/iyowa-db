@@ -1,7 +1,7 @@
 /**
  * data.yaml + schema.sql から、Web サイト用の JSON を生成する。
- * - src/generated/table_metadata.json: SQLite 用 DDL と、テーブルごとの
- *   列（名前・型・制約）とテーブル制約
+ * - src/generated/table_metadata.json: SQLite 用 DDL、ENUM 型の値リスト、
+ *   テーブルごとの列（名前・型・制約）とテーブル制約
  * - src/generated/data.json: テーブルごとの行データ
  *
  * ローディング規約はリポジトリ直下の prepare.ts に合わせている:
@@ -19,6 +19,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { hasLength } from "ts-array-length";
 import { parse } from "yaml";
 
 interface WorkEntry {
@@ -72,13 +73,25 @@ function toDateString(value: string | Date): string {
   return String(value).slice(0, 10);
 }
 
+/** schema.sql の CREATE TYPE ... AS ENUM から型名 → 値リストを取り出す。 */
+function extractEnumTypes(schema: string): Map<string, string[]> {
+  const enums = new Map<string, string[]>();
+  for (const match of schema.matchAll(/CREATE TYPE (\w+) AS ENUM \(([^)]*)\);/g)) {
+    if (!hasLength(match, 3)) continue;
+    const [, name, values] = match;
+    enums.set(
+      name,
+      [...values.matchAll(/'((?:[^']|'')*)'/g)].flatMap((value) =>
+        hasLength(value, 2) ? [value[1].replaceAll("''", "'")] : [],
+      ),
+    );
+  }
+  return enums;
+}
+
 /** DuckDB 用 schema.sql を SQLite (sql.js) で実行できる DDL に変換する。 */
 function toSqliteDdl(schema: string): string {
-  const enums = new Map<string, string>();
-  for (const match of schema.matchAll(/CREATE TYPE (\w+) AS ENUM \(([^)]*)\);/g)) {
-    const [, name, values] = match;
-    if (name !== undefined && values !== undefined) enums.set(name, values);
-  }
+  const enums = extractEnumTypes(schema);
 
   const lines: string[] = [];
   for (const rawLine of schema.split("\n")) {
@@ -90,13 +103,12 @@ function toSqliteDdl(schema: string): string {
 
     // ENUM / BOOLEAN 列は TEXT / INTEGER + CHECK 制約に置き換える
     const column = line.match(/^(\s*)(\w+)\s+(\w+)(.*)$/);
-    if (column) {
+    if (column && hasLength(column, 5)) {
       const [, indent, name, type, rest] = column;
-      if (indent === undefined || name === undefined || type === undefined || rest === undefined) {
-        lines.push(line);
-        continue;
-      }
-      const enumValues = enums.get(type);
+      const enumValues = enums
+        .get(type)
+        ?.map((value) => `'${value.replaceAll("'", "''")}'`)
+        .join(", ");
       if (enumValues !== undefined) {
         const suffix = rest.replace(/,?\s*(--.*)?$/, "");
         const comma = rest.includes(",") ? "," : "";
@@ -131,15 +143,16 @@ interface TableMetadata {
 }
 
 /**
- * SQLite 用 DDL の CREATE TABLE から、列（名前・型・制約）と
- * テーブル制約を取り出す。ページ側のテーブル詳細表示はこの構造化
- * データをそのまま使う。
+ * 元の schema.sql の CREATE TABLE から、列（名前・型・制約）と
+ * テーブル制約を取り出す。型表示は SQLite 変換後（DATE → TEXT 等）
+ * ではなく元の型名（DATE / BOOLEAN / ENUM 型名等）にする。
+ * ページ側のテーブル詳細表示はこの構造化データをそのまま使う。
  */
-function extractTableMetadata(ddl: string): Map<string, TableMetadata> {
+function extractTableMetadata(schema: string): Map<string, TableMetadata> {
   const tables = new Map<string, TableMetadata>();
-  for (const match of ddl.matchAll(/CREATE TABLE (\w+) \(([\s\S]*?)\n\);/g)) {
+  for (const match of schema.matchAll(/CREATE TABLE (\w+) \(([\s\S]*?)\n\);/g)) {
+    if (!hasLength(match, 3)) continue;
     const [, tableName, body] = match;
-    if (tableName === undefined || body === undefined) continue;
     const columns: ColumnMetadata[] = [];
     const tableConstraints: string[] = [];
     for (const rawLine of body.split("\n")) {
@@ -154,20 +167,20 @@ function extractTableMetadata(ddl: string): Map<string, TableMetadata> {
         continue;
       }
       const column = line.match(/^(\w+)\s+(\w+)(.*)$/);
-      if (!column) continue;
+      if (!column || !hasLength(column, 4)) continue;
       const [, name, type, rest] = column;
-      if (name === undefined || type === undefined || rest === undefined) continue;
       const constraints: string[] = [];
       if (/\bPRIMARY KEY\b/.test(rest)) constraints.push("PRIMARY KEY");
       const ref = rest.match(/\bREFERENCES\s+(\w+)\((\w+)\)/);
-      if (ref?.[1] !== undefined && ref[2] !== undefined)
-        constraints.push(`FOREIGN KEY → ${ref[1]}(${ref[2]})`);
+      if (ref && hasLength(ref, 3)) constraints.push(`FOREIGN KEY → ${ref[1]}(${ref[2]})`);
       if (/\bNOT NULL\b/.test(rest)) constraints.push("NOT NULL");
       if (/\bUNIQUE\b/.test(rest)) constraints.push("UNIQUE");
       const check = rest.match(/\bCHECK\s*(\([\s\S]*\))\s*(--.*)?$/);
-      if (check?.[1] !== undefined) constraints.push(`CHECK ${check[1]}`);
+      if (check && hasLength(check, 3)) constraints.push(`CHECK ${check[1]}`);
       const def = rest.match(/\bDEFAULT\s+(\S+)/);
-      if (def?.[1] !== undefined) constraints.push(`DEFAULT ${def[1]}`);
+      // SEQUENCE の nextval は SQLite 側に無い実装詳細なので表示しない
+      if (def && hasLength(def, 2) && !def[1].startsWith("nextval("))
+        constraints.push(`DEFAULT ${def[1]}`);
       columns.push({ name, type, constraints });
     }
     tables.set(tableName, { columns, tableConstraints });
@@ -304,7 +317,8 @@ const [dataText, schemaText] = await Promise.all([
 ]);
 const data = parse(dataText) as Data;
 const ddl = toSqliteDdl(schemaText);
-const tableMetadata = extractTableMetadata(ddl);
+const enumTypes = Object.fromEntries(extractEnumTypes(schemaText));
+const tableMetadata = extractTableMetadata(schemaText);
 const rows = buildTables(data);
 
 const metadataTables: Record<string, TableMetadata> = {};
@@ -326,7 +340,10 @@ for (const [name, metadata] of tableMetadata) {
 
 await mkdir(generatedDir, { recursive: true });
 await Promise.all([
-  writeFile(metadataOutPath, JSON.stringify({ ddl, tables: metadataTables }) + "\n"),
+  writeFile(
+    metadataOutPath,
+    JSON.stringify({ ddl, types: enumTypes, tables: metadataTables }) + "\n",
+  ),
   writeFile(dataOutPath, JSON.stringify(dataTables) + "\n"),
 ]);
 console.log(

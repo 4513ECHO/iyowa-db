@@ -15,6 +15,7 @@ const ja = {
   samplesHeading: "サンプルクエリ",
   tablesHeading: "テーブル",
   tablesHint: "行をタップでカラム表示、テーブル名・カラム名をタップでコピーできます。",
+  typesHeading: "型",
   historyHeading: "履歴",
   clear: "クリア",
   footerBefore:
@@ -57,6 +58,7 @@ const en: Record<MessageKey, string> = {
   samplesHeading: "Sample queries",
   tablesHeading: "Tables",
   tablesHint: "Tap a row to show its columns. Tap a table or column name to copy it.",
+  typesHeading: "Types",
   historyHeading: "History",
   clear: "Clear",
   footerBefore:
