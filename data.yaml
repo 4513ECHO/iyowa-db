@@ -1371,6 +1371,8 @@ album:
     type: "full"
     is_guest: true
     released: 2021-12-22
+    streaming:
+      apple_music: "1688513297"
     track:
       3: "私論理 (いよわ Remix)"
   - title: "KDHRemix"
@@ -1379,6 +1381,8 @@ album:
     released: 2022-01-26
     link:
       youtube: n12nH6c3_GA
+    streaming:
+      apple_music: "1604333248"
     track:
       2: "GROOVY MUSIC TAPE [いよわ Remix]"
   - title: "a look front"
@@ -1464,6 +1468,8 @@ album:
     type: "single"
     is_guest: true
     released: 2022-11-18
+    streaming:
+      apple_music: "1651574972"
     track:
       1: "スペシャろうぜ"
   - title: "はっぴーらいふ"
@@ -1478,6 +1484,8 @@ album:
     type: "single"
     is_guest: true
     released: 2022-12-16
+    streaming:
+      apple_music: "1657316186"
     track:
       1: "マイワンダー"
   - title: "透き通るは心の窓か"
@@ -1575,6 +1583,8 @@ album:
     type: "full"
     is_guest: true
     released: 2023-05-24
+    streaming:
+      apple_music: "1684675050"
     track:
       3: "残滓"
   - title: "音楽的同位体 裏命 1st COMPILATION ALBUM パラノーマル"
@@ -1844,6 +1854,8 @@ album:
     released: 2025-02-19
     link:
       youtube: MfK5GDg25kQ
+    streaming:
+      apple_music: "1791041440"
     track:
       6: "寝言は寝て言え"
   - title: "知声の輪っか４"
@@ -1930,6 +1942,9 @@ album:
     type: "single"
     is_guest: true
     released: 2026-01-28
+    streaming:
+      spotify: 5a9kk4f1hkLbabTVP0Zhy2
+      apple_music: "1871112467"
     track:
       1: "みちなるひろがる"
   - title: "全部俺 PART III"
@@ -1949,6 +1964,8 @@ album:
     released: 2026-07-22
     link:
       youtube: d4TzLZZaeac
+    streaming:
+      apple_music: "6780835589"
     track:
       2: "ウソなんてひとつも"
   - title: "鬼ごっこ"
