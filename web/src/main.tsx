@@ -493,7 +493,7 @@ async function main(): Promise<void> {
   const langSwitcher = el("lang-switcher");
   langSwitcher.addEventListener("change", () => {
     const lang = langSwitcher.value;
-    document.cookie = `language=${lang}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax; Secure`;
+    document.cookie = `language=${lang}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Strict; Secure`;
     if (lang !== currentLang()) location.href = `/${lang}`;
   });
 

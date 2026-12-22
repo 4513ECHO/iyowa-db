@@ -7,7 +7,6 @@ app.use(
   "/",
   languageDetector({
     order: ["cookie", "header"],
-    lookupCookie: "language",
     supportedLanguages: ["ja", "en"],
     fallbackLanguage: "en",
     caches: false,
