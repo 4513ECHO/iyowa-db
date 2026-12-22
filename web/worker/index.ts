@@ -9,7 +9,7 @@ app.use(
     order: ["cookie", "header"],
     supportedLanguages: ["ja", "en"],
     fallbackLanguage: "en",
-    caches: false,
+    cookieOptions: { httpOnly: false },
   }),
 );
 
