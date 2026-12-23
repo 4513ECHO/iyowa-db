@@ -274,7 +274,7 @@ function tablesView(onCopy: (text: string) => void, onPeek: (table: string) => v
                     {col.name}
                   </button>
                   <span class="font-mono text-sm text-fg-muted">
-                    {col.enumValues ? `${col.type} (ENUM)` : col.type}
+                    {Object.hasOwn(tableMetadata.enums, col.type) ? `${col.type} (ENUM)` : col.type}
                   </span>
                   {col.constraints.map((c) => (
                     <span class="constraint font-mono">{c}</span>
@@ -309,7 +309,7 @@ function tablesView(onCopy: (text: string) => void, onPeek: (table: string) => v
 function typesView(): JSX.Element {
   return (
     <ul>
-      {Object.entries(tableMetadata.types).map(([name, values]) => (
+      {Object.entries(tableMetadata.enums).map(([name, values]) => (
         <li class="border-be border-border pi-s-2 pb-s-2">
           <p class="font-mono font-semibold">{name}</p>
           <p class="font-mono text-sm text-fg-muted">

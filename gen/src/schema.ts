@@ -57,8 +57,6 @@ export function toSqliteDdl(schema: string): string {
 export interface ColumnMetadata {
   name: string;
   type: string;
-  /** ENUM 型の列だけが持つ */
-  enumValues?: string[];
   constraints: string[];
 }
 
@@ -74,7 +72,6 @@ export interface TableMetadata {
  * ページ側のテーブル詳細表示はこの構造化データをそのまま使う。
  */
 export function extractTableMetadata(schema: string): Map<string, TableMetadata> {
-  const enums = extractEnumTypes(schema);
   const tables = new Map<string, TableMetadata>();
   for (const match of schema.matchAll(/CREATE TABLE (\w+) \(([\s\S]*?)\n\);/g)) {
     if (!hasLength(match, 3)) continue;
@@ -105,8 +102,7 @@ export function extractTableMetadata(schema: string): Map<string, TableMetadata>
       if (check && hasLength(check, 3)) constraints.push(`CHECK ${check[1]}`);
       const def = rest.match(/\bDEFAULT\s+(\S+)/);
       if (def && hasLength(def, 2)) constraints.push(`DEFAULT ${def[1]}`);
-      const enumValues = enums.get(type);
-      columns.push({ name, type, ...(enumValues && { enumValues }), constraints });
+      columns.push({ name, type, constraints });
     }
     tables.set(tableName, { columns, tableConstraints });
   }

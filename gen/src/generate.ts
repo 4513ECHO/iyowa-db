@@ -8,7 +8,7 @@ import { projectRows } from "./validate.ts";
 
 export interface GeneratedTableMetadata {
   /** ENUM 型名 → 値リスト */
-  types: Record<string, string[]>;
+  enums: Record<string, string[]>;
   tables: Record<string, TableMetadata & { rowCount: number }>;
 }
 
@@ -41,7 +41,7 @@ export async function prepareTables(dataPath: string, schemaPath: string): Promi
     tableMetadata,
     tables,
     metadata: {
-      types: Object.fromEntries(extractEnumTypes(schemaText)),
+      enums: Object.fromEntries(extractEnumTypes(schemaText)),
       tables: metadataTables,
     },
   };

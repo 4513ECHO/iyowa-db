@@ -7,7 +7,6 @@ import { asAnchor } from "./as-anchor.ts";
 export interface ColumnMetadata {
   name: string;
   type: string;
-  enumValues?: string[];
   constraints: string[];
 }
 
@@ -19,7 +18,7 @@ export interface TableMetadata {
 
 export interface GeneratedTableMetadata {
   /** ENUM 型名 → 値リスト */
-  types: Record<string, string[]>;
+  enums: Record<string, string[]>;
   tables: Record<string, TableMetadata>;
 }
 
