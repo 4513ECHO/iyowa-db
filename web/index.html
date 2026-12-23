@@ -52,13 +52,21 @@ ORDER BY released, id;</textarea>
 
           <section aria-labelledby="tables-heading" class="mbs-s2">
             <h2 id="tables-heading" class="text-lg font-bold">{{tablesHeading}}</h2>
-            <p class="mbs-s-3 text-sm text-fg-muted">{{tablesHint}}</p>
+            <p class="mbs-s-3 text-sm text-fg-muted">{{tablesDescription}}</p>
             <div id="tables" class="mbs-s-1"></div>
           </section>
 
           <section aria-labelledby="types-heading" class="mbs-s2">
             <h2 id="types-heading" class="text-lg font-bold">{{typesHeading}}</h2>
             <div id="types" class="mbs-s-1"></div>
+          </section>
+
+          <section aria-labelledby="functions-heading" class="mbs-s2">
+            <h2 id="functions-heading" class="text-lg font-bold">{{functionsHeading}}</h2>
+            <dl class="mbs-s-1 text-sm">
+              <dt><code class="font-mono">as_anchor(platform, link, text?)</code></dt>
+              <dd class="text-fg-muted">{{asAnchorDescription}}</dd>
+            </dl>
           </section>
 
           <section aria-labelledby="history-heading" class="mbs-s2">
@@ -70,13 +78,6 @@ ORDER BY released, id;</textarea>
           </section>
         </div>
       </div>
-
-      <footer class="mbs-s3 border-bs border-border pbs-s0 text-xs text-fg-muted">
-        <p>
-          {{footerBefore}}<code class="font-mono">as_anchor(platform, link, text?)</code
-          >{{footerAfter}}
-        </p>
-      </footer>
     </main>
     <div id="toast" class="toast" role="status" hidden></div>
     <script type="module" src="/src/main.tsx"></script>

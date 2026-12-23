@@ -7,6 +7,7 @@ import { asAnchor } from "./as-anchor.ts";
 export interface ColumnMetadata {
   name: string;
   type: string;
+  enumValues?: string[];
   constraints: string[];
 }
 

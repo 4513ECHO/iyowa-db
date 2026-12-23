@@ -273,7 +273,9 @@ function tablesView(onCopy: (text: string) => void, onPeek: (table: string) => v
                   <button type="button" class="name-btn" onClick={copy(col.name)}>
                     {col.name}
                   </button>
-                  <span class="font-mono text-sm text-fg-muted">{col.type}</span>
+                  <span class="font-mono text-sm text-fg-muted">
+                    {col.enumValues ? `${col.type} (ENUM)` : col.type}
+                  </span>
                   {col.constraints.map((c) => (
                     <span class="constraint font-mono">{c}</span>
                   ))}
