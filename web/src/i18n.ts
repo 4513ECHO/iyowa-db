@@ -3,6 +3,7 @@ export type Lang = "ja" | "en";
 export const LANGS: Lang[] = ["ja", "en"];
 
 const ja = {
+  title: "いよわ楽曲データベース",
   description: "いよわの曲・アルバム・歌い手のデータを、ブラウザ上でSQLを使って検索できます。",
   intro: "いよわの曲・アルバム・歌い手をSQLで検索できます。",
   loading: "読み込み中…",
@@ -46,6 +47,7 @@ const ja = {
 export type MessageKey = keyof typeof ja;
 
 const en: Record<MessageKey, string> = {
+  title: "Iyowa Song Database",
   description: "Search the iyowa song, album, and singer database with SQL in your browser.",
   intro: "Search iyowa song, album, and singer data with SQL.",
   loading: "Loading…",

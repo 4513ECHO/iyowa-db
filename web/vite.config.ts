@@ -4,6 +4,10 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type Plugin } from "vite-plus";
 import { LANGS, messages, type Lang } from "./src/i18n.ts";
 
+const SITE_URL = "https://iyowa-db.4513echo.dev";
+
+const OG_LOCALES: Record<Lang, string> = { ja: "ja_JP", en: "en_US" };
+
 /* index.html is a single template with {{key}} placeholders. The build
    emits ja.html and en.html from it, which Workers Assets serves at
    /ja and /en; the dev server renders the language named by the URL
@@ -18,6 +22,9 @@ function renderHtml(template: string, lang: Lang): string {
     ...messages[lang],
     lang,
     langOptions,
+    siteUrl: SITE_URL,
+    ogLocale: OG_LOCALES[lang],
+    ogLocaleAlternate: OG_LOCALES[lang === "ja" ? "en" : "ja"],
   };
   const html = template.replace(/\{\{(\w+)\}\}/g, (match, key: string) => values[key] ?? match);
   if (html.includes("{{")) throw new Error(`Unresolved placeholder in ${lang} HTML`);
