@@ -24,7 +24,6 @@ function renderHtml(template: string, lang: Lang): string {
     langOptions,
     siteUrl: SITE_URL,
     ogLocale: OG_LOCALES[lang],
-    ogLocaleAlternate: OG_LOCALES[lang === "ja" ? "en" : "ja"],
   };
   const html = template.replace(/\{\{(\w+)\}\}/g, (match, key: string) => values[key] ?? match);
   if (html.includes("{{")) throw new Error(`Unresolved placeholder in ${lang} HTML`);
