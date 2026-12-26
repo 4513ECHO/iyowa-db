@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <link rel="canonical" href="{{siteUrl}}/{{lang}}" />
+    <link rel="alternate" hreflang="ja" href="{{siteUrl}}/ja" />
+    <link rel="alternate" hreflang="en" href="{{siteUrl}}/en" />
+    <link rel="alternate" hreflang="x-default" href="{{siteUrl}}/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:url" content="{{siteUrl}}/{{lang}}" />
+    <meta property="og:locale" content="{{ogLocale}}" />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <main class="mi-auto max-inline-page pi-s0 pb-s2 sm:pi-s1">
+      <header class="mbe-s2">
+        <div class="flex items-baseline justify-between gap-s1">
+          <h1 class="text-2xl font-bold">iyowa-db SQL</h1>
+          <select id="lang-switcher" class="btn" aria-label="{{switchLabel}}">
+            {{langOptions}}
+          </select>
+        </div>
+        <p class="mbs-s-3 text-sm text-fg-muted">{{intro}}</p>
+        <ul id="stats" class="mbs-s0 flex flex-wrap gap-x-s1 gap-y-s-3 text-sm">
+          <li class="text-fg-muted">{{loading}}</li>
+        </ul>
+      </header>
+
+      <div class="sidebar">
+        <section aria-labelledby="editor-heading" class="sidebar-main">
+          <h2 id="editor-heading" class="sr-only">{{editorHeading}}</h2>
+          <textarea id="editor" class="editor" rows="7" spellcheck="false" aria-label="SQL">
+SELECT title, released, ss.singer
+FROM song
+LEFT JOIN (
+  SELECT song_id, group_concat(singer.name, '・') AS singer
+  FROM song_singer
+  LEFT JOIN singer ON singer.id = song_singer.singer_id
+  GROUP BY song_id
+) AS ss ON ss.song_id = song.id
+ORDER BY released, id;</textarea>
+          <div class="mbs-s-1 flex flex-wrap items-center gap-s-2">
+            <button id="run" class="btn btn-run" type="button">{{run}}</button>
+            <button id="download" class="btn" type="button" disabled>{{download}}</button>
+            <button id="reset" class="btn" type="button">{{reset}}</button>
+            <span class="text-xs text-fg-muted">{{shortcut}}</span>
+          </div>
+          <p id="status" class="mbs-s-1 text-sm" role="status"></p>
+          <div id="results" class="mbs-s-2 overflow-x-auto"></div>
+        </section>
+
+        <div class="sidebar-side">
+          <section aria-labelledby="samples-heading">
+            <h2 id="samples-heading" class="text-lg font-bold">{{samplesHeading}}</h2>
+            <div id="samples" class="mbs-s-1 flex flex-col gap-s-2"></div>
+          </section>
+
+          <section aria-labelledby="tables-heading" class="mbs-s2">
+            <h2 id="tables-heading" class="text-lg font-bold">{{tablesHeading}}</h2>
+            <p class="mbs-s-3 text-sm text-fg-muted">{{tablesDescription}}</p>
+            <div id="tables" class="mbs-s-1"></div>
+          </section>
+
+          <section aria-labelledby="types-heading" class="mbs-s2">
+            <h2 id="types-heading" class="text-lg font-bold">{{typesHeading}}</h2>
+            <div id="types" class="mbs-s-1"></div>
+          </section>
+
+          <section aria-labelledby="functions-heading" class="mbs-s2">
+            <h2 id="functions-heading" class="text-lg font-bold">{{functionsHeading}}</h2>
+            <dl class="mbs-s-1 text-sm">
+              <dt><code class="font-mono">as_anchor(platform, link, text?)</code></dt>
+              <dd class="text-fg-muted">{{asAnchorDescription}}</dd>
+            </dl>
+          </section>
+
+          <section aria-labelledby="history-heading" class="mbs-s2">
+            <div class="flex items-center gap-s-1">
+              <h2 id="history-heading" class="text-lg font-bold">{{historyHeading}}</h2>
+              <button id="history-clear" class="btn" type="button">{{clear}}</button>
+            </div>
+            <div id="history" class="mbs-s-1 flex flex-col gap-s-2"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
