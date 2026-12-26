@@ -1,8 +1,10 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 import type { Plugin } from "vite-plus";
-import { buildSqliteArtifacts, prepareTables } from "./generate.ts";
 import { buildDuckdb } from "./duckdb.ts";
+import { prepareTables } from "./generate.ts";
+import { buildSqlite } from "./sqlite.ts";
 
 const entryId = "virtual:iyowa-db-build-entry";
 const resolvedEntryId = `\0${entryId}`;
@@ -46,17 +48,21 @@ export function iyowaDbBuild(): Plugin {
         delete bundle[fileName];
       }
       const prepared = await prepareTables(dataPath, schemaPath);
-      const { sqlite, sqliteGz, tableMetadata } = buildSqliteArtifacts(prepared);
+      const sqlite = buildSqlite(prepared);
       const duckdb = await buildDuckdb(prepared);
       console.log(`Inserted ${prepared.tables.get("singer")?.length ?? 0} singers`);
       console.log(`Inserted ${prepared.tables.get("song")?.length ?? 0} songs`);
       console.log(`Inserted ${prepared.tables.get("album")?.length ?? 0} albums`);
       this.emitFile({ type: "asset", fileName: "data.sqlite", source: sqlite });
-      this.emitFile({ type: "asset", fileName: "data.sqlite.gz", source: sqliteGz });
+      this.emitFile({
+        type: "asset",
+        fileName: "data.sqlite.gz",
+        source: gzipSync(sqlite, { level: 9 }),
+      });
       this.emitFile({
         type: "asset",
         fileName: "table_metadata.json",
-        source: `${JSON.stringify(tableMetadata, null, 2)}\n`,
+        source: `${JSON.stringify(prepared.metadata, null, 2)}\n`,
       });
       this.emitFile({ type: "asset", fileName: "iyowa.duckdb", source: duckdb });
     },

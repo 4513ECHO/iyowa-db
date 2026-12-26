@@ -1,8 +1,6 @@
 import { readFile } from "node:fs/promises";
-import { gzipSync } from "node:zlib";
 import { buildTables, type Value } from "./build_tables.ts";
 import { loadData } from "./data.ts";
-import { buildSqlite } from "./sqlite.ts";
 import { extractEnumTypes, extractTableMetadata, type TableMetadata } from "./schema.ts";
 import { projectRows } from "./validate.ts";
 
@@ -10,12 +8,6 @@ export interface GeneratedTableMetadata {
   /** ENUM 型名 → 値リスト */
   types: Record<string, string[]>;
   tables: Record<string, TableMetadata & { rowCount: number }>;
-}
-
-export interface GeneratedDb {
-  sqlite: Uint8Array;
-  sqliteGz: Uint8Array;
-  tableMetadata: GeneratedTableMetadata;
 }
 
 /**
@@ -44,15 +36,5 @@ export async function prepareTables(dataPath: string, schemaPath: string): Promi
       types: Object.fromEntries(extractEnumTypes(schemaText)),
       tables: metadataTables,
     },
-  };
-}
-
-/** 組み立て済みの行データから SQLite（無圧縮と gzip）とテーブルメタデータを作る。 */
-export function buildSqliteArtifacts(prepared: PreparedTables): GeneratedDb {
-  const sqlite = buildSqlite(prepared);
-  return {
-    sqlite,
-    sqliteGz: gzipSync(sqlite, { level: 9 }),
-    tableMetadata: prepared.metadata,
   };
 }
