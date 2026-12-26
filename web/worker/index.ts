@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { languageDetector } from "hono/language";
+import { LANGS } from "../src/i18n.ts";
 
 const app = new Hono();
 
@@ -7,7 +8,7 @@ app.use(
   "/",
   languageDetector({
     order: ["cookie", "header"],
-    supportedLanguages: ["ja", "en"],
+    supportedLanguages: [...LANGS],
     fallbackLanguage: "en",
     cookieOptions: { httpOnly: false },
   }),

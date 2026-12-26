@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type Plugin } from "vite-plus";
@@ -44,11 +45,11 @@ function i18nHtml(): Plugin {
       handler(server) {
         server.middlewares.use((req, res, next) => {
           const url = req.url ?? "";
-          if (!/^\/(?:ja|en)(?:\.html|\/)?(?:\?|$)/.test(url)) {
+          if (!new RegExp(`^/(?:${LANGS.join("|")})(?:\\.html|/)?(?:\\?|$)`).test(url)) {
             next();
             return;
           }
-          const template = readFileSync("index.html", "utf8");
+          const template = readFileSync(join(import.meta.dirname, "index.html"), "utf8");
           void server.transformIndexHtml(url, template, url).then((html) => {
             res.setHeader("Content-Type", "text/html; charset=utf-8");
             res.end(html);
@@ -58,7 +59,10 @@ function i18nHtml(): Plugin {
     },
     transformIndexHtml(html, ctx) {
       if (!ctx.server) return html;
-      const lang: Lang = /^\/en(?:\.html|\/|\?|$)/.test(ctx.originalUrl ?? "") ? "en" : "ja";
+      const lang: Lang =
+        LANGS.find((code) =>
+          new RegExp(`^/${code}(?:\\.html|/)?(?:\\?|$)`).test(ctx.originalUrl ?? ""),
+        ) ?? "ja";
       return renderHtml(html, lang);
     },
     generateBundle(_options, bundle) {

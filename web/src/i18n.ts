@@ -1,6 +1,6 @@
-export type Lang = "ja" | "en";
+export const LANGS = ["ja", "en"] as const;
 
-export const LANGS: Lang[] = ["ja", "en"];
+export type Lang = (typeof LANGS)[number];
 
 const ja = {
   title: "いよわ楽曲データベース",

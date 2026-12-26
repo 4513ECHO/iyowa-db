@@ -1,9 +1,8 @@
 import "./style.css";
 import type { JSX, MouseEventHandler } from "jsx-dom/min";
+import type { SqlValue } from "sql.js";
 import { buildDb, initDb, runQuery, tableMetadata, type QueryResult } from "./db.ts";
 import { currentLang, t, type MessageKey } from "./i18n.ts";
-
-type Cell = string | number | Uint8Array | null;
 
 const SAMPLES: { label: MessageKey; sql: string }[] = [
   {
@@ -113,6 +112,7 @@ ORDER BY released;`,
 ];
 
 const MAX_SHOWN_ROWS = 500;
+const MAX_HISTORY = 20;
 
 /* ---- 結果セルの表示 ---- */
 
@@ -152,8 +152,8 @@ function jsonLink(value: unknown): { href: string; text: string } | null {
   return { href, text };
 }
 
-function formatCell(value: Cell): { text: string; num: boolean } | null {
-  if (value === null || value === undefined) return null;
+function formatCell(value: SqlValue): { text: string; num: boolean } | null {
+  if (value === null) return null;
   if (typeof value === "number") return { text: String(value), num: true };
   if (value instanceof Uint8Array) {
     const hex = value
@@ -163,10 +163,10 @@ function formatCell(value: Cell): { text: string; num: boolean } | null {
       .join("");
     return { text: `x'${hex}'`, num: false };
   }
-  return { text: String(value), num: false };
+  return { text: value, num: false };
 }
 
-function resultCell(raw: Cell): JSX.Element {
+function resultCell(raw: SqlValue): JSX.Element {
   const cell = formatCell(raw);
   if (cell === null) {
     return (
@@ -203,7 +203,7 @@ function resultCell(raw: Cell): JSX.Element {
   return <td class="pi-s-1 pb-s-2 align-top whitespace-nowrap">{cell.text}</td>;
 }
 
-function resultsView(results: QueryResult[]): JSX.Element {
+function resultsView(results: QueryResult[]) {
   return (
     <>
       {results.map((result) => (
@@ -238,12 +238,12 @@ function resultsView(results: QueryResult[]): JSX.Element {
         </div>
       ))}
     </>
-  ) as JSX.Element;
+  );
 }
 
 /* ---- テーブル詳細 ---- */
 
-function tablesView(onCopy: (text: string) => void, onPeek: (table: string) => void): JSX.Element {
+function tablesView(onCopy: (text: string) => void, onPeek: (table: string) => void) {
   const copy =
     (text: string): MouseEventHandler<HTMLButtonElement> =>
     (event) => {
@@ -301,12 +301,12 @@ function tablesView(onCopy: (text: string) => void, onPeek: (table: string) => v
         </details>
       ))}
     </>
-  ) as JSX.Element;
+  );
 }
 
 /* ---- 型一覧 ---- */
 
-function typesView(): JSX.Element {
+function typesView() {
   return (
     <ul>
       {Object.entries(tableMetadata.enums).map(([name, values]) => (
@@ -318,7 +318,7 @@ function typesView(): JSX.Element {
         </li>
       ))}
     </ul>
-  ) as JSX.Element;
+  );
 }
 
 /* ---- アプリ ---- */
@@ -406,7 +406,7 @@ function run(query: string): void {
       status.textContent = t("rowCount", { count: totalRows });
     }
     if (history[0] !== query) {
-      history = [query, ...history.values().take(19)];
+      history = [query, ...history.values().take(MAX_HISTORY - 1)];
       renderHistory();
     }
   } catch (error) {
@@ -421,9 +421,8 @@ function run(query: string): void {
 
 function downloadCsv(): void {
   if (!lastResult) return;
-  const quote = (value: Cell): string => {
-    if (value === null) return "";
-    const text = value instanceof Uint8Array ? (formatCell(value)?.text ?? "") : String(value);
+  const quote = (value: SqlValue): string => {
+    const text = formatCell(value)?.text ?? "";
     return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
   };
   const lines = [

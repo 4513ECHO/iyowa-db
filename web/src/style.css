@@ -78,10 +78,6 @@
     margin-inline: auto;
   }
 
-  .mb-auto {
-    margin-block: auto;
-  }
-
   .btn {
     @apply min-block-11 rounded-md border border-border bg-surface pi-s0 pb-s-2;
 

@@ -1,22 +1,22 @@
-import initSqlJs, { type Database } from "sql.js";
+import initSqlJs, { type Database, type SqlValue } from "sql.js";
 import wasmUrl from "sql.js/dist/sql-wasm.wasm?url";
 import generatedMetadata from "iyowa-db-gen/table_metadata.json" with { type: "json" };
 import dbUrl from "iyowa-db-gen/data.sqlite.gz?url";
 import { asAnchor } from "./as-anchor.ts";
 
-export interface ColumnMetadata {
+interface ColumnMetadata {
   name: string;
   type: string;
   constraints: string[];
 }
 
-export interface TableMetadata {
+interface TableMetadata {
   columns: ColumnMetadata[];
   tableConstraints: string[];
   rowCount: number;
 }
 
-export interface GeneratedTableMetadata {
+interface GeneratedTableMetadata {
   /** ENUM 型名 → 値リスト */
   enums: Record<string, string[]>;
   tables: Record<string, TableMetadata>;
@@ -28,7 +28,7 @@ let SQL: Awaited<ReturnType<typeof initSqlJs>> | null = null;
 let dbBytes: Uint8Array | null = null;
 let db: Database | null = null;
 
-export async function initDb(): Promise<Database> {
+export async function initDb(): Promise<void> {
   if (!SQL || !dbBytes) {
     const [sql, response] = await Promise.all([
       initSqlJs({ locateFile: () => wasmUrl }),
@@ -40,17 +40,13 @@ export async function initDb(): Promise<Database> {
     const decompressed = response.body.pipeThrough(new DecompressionStream("gzip"));
     dbBytes = new Uint8Array(await new Response(decompressed).arrayBuffer());
   }
-  return buildDb();
+  buildDb();
 }
 
-export function buildDb(): Database {
+export function buildDb(): void {
   if (!SQL || !dbBytes) throw new Error("sql.js is not initialized");
   if (db) {
-    try {
-      db.close();
-    } catch {
-      // already closed
-    }
+    db.close();
     db = null;
   }
   // リセットのたびに生成済み SQLite ファイルから開き直す。
@@ -59,12 +55,11 @@ export function buildDb(): Database {
   // sql.jsは関数の引数の数で登録するため、2引数版と3引数版の両方を登録する。
   db.create_function("as_anchor", (platform, link) => asAnchor(platform, link));
   db.create_function("as_anchor", asAnchor);
-  return db;
 }
 
 export interface QueryResult {
   columns: string[];
-  values: (string | number | Uint8Array | null)[][];
+  values: SqlValue[][];
 }
 
 export function runQuery(sql: string): QueryResult[] {

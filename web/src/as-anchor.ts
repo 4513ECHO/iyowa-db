@@ -1,8 +1,10 @@
+import type { SqlValue } from "sql.js";
+
 /* SQL関数 as_anchor(platform, link, text?): platformとリンクIDから
    {"href":完全なURL,"text":表示文字列} のJSON文字列を作る（結果表示でリンクになる）。
    textを省略するとplatformを表示文字列にする。
    未知のplatform、NULL・空のlink、文字列でないplatformとlinkはNULLを返す */
-export const PLATFORM_URLS: Record<string, string> = {
+const PLATFORM_URLS: Record<string, string> = {
   youtube: "https://youtu.be/",
   niconico: "https://nico.ms/",
   twitter: "https://x.com/i/status/",
@@ -13,11 +15,7 @@ export const PLATFORM_URLS: Record<string, string> = {
   apple_music: "https://music.apple.com/jp/album/",
 };
 
-export function asAnchor(
-  platform: string | number | Uint8Array | null,
-  link: string | number | Uint8Array | null,
-  text?: string | number | Uint8Array | null,
-): string | null {
+export function asAnchor(platform: SqlValue, link: SqlValue, text?: SqlValue): string | null {
   if (typeof platform !== "string" || typeof link !== "string") return null;
   const prefix = PLATFORM_URLS[platform.toLowerCase()];
   if (!prefix || !link) return null;
