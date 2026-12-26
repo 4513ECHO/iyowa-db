@@ -2,7 +2,7 @@ import type { Value } from "./build_tables.ts";
 import type { PreparedTables } from "./generate.ts";
 
 /** テーブルごとの INSERT 文と、その文で挿入する行。 */
-export interface InsertStatement {
+interface InsertStatement {
   sql: string;
   rows: Value[][];
 }
@@ -14,7 +14,8 @@ export interface InsertStatement {
  */
 export function* insertStatements(prepared: PreparedTables): Generator<InsertStatement> {
   for (const [name, metadata] of prepared.tableMetadata) {
-    const rows = prepared.tables.get(name) ?? [];
+    const rows = prepared.tables.get(name);
+    if (rows === undefined) throw new Error(`Unknown table: ${name}`);
     if (rows.length === 0) continue;
     const columns = metadata.columns.map((column) => column.name);
     const placeholders = columns.map(() => "?").join(", ");
