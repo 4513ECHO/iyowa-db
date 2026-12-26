@@ -4,7 +4,7 @@ import { loadData } from "./data.ts";
 import { extractEnumTypes, extractTableMetadata, type TableMetadata } from "./schema.ts";
 import { projectRows } from "./validate.ts";
 
-export interface GeneratedTableMetadata {
+interface GeneratedTableMetadata {
   /** ENUM 型名 → 値リスト */
   types: Record<string, string[]>;
   tables: Record<string, TableMetadata & { rowCount: number }>;

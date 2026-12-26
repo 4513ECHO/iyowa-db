@@ -1,5 +1,4 @@
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import type { Plugin } from "vite-plus";
 import { buildDuckdb } from "./duckdb.ts";
@@ -9,7 +8,7 @@ import { buildSqlite } from "./sqlite.ts";
 const entryId = "virtual:iyowa-db-build-entry";
 const resolvedEntryId = `\0${entryId}`;
 
-const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "../..");
+const repoRoot = join(import.meta.dirname, "../..");
 const dataPath = join(repoRoot, "data.yaml");
 const schemaPath = join(repoRoot, "schema.sql");
 
@@ -50,9 +49,11 @@ export function iyowaDbBuild(): Plugin {
       const prepared = await prepareTables(dataPath, schemaPath);
       const sqlite = buildSqlite(prepared);
       const duckdb = await buildDuckdb(prepared);
-      console.log(`Inserted ${prepared.tables.get("singer")?.length ?? 0} singers`);
-      console.log(`Inserted ${prepared.tables.get("song")?.length ?? 0} songs`);
-      console.log(`Inserted ${prepared.tables.get("album")?.length ?? 0} albums`);
+      for (const name of ["singer", "song", "album"]) {
+        const rows = prepared.tables.get(name);
+        if (rows === undefined) throw new Error(`Unknown table: ${name}`);
+        console.log(`Inserted ${rows.length} ${name}s`);
+      }
       this.emitFile({ type: "asset", fileName: "data.sqlite", source: sqlite });
       this.emitFile({
         type: "asset",
