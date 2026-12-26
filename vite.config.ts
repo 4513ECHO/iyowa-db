@@ -10,10 +10,7 @@ export default defineConfig({
   },
   run: {
     tasks: {
-      check: {
-        command: "vp check",
-        dependsOn: ["iyowa-db-gen#check"],
-      },
+      check: ["vp run -r check", "vp check"],
     },
   },
 });
