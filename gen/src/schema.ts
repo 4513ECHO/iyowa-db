@@ -33,13 +33,11 @@ export function toSqliteDdl(schema: string): string {
         .get(type)
         ?.map((value) => `'${value.replaceAll("'", "''")}'`)
         .join(", ");
+      const suffix = rest.replace(/,?\s*(--.*)?$/, "");
+      const comma = rest.includes(",") ? "," : "";
       if (enumValues !== undefined) {
-        const suffix = rest.replace(/,?\s*(--.*)?$/, "");
-        const comma = rest.includes(",") ? "," : "";
         line = `${indent}${name} TEXT${suffix} CHECK (${name} IN (${enumValues}))${comma}`;
       } else if (type === "BOOLEAN") {
-        const suffix = rest.replace(/,?\s*(--.*)?$/, "");
-        const comma = rest.includes(",") ? "," : "";
         line = `${indent}${name} INTEGER${suffix} CHECK (${name} IN (0, 1))${comma}`;
       }
     }
@@ -54,7 +52,7 @@ export function toSqliteDdl(schema: string): string {
   );
 }
 
-export interface ColumnMetadata {
+interface ColumnMetadata {
   name: string;
   type: string;
   constraints: string[];

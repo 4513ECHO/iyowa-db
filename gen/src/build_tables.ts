@@ -5,6 +5,11 @@ import type { Data } from "./data.ts";
 export type Value = string | number | boolean | Temporal.PlainDate | null;
 export type Row = Record<string, Value>;
 
+// 末尾の [tag] は表示用の目印なので、曲名からは外す
+function stripTag(title: string): string {
+  return title.replace(/\[\w+\]$/, "").trim();
+}
+
 /**
  * テーブル名 → 行データ。キーは schema.sql 由来のメタデータから作るので、
  * テーブル名の一覧をここに直書きしない（schema との二重管理・残骸防止）。
@@ -14,11 +19,6 @@ export type Row = Record<string, Value>;
  * 無い列名や NOT NULL 列の書き忘れは出力直前に例外になる（title_en の
  * ような nullable 列は書かなければ NULL になる）。
  */
-// 末尾の [tag] は表示用の目印なので、曲名からは外す
-function stripTag(title: string): string {
-  return title.replace(/\[\w+\]$/, "").trim();
-}
-
 export function buildTables(data: Data, tableNames: IteratorObject<string>): Map<string, Row[]> {
   const tables = new Map<string, Row[]>(tableNames.map((name): [string, Row[]] => [name, []]));
   const table = (name: string): Row[] => {
@@ -109,7 +109,7 @@ export function buildTables(data: Data, tableNames: IteratorObject<string>): Map
       released: album.released,
       is_guest: album.is_guest ?? false,
     });
-    for (const [trackNo, songTitle] of Object.entries(album.track ?? {})) {
+    for (const [trackNo, songTitle] of Object.entries(album.track)) {
       const songId = songIdMap.get(songTitle);
       if (songId === undefined) throw new Error(`Song not found: ${songTitle}`);
       table("track").push({ album_id: albumId, song_id: songId, track_no: Number(trackNo) });

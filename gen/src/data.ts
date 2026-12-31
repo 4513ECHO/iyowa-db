@@ -1,12 +1,12 @@
 import { readFile } from "node:fs/promises";
 import { parse } from "yaml";
 
-export interface Work {
+interface Work {
   title: string;
   creator: string[];
 }
 
-export interface Song {
+interface Song {
   title: string;
   work?: string;
   released: Temporal.PlainDate;
@@ -14,7 +14,7 @@ export interface Song {
   singer: string[];
 }
 
-export interface Album {
+interface Album {
   title: string;
   type: "single" | "ep" | "full" | "compilation";
   is_guest?: boolean;
@@ -24,7 +24,7 @@ export interface Album {
   track: Record<number, string>;
 }
 
-export interface Singer {
+interface Singer {
   name: string;
   is_vocaloid: boolean;
 }
