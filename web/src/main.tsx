@@ -2,7 +2,7 @@ import "./style.css";
 import type { JSX, MouseEventHandler } from "jsx-dom/min";
 import type { SqlValue } from "sql.js";
 import { buildDb, initDb, runQuery, tableMetadata, type QueryResult } from "./db.ts";
-import { currentLang, t, type MessageKey } from "./i18n.ts";
+import { currentLang, t, type MessageKey, LANGS } from "./i18n.ts";
 
 const SAMPLES: { label: MessageKey; sql: string }[] = [
   {
@@ -494,6 +494,7 @@ async function main(): Promise<void> {
   const langSwitcher = el("lang-switcher");
   langSwitcher.addEventListener("change", () => {
     const lang = langSwitcher.value;
+    if (!(LANGS as readonly string[]).includes(lang)) return;
     document.cookie = `language=${lang}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Strict; Secure`;
     if (lang !== currentLang()) location.href = `/${lang}`;
   });
