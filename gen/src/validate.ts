@@ -1,7 +1,7 @@
 import type { Row, Value } from "./build_tables.ts";
 import type { TableMetadata } from "./schema.ts";
 
-export interface Projected {
+interface Projected {
   /** テーブル名 → schema の列順に射影した行 */
   tables: Map<string, Value[][]>;
   metadataTables: Record<string, TableMetadata & { rowCount: number }>;

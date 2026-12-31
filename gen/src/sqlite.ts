@@ -4,13 +4,18 @@ import type { PreparedTables } from "./generate.ts";
 import { insertStatements } from "./insert.ts";
 import { toSqliteDdl } from "./schema.ts";
 
-// StatementSync は Node v26.8.0 から Symbol.dispose を持つが、@types/node の型が追いついていないため、ここで補う
+// StatementSync は Node v26.8.0 から Symbol.dispose を持ち、boolean も
+// INTEGER として直接バインドできるが、@types/node の型が追いついていないため、ここで補う
 declare module "node:sqlite" {
-  interface StatementSync extends Disposable {}
+  interface StatementSync extends Disposable {
+    run(...anonymousParameters: (string | number | boolean | null)[]): {
+      changes: number | bigint;
+      lastInsertRowid: number | bigint;
+    };
+  }
 }
 
-function toSqliteValue(value: Value): string | number | null {
-  if (typeof value === "boolean") return value ? 1 : 0;
+function toSqliteValue(value: Value): string | number | boolean | null {
   if (value instanceof Temporal.PlainDate) return value.toString();
   return value;
 }
@@ -43,7 +48,9 @@ function beginTransaction(db: DatabaseSync): SqliteTransaction {
 }
 
 /**
- * 組み立て済みの行データを node:sqlite でメモリ上に書き出し、そのバイト列を返す。
+ * 組み立て済みの行データを SQLite へ書き出し、そのバイト列を返す。
+ * メモリ上に作って serialize するので、途中で失敗しても
+ * 生成物は中途半端な状態にならない。
  * 制約違反（CHECK / UNIQUE / FOREIGN KEY 等）はここで例外になる。
  */
 export function buildSqlite(prepared: PreparedTables): Uint8Array {
