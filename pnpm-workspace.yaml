@@ -1,5 +1,9 @@
 packages:
   - gen
+  - web
+allowBuilds:
+  esbuild: true
+  workerd: true
 catalog:
   "@types/node": ^26.6.12
   typescript: ^7.1.2
